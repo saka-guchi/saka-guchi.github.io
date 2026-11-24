@@ -25,6 +25,7 @@ import { hasInProgressExam } from '../utils/final-challenge-storage';
 import { getDailyQuote, getRandomQuote, type InspirationalQuote, type QuoteCategory } from '../data/quotes';
 import {
   getDailyPickupAdvice,
+  getRandomAdvice,
   getSchoolCompletionStats,
   type HighlightAdviceItem,
 } from '../utils/school-advice';
@@ -53,12 +54,11 @@ export const HomePage: React.FC = () => {
   const [selectedExamYear, setSelectedExamYear] = useState<ExamYear>(2026);
   const [showAllExamYears, setShowAllExamYears] = useState(false);
   const [quoteCategoryFilter, setQuoteCategoryFilter] = useState<QuoteCategory | 'all'>('all');
-  const [currentQuote, setCurrentQuote] = useState<InspirationalQuote>(() => getDailyQuote());
+  const [currentQuote, setCurrentQuote] = useState<InspirationalQuote>(() => getRandomQuote());
 
   // 志望校アドバイス用ステート
   const [adviceSchoolFilter, setAdviceSchoolFilter] = useState<SchoolId | 'all'>('all');
-  const [adviceOffset, setAdviceOffset] = useState<number>(0);
-  const [currentAdvice, setCurrentAdvice] = useState<HighlightAdviceItem>(() => getDailyPickupAdvice());
+  const [currentAdvice, setCurrentAdvice] = useState<HighlightAdviceItem>(() => getRandomAdvice());
   const [adviceStats, setAdviceStats] = useState<{ chiyodaChecked: number; chiyodaTotal: number; meguroChecked: number; meguroTotal: number }>(() => {
     const c = getSchoolCompletionStats('chiyoda');
     const m = getSchoolCompletionStats('meguro');
@@ -67,23 +67,13 @@ export const HomePage: React.FC = () => {
 
   const handleNextAdvice = (targetSchool: SchoolId | 'all' = adviceSchoolFilter) => {
     sound.playPop();
-    const nextOffset = adviceOffset + 1;
-    setAdviceOffset(nextOffset);
-    // targetSchoolが指定されている場合は該当するアイテムが出るまで探す
-    let found = getDailyPickupAdvice(undefined, nextOffset);
-    if (targetSchool !== 'all') {
-      for (let i = 0; i < 30; i++) {
-        if (found.schoolId === targetSchool) break;
-        found = getDailyPickupAdvice(undefined, nextOffset + i + 1);
-      }
-    }
-    setCurrentAdvice(found);
+    setCurrentAdvice(prev => getRandomAdvice(prev.item.id, targetSchool));
   };
 
   const handleSelectAdviceSchool = (school: SchoolId | 'all') => {
     sound.playPop();
     setAdviceSchoolFilter(school);
-    handleNextAdvice(school);
+    setCurrentAdvice(prev => getRandomAdvice(school === adviceSchoolFilter ? prev.item.id : undefined, school));
   };
 
   useEffect(() => {

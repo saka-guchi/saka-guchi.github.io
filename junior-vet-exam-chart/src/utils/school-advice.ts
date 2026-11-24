@@ -189,3 +189,20 @@ export function getDailyPickupAdvice(dateStr = getTodayJstDate(), offset = 0): H
   const index = Math.abs(hash + offset) % all.length;
   return all[index];
 }
+
+/**
+ * 学校フィルタや現在のアイテムIDを考慮してランダムに1件アドバイスを取得（リロード時・手動切り替え用）
+ */
+export function getRandomAdvice(currentId?: string, schoolFilter: SchoolId | 'all' = 'all'): HighlightAdviceItem {
+  let list = getAllAdviceItemsFlat();
+  if (schoolFilter !== 'all') {
+    list = list.filter(item => item.schoolId === schoolFilter);
+  }
+  if (list.length === 0) {
+    list = getAllAdviceItemsFlat();
+  }
+  const filtered = currentId ? list.filter(item => item.item.id !== currentId) : list;
+  const target = filtered.length > 0 ? filtered : list;
+  const randomIndex = Math.floor(Math.random() * target.length);
+  return target[randomIndex];
+}

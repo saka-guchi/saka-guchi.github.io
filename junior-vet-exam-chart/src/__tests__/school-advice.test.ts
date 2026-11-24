@@ -11,6 +11,7 @@ import {
   getSchoolCompletionStats,
   getAllAdviceItemsFlat,
   getDailyPickupAdvice,
+  getRandomAdvice,
 } from '../utils/school-advice';
 
 describe('School Advice Feature', () => {
@@ -84,5 +85,22 @@ describe('School Advice Feature', () => {
 
     const adviceNext = getDailyPickupAdvice('2026-11-24', 1);
     expect(adviceNext).toBeDefined();
+  });
+
+  it('getRandomAdvice returns random advice items with school filtering and avoids duplicate id', () => {
+    const random1 = getRandomAdvice();
+    expect(random1).toBeDefined();
+    expect(random1.item.text).toBeTruthy();
+
+    // currentId を指定した場合、そのID以外のアイテムが選ばれること
+    const randomDifferent = getRandomAdvice(random1.item.id);
+    expect(randomDifferent.item.id).not.toBe(random1.item.id);
+
+    // 学校フィルタの検証
+    const chiyodaRandom = getRandomAdvice(undefined, 'chiyoda');
+    expect(chiyodaRandom.schoolId).toBe('chiyoda');
+
+    const meguroRandom = getRandomAdvice(undefined, 'meguro');
+    expect(meguroRandom.schoolId).toBe('meguro');
   });
 });
