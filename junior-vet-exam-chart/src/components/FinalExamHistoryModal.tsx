@@ -2,6 +2,7 @@ import { useBodyScrollLock } from '../utils/use-body-scroll-lock';
 import React, { useState, useEffect } from 'react';
 import { db } from '../db';
 import type { FinalChallengeResult } from '../types';
+import { formatExamIdLabel } from '../data/final-challenge-data';
 import { DoctorCertificateModal } from './DoctorCertificateModal';
 import { sound } from '../utils/sound-effects';
 
@@ -317,7 +318,7 @@ export const FinalExamHistoryModal: React.FC<FinalExamHistoryModalProps> = ({ on
         const s1Passed = history.some(h => h.examId === examId && h.stage === 1 && h.passed);
         const s2Passed = history.some(h => h.examId === examId && h.stage === 2 && h.passed);
         const hasMasterBadge = s1Passed && s2Passed;
-        const certYear = examId.includes('2023') ? '2023年度' : '2024年度';
+        const certYear = formatExamIdLabel(examId);
 
         return (
           <DoctorCertificateModal

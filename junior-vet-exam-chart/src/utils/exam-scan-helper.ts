@@ -6,8 +6,8 @@ export interface ScanPageInfo {
   totalAnswerPages: number;
 }
 
-// 各年度・教科ごとの問題および解答原本の総ページ数テーブル（実体WebP画像数と100%同期）
-export const SCAN_PAGE_COUNTS: Record<number, Record<Subject, ScanPageInfo>> = {
+// 各年度・回次・教科ごとの問題および解答原本の総ページ数テーブル（実体WebP画像数と100%同期）
+export const SCAN_PAGE_COUNTS: Record<string | number, Partial<Record<Subject, ScanPageInfo>>> = {
   2022: {
     rika: { totalProblemPages: 4, totalAnswerPages: 2 },
     sansu: { totalProblemPages: 2, totalAnswerPages: 3 },
@@ -38,6 +38,22 @@ export const SCAN_PAGE_COUNTS: Record<number, Record<Subject, ScanPageInfo>> = {
     shakai: { totalProblemPages: 10, totalAnswerPages: 3 },
     kokugo: { totalProblemPages: 13, totalAnswerPages: 4 },
   },
+  'kantogakuin-2026-1a': {
+    sansu: { totalProblemPages: 3, totalAnswerPages: 4 },
+    shakai: { totalProblemPages: 9, totalAnswerPages: 4 },
+    rika: { totalProblemPages: 8, totalAnswerPages: 3 },
+    kokugo: { totalProblemPages: 8, totalAnswerPages: 3 },
+  },
+  'kantogakuin-2026-1b': {
+    sansu: { totalProblemPages: 2, totalAnswerPages: 4 },
+    kokugo: { totalProblemPages: 9, totalAnswerPages: 3 },
+  },
+  'kantogakuin-2026-1c': {
+    sansu: { totalProblemPages: 4, totalAnswerPages: 1 },
+    shakai: { totalProblemPages: 15, totalAnswerPages: 1 },
+    rika: { totalProblemPages: 8, totalAnswerPages: 1 },
+    kokugo: { totalProblemPages: 16, totalAnswerPages: 1 },
+  },
 };
 
 /**
@@ -45,7 +61,7 @@ export const SCAN_PAGE_COUNTS: Record<number, Record<Subject, ScanPageInfo>> = {
  */
 export function getExamScanImageUrl(
   type: 'mondai' | 'kaito',
-  year: number,
+  year: number | string,
   subject: Subject,
   pageNumber: number,
   storedImages?: Record<string, string>
@@ -72,11 +88,11 @@ export function getExamScanImageUrl(
  */
 export function getExamScanPageCount(
   type: 'mondai' | 'kaito',
-  year: number,
+  year: number | string,
   subject: Subject
 ): number {
   const yearData = SCAN_PAGE_COUNTS[year] || SCAN_PAGE_COUNTS[2024];
-  const info = yearData[subject] || { totalProblemPages: 7, totalAnswerPages: 2 };
+  const info = yearData?.[subject] || { totalProblemPages: 7, totalAnswerPages: 2 };
   return type === 'mondai' ? info.totalProblemPages : info.totalAnswerPages;
 }
 
@@ -96,7 +112,17 @@ export function resolveQuestionScanMeta(
 
   const id = question.id || '';
 
-  // 2. 過去問ID形式: past-exam-YYYY-subject-...
+  // 2. 過去問ID形式: past-exam-<examKey>-<subject>-...
+  const kantoMatch = id.match(/^past-exam-(kantogakuin-\d{4}-[0-9a-z]+)-(rika|sansu|shakai|kokugo)-(.*)$/);
+  if (kantoMatch) {
+    return {
+      year: kantoMatch[1],
+      subject: kantoMatch[2] as Subject,
+      pageNumber: 1,
+      slotId: kantoMatch[3],
+    };
+  }
+
   const match = id.match(/^past-exam-(\d{4})-([a-z]+)-(.*)$/);
   if (match) {
     return {

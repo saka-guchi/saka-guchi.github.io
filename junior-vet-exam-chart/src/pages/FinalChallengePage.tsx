@@ -13,6 +13,9 @@ import {
   TOTAL_PAGES,
   SUPPORTED_EXAM_YEARS,
   FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT,
+  parseExamYearParam,
+  getExamMeta,
+  formatExamId,
   type ExamYear,
 } from '../data/final-challenge-data';
 import {
@@ -50,14 +53,13 @@ export const FinalChallengePage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const { startSkillFocusSession } = useAppStore();
 
-  // URLクエリパラメータから初期年度・初期教科を安全に取得
-  const queryYear = Number(searchParams.get('year')) as ExamYear;
+  // URLクエリパラメータから初期年度・回次・初期教科を安全に取得
+  const validYear: ExamYear = parseExamYearParam(searchParams.get('year'));
   const querySubject = searchParams.get('subject') as Subject;
-
-  const validYear: ExamYear = SUPPORTED_EXAM_YEARS.includes(queryYear) ? queryYear : 2024;
-  const validSubject: Subject = (['rika', 'sansu', 'shakai', 'kokugo'] as Subject[]).includes(querySubject)
+  const validYearMeta = getExamMeta(validYear);
+  const validSubject: Subject = validYearMeta.availableSubjects.includes(querySubject)
     ? querySubject
-    : 'rika';
+    : validYearMeta.availableSubjects[0] || 'rika';
 
   // 判定中・確定後・中断データ（再読み込み・再開用）。初回描画時に1度だけ読む
   const [initialPending] = useState(() => loadPendingReview(validYear, validSubject));
@@ -101,11 +103,11 @@ export const FinalChallengePage: React.FC = () => {
 
   // 教科ごとの残り時間（秒）: 理科30分、算数50分、社会30分、国語50分（各教科独立して保持し、切り替え時も経過時間を維持）
   const getInitialTimes = (yr: ExamYear): Record<Subject, number> => {
-    const data = FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT[yr];
+    const data = FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT[yr] || {};
     return {
-      rika: data.rika.timeLimitMinutes * 60,
-      sansu: data.sansu.timeLimitMinutes * 60,
-      shakai: data.shakai.timeLimitMinutes * 60,
+      rika: (data.rika?.timeLimitMinutes || 30) * 60,
+      sansu: (data.sansu?.timeLimitMinutes || 50) * 60,
+      shakai: (data.shakai?.timeLimitMinutes || 30) * 60,
       kokugo: (data.kokugo?.timeLimitMinutes || 50) * 60,
     };
   };
@@ -164,10 +166,18 @@ export const FinalChallengePage: React.FC = () => {
     totalQuestions: number;
   } | null>(initialFinalized?.lastExamResult ?? null);
 
+  const currentExamMeta = getExamMeta(currentYear);
   const currentYearData = FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT[currentYear] || FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT[2024];
-  const currentSubjectData = currentYearData[currentSubject] || currentYearData.rika;
+  const fallbackSubjectData =
+    currentYearData[currentExamMeta.availableSubjects[0]] ||
+    FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT[2024].rika!;
+  const currentSubjectData = currentYearData[currentSubject] || fallbackSubjectData;
   const currentSections = currentSubjectData.sections;
   const currentTotalPages = currentSubjectData.totalPages;
+  const currentExamDisplayTitle =
+    currentExamMeta.schoolId === 'kantogakuin'
+      ? `${currentExamMeta.shortSchoolName} ${currentExamMeta.displayLabel}`
+      : `${currentYear}年度`;
 
   // 過去の試験履歴の読み込み（最高点バッジ表示用）
   useEffect(() => {
@@ -324,7 +334,7 @@ export const FinalChallengePage: React.FC = () => {
       setHasMasterBadge(getExamBadgeTier(score) === 'gold');
 
       await db.finalChallengeResults.add({
-        examId: `yasuda-${currentYear}-${currentSubject}`,
+        examId: formatExamId(currentYear, currentSubject),
         stage,
         timestamp: Date.now(),
         score,
@@ -441,7 +451,9 @@ export const FinalChallengePage: React.FC = () => {
   };
 
   const subjectContents =
-    STAGE1_PAGE_CONTENTS_BY_YEAR_AND_SUBJECT[currentYear]?.[currentSubject] ||
+    (typeof currentYear === 'number'
+      ? STAGE1_PAGE_CONTENTS_BY_YEAR_AND_SUBJECT[currentYear]?.[currentSubject]
+      : undefined) ||
     STAGE1_PAGE_CONTENTS_BY_SUBJECT[currentSubject] ||
     STAGE1_PAGE_CONTENTS;
   const currentPageContent = subjectContents[currentPage];
@@ -497,7 +509,7 @@ export const FinalChallengePage: React.FC = () => {
       {showCertModal && (
         <DoctorCertificateModal
           onClose={() => setShowCertModal(false)}
-          examTitle={`${currentYear}年度 ${currentSubjectData.subjectLabel} 過去問`}
+          examTitle={`${currentExamDisplayTitle} ${currentSubjectData.subjectLabel} 過去問`}
           isPerfectScore={lastExamResult?.score === 100}
           hasMasterBadge={hasMasterBadge}
         />
@@ -539,7 +551,7 @@ export const FinalChallengePage: React.FC = () => {
             }}
             data-testid="challenge-exam-badge"
           >
-            <span>📅 {currentYear}年度</span>
+            <span>📅 {currentExamDisplayTitle}</span>
             <span style={{ color: 'var(--primary)', fontWeight: 800 }}>
               {currentSubjectData.icon} {currentSubjectData.subjectLabel}
             </span>
@@ -582,7 +594,7 @@ export const FinalChallengePage: React.FC = () => {
               whiteSpace: 'nowrap',
             }}
             data-testid="header-best-score-badge"
-            title={`${currentYear}年度 ${currentSubjectData.subjectLabel} の最高スコア`}
+            title={`${currentExamDisplayTitle} ${currentSubjectData.subjectLabel} の最高スコア`}
           >
             {currentScoreSummary.isPerfect ? (
               <span>👑 100点 満点！</span>

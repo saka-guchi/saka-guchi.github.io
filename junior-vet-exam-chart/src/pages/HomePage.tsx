@@ -17,7 +17,14 @@ import { AnimatedVetPet } from '../components/AnimatedVetPet';
 import { ReferenceBookQuizModal } from '../components/ReferenceBookQuizModal';
 import type { Subject, FinalChallengeResult } from '../types';
 import { db } from '../db';
-import { SUPPORTED_EXAM_YEARS, FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT, type ExamYear } from '../data/final-challenge-data';
+import {
+  SUPPORTED_EXAM_YEARS,
+  FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT,
+  EXAM_SCHOOLS,
+  getExamMeta,
+  type ExamYear,
+  type ExamSchoolId,
+} from '../data/final-challenge-data';
 import { getAllExamScoreSummaries } from '../utils/exam-scores';
 import { getPointsSummary, type PointsSummary } from '../utils/points-manager';
 import { PointsNotebookModal } from '../components/PointsNotebookModal';
@@ -51,6 +58,7 @@ export const HomePage: React.FC = () => {
   const [examHistory, setExamHistory] = useState<FinalChallengeResult[]>([]);
   const [pointsSummary, setPointsSummary] = useState<PointsSummary>(() => getPointsSummary());
   const [showPointsNotebookModal, setShowPointsNotebookModal] = useState<boolean>(false);
+  const [selectedExamSchool, setSelectedExamSchool] = useState<ExamSchoolId>('yasuda');
   const [selectedExamYear, setSelectedExamYear] = useState<ExamYear>(2026);
   const [showAllExamYears, setShowAllExamYears] = useState(false);
   const [quoteCategoryFilter, setQuoteCategoryFilter] = useState<QuoteCategory | 'all'>('all');
@@ -1304,25 +1312,59 @@ export const HomePage: React.FC = () => {
               </ul>
             </div>
 
-            {/* 年度ごと、科目ごとの1行入り口ボタンリスト */}
+            {/* 学校切り替えセグメントタブ（安田学園 / 関東学院） */}
+            <div
+              className={styles.schoolTabBar}
+              role="tablist"
+              aria-label="受験校の切り替え"
+              data-testid="exam-school-tabs"
+            >
+              {EXAM_SCHOOLS.map(school => {
+                const isActive = selectedExamSchool === school.id;
+                return (
+                  <button
+                    key={school.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`${styles.schoolTabBtn} ${isActive ? styles.schoolTabBtnActive : ''}`}
+                    onClick={() => {
+                      sound.playPop();
+                      setSelectedExamSchool(school.id);
+                    }}
+                    data-testid={`school-tab-${school.id}`}
+                  >
+                    <span aria-hidden="true">🏫</span> {school.shortName}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* 年度・回次ごと、科目ごとの1行入り口ボタンリスト */}
             <div className={styles.compactExamList} data-testid="compact-exam-list">
-              {SUPPORTED_EXAM_YEARS.map(yr => {
+              {(EXAM_SCHOOLS.find(s => s.id === selectedExamSchool)?.years || SUPPORTED_EXAM_YEARS).map(yr => {
                 const yrData = FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT[yr] || {};
+                const examMeta = getExamMeta(yr);
                 const allFourSubjects: { id: Subject; label: string; icon: string }[] = [
                   { id: 'rika', label: '理科', icon: '🧪' },
                   { id: 'sansu', label: '算数', icon: '📐' },
                   { id: 'shakai', label: '社会', icon: '🗾' },
                   { id: 'kokugo', label: '国語', icon: '📖' },
                 ];
+                // 関東学院など実施教科が絞られる回次（例: 一期Bは算数・国語の2教科）では実施教科のみ表示（ルール⑤）
+                const subjectsToRender =
+                  examMeta.schoolId === 'kantogakuin'
+                    ? allFourSubjects.filter(s => examMeta.availableSubjects.includes(s.id))
+                    : allFourSubjects;
 
                 return (
                   <div key={yr} className={styles.compactExamRow} data-testid={`exam-year-row-${yr}`}>
                     <div className={styles.compactYearLabel}>
-                      📅 {yr}年度
+                      📅 {examMeta.displayLabel}
                     </div>
 
                     <div className={styles.compactSubjectBtns}>
-                      {allFourSubjects.map(subItem => {
+                      {subjectsToRender.map(subItem => {
                         const sub = subItem.id;
                         const subData = yrData[sub];
                         const hasData = subData && subData.sections && subData.sections.length > 0;
@@ -1333,7 +1375,7 @@ export const HomePage: React.FC = () => {
                             <div
                               key={sub}
                               className={styles.compactExamBtnDisabled}
-                              title={`${yr}年度は${subItem.label}の出題データがありません`}
+                              title={`${examMeta.displayLabel}は${subItem.label}の出題データがありません`}
                               aria-disabled="true"
                             >
                               <span className={styles.compactBtnIcon}>{subItem.icon}</span>
@@ -1371,7 +1413,7 @@ export const HomePage: React.FC = () => {
                               navigate(`/final-challenge?year=${yr}&subject=${sub}`);
                             }}
                             data-testid={`start-exam-btn-${yr}-${sub}`}
-                            title={`${yr}年度 ${subData.subjectLabel}（過去最高得点: ${scoreText}）を受験`}
+                            title={`${examMeta.schoolName} ${examMeta.displayLabel} ${subData.subjectLabel}（過去最高得点: ${scoreText}）を受験`}
                           >
                             <span className={styles.compactBtnIcon}>
                               {isExamInProgress ? '⏳' : isPerfect ? '👑' : subData.icon}

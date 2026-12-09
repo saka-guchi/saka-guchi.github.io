@@ -80,7 +80,7 @@ describe('本日の回診 過去問出題バランス 結合テスト', () => {
     const state = useAppStore.getState();
     for (const q of state.currentSessionQuestions) {
       const src = getQuestionSource(q);
-      expect(src).toMatch(/202[2-6]年度 安田学園中学校 (理科|算数|社会|国語)/);
+      expect(src).toMatch(/202[2-6]年度 (安田学園中学校|関東学院中学校 一期[ABC]) (理科|算数|社会|国語)/);
     }
   });
 });

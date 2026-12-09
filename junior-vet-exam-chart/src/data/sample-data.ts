@@ -1,7 +1,7 @@
 import type { QuestionFormat, Subject } from '../types';
 
 export interface OriginalScanRef {
-  year: number;
+  year: number | string;
   subject: Subject;
   pageNumber: number;
   slotId?: string;

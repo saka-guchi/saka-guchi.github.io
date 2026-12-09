@@ -85,8 +85,11 @@ const getExamSubjectMeta = (subjectOrExamId: string) => {
   }
 };
 
-// 獣医師チャレンジの年度抽出
+// 獣医師チャレンジの年度・学校回次抽出
 const getExamYearLabel = (examId: string): string => {
+  if (examId.includes('kantogakuin-2026-1a')) return '関東学院 2026年度 一期A';
+  if (examId.includes('kantogakuin-2026-1b')) return '関東学院 2026年度 一期B';
+  if (examId.includes('kantogakuin-2026-1c')) return '関東学院 2026年度 一期C';
   const match = examId.match(/202\d/);
   return match ? `${match[0]}年度` : '';
 };

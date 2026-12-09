@@ -58,6 +58,17 @@ export function getExamScoreSummary(
     if (!hasSubject) return false;
 
     const yearStr = String(year);
+
+    // 文字列キー（例: kantogakuin-2026-1a）の場合は完全プレフィックス一致で判定
+    if (typeof year === 'string') {
+      return id.includes(yearStr);
+    }
+
+    // 数値年度（安田学園）の場合は他校（kantogakuin- 等）の履歴を除外して混線を防止
+    if (id.includes('kantogakuin-')) {
+      return false;
+    }
+
     if (id.includes(yearStr)) return true;
 
     if (year === 2024 && !id.match(/2022|2023|2025|2026/)) {
