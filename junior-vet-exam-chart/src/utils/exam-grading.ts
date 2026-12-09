@@ -1,0 +1,123 @@
+import type { ChallengeSlot } from '../data/final-challenge-data';
+
+/**
+ * 全角英数字・記号を半角へ正規化し、比較用に整える
+ */
+export function normalizeAnswerText(raw: string): string {
+  return (raw || '')
+    .trim()
+    .replace(/[！-～]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
+    .replace(/　/g, ' ')
+    .replace(/\s+/g, ' ')
+    .toLowerCase();
+}
+
+/**
+ * 複数選択の解答文字列（例: "イ、オ", "ア, ウ", "C、E"）から記号配列を抽出する
+ */
+export function parseMultiChoiceSymbols(raw: string): string[] {
+  const normalized = (raw || '')
+    .trim()
+    .replace(/[Ａ-Ｚａ-ｚ０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0));
+  if (!normalized) return [];
+
+  const parts = normalized
+    .split(/[、,，・\s]+/)
+    .map(p => p.trim())
+    .filter(p => p.length > 0);
+
+  return Array.from(new Set(parts));
+}
+
+/**
+ * 複数選択ボタンのトグル操作（表示順を保って「、」区切りで結合する）
+ */
+export function toggleMultiChoiceSymbol(
+  currentValue: string,
+  symbol: string,
+  orderedSymbols: string[]
+): string {
+  const current = parseMultiChoiceSymbols(currentValue);
+  const exists = current.includes(symbol);
+  const next = exists ? current.filter(s => s !== symbol) : [...current, symbol];
+
+  // 選択肢の表示順（ア→イ→ウ… / A→B→C… / ①→②→③…）にソート
+  next.sort((a, b) => {
+    const ia = orderedSymbols.indexOf(a);
+    const ib = orderedSymbols.indexOf(b);
+    if (ia === -1 && ib === -1) return a.localeCompare(b);
+    if (ia === -1) return 1;
+    if (ib === -1) return -1;
+    return ia - ib;
+  });
+
+  return next.join('、');
+}
+
+/**
+ * 数値・分数文字列から純粋な数値部分（例: "36g" -> "36", "毎秒20m" -> "20"）を取り出す補助関数
+ */
+function stripCommonUnits(normalized: string): string {
+  return normalized
+    .replace(/^毎[秒分時]/, '')
+    .replace(/(cm²|cm2|cm³|cm3|cm|mm|km|m|kg|mg|g|ml|l|円|人|個|本|回|回目|日間|日|週間後|秒後|秒|分後|分|時間|度|°|種類|通り|か所|番目|%|％)$/i, '')
+    .replace(/,/g, '')
+    .trim();
+}
+
+/**
+ * 非記述スロット（choice / multi_choice / numeric / term）の共通自動採点関数
+ * FinalChallengePage と ExamReviewPage で100%同一の判定ロジックを共有する
+ */
+export function evaluateSlotAnswer(
+  slot: ChallengeSlot,
+  userAnswer: string,
+  stage: 1 | 2 = 1
+): boolean {
+  const userTrimmed = (userAnswer || '').trim();
+  if (!userTrimmed) return false;
+
+  const expectedRaw = (
+    stage === 1 ? slot.correctAnswer : slot.stage2CorrectAnswer || slot.correctAnswer
+  ).trim();
+
+  const candidates = [expectedRaw, ...(slot.acceptableAnswers || [])].filter(Boolean);
+
+  // 1. 複数選択（順序・区切り記号の違いを吸収し、完全集合一致で判定）
+  if (slot.answerType === 'multi_choice') {
+    const userSet = new Set(parseMultiChoiceSymbols(userTrimmed).map(s => s.toLowerCase()));
+    if (userSet.size === 0) return false;
+
+    return candidates.some(cand => {
+      const expectedSet = new Set(parseMultiChoiceSymbols(cand).map(s => s.toLowerCase()));
+      if (expectedSet.size !== userSet.size) return false;
+      for (const sym of expectedSet) {
+        if (!userSet.has(sym)) return false;
+      }
+      return true;
+    });
+  }
+
+  // 2. 通常の一致判定（全角半角・大文字小文字を正規化）
+  const normUser = normalizeAnswerText(userTrimmed);
+  for (const cand of candidates) {
+    if (normUser === normalizeAnswerText(cand)) {
+      return true;
+    }
+  }
+
+  // 3. 数値問題（単位の省略や全角数字・カンマ区切りを許容）
+  if (slot.answerType === 'numeric') {
+    const userBare = stripCommonUnits(normUser);
+    if (userBare.length > 0) {
+      for (const cand of candidates) {
+        const candBare = stripCommonUnits(normalizeAnswerText(cand));
+        if (candBare.length > 0 && userBare === candBare) {
+          return true;
+        }
+      }
+    }
+  }
+
+  return false;
+}

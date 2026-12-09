@@ -304,6 +304,18 @@
 - **単問学習（本日の診察）連動と選択肢テキスト保証**:
   - `past-exam-questions.ts` の出典表記は学校名をハードコードせず `getExamMeta(year)` から動的生成すること。図表・グラフ選択問題であっても `options` に bare symbol（`['ア', 'イ']` のみ）を置かず、必ず識別テキスト（例: `'ア 図のグラフア'`）を付与して `prompt-leakage.test.ts` を通過させること。
 
+### 53 過去問解答用紙における出題形式・入力UI・共通採点ロジックの完全一致原則
+- **複数選択（`multi_choice`）のトグル選択と集合一致採点**:
+  - `answerType === 'multi_choice'` の設問は単一選択として扱わず、複数記号のトグル選択・個別解除ができ、表示順（ア→イ→ウ… / A→B→C…）に整列して `、` 区切りで保持すること。
+  - 本番提出時（`FinalChallengePage`）と見直し画面（`ExamReviewPage`）の採点は必ず共通関数 `evaluateSlotAnswer`（`src/utils/exam-grading.ts`）に統一し、複数選択は順序・区切り記号の違い（`、` / `, `）を吸収した完全集合一致で判定すること。
+- **国語大問1の漢字専用グリッド適用条件の厳密化**:
+  - `currentSubject === 'kokugo' && sec.sectionNumber === 1` だけで無条件に漢字1行入力グリッドを適用してはならない（大問一から読解問題が始まる学校では選択・記述欄が破壊される）。必ず `sec.slots.every(s => s.answerType === 'term')` を満たす場合のみ適用すること。
+- **分数・単位付き数値（`numeric`）の入力保証と許容解答評価**:
+  - `<input type="number">` は分数（`5/6`, `1/6` 等）や単位付き解答を入力不能にするため、`type="text" inputMode="decimal"` を使用し、採点側で `acceptableAnswers`・全角半角正規化・単位省略一致を確実に評価すること。
+- **ラベルの「大問N」二重表示防止**:
+  - `slot.label` が既に `大問` で始まっている場合、UI側で `大問{sec.sectionNumber}` を重ねて付与しないこと。
+
+
 
 
 
