@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Subject } from '../../types';
-import type { ChallengeSection } from '../../data/final-challenge-data';
+import type { ChallengeSection, ExamYear } from '../../data/final-challenge-data';
 import type { PageContent } from '../../data/final-challenge-pages';
 import { ENABLE_TEXT_VIEW } from '../../utils/final-challenge-storage';
 import { sound } from '../../utils/sound-effects';
@@ -9,7 +9,7 @@ import styles from '../../pages/FinalChallengePage.module.css';
 
 export interface ExamProblemViewerProps {
   stage?: 1 | 2;
-  currentYear: number;
+  currentYear: ExamYear;
   currentSubject: Subject;
   currentSubjectLabel: string;
   currentPage: number;

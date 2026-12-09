@@ -133,7 +133,9 @@ export const ExamReviewPage: React.FC<ExamReviewPageProps> = ({
   const activePageContents = useMemo(() => {
     if (controlledPageContents) return controlledPageContents;
     return (
-      STAGE1_PAGE_CONTENTS_BY_YEAR_AND_SUBJECT[year]?.[subject] ||
+      (typeof year === 'number'
+        ? STAGE1_PAGE_CONTENTS_BY_YEAR_AND_SUBJECT[year]?.[subject]
+        : undefined) ||
       STAGE1_PAGE_CONTENTS_BY_SUBJECT[subject] ||
       STAGE1_PAGE_CONTENTS
     );

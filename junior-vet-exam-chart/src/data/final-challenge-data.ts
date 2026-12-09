@@ -1020,8 +1020,34 @@ export {
 
 import { FINAL_CHALLENGE_2025_DATA_BY_SUBJECT } from "./final-challenge-2025-data";
 import { FINAL_CHALLENGE_2026_DATA_BY_SUBJECT } from "./final-challenge-2026-data";
+import { FINAL_CHALLENGE_KANTOGAKUIN_2026_1A_DATA_BY_SUBJECT } from "./final-challenge-kantogakuin-2026-1a";
+import { FINAL_CHALLENGE_KANTOGAKUIN_2026_1B_DATA_BY_SUBJECT } from "./final-challenge-kantogakuin-2026-1b";
+import { FINAL_CHALLENGE_KANTOGAKUIN_2026_1C_DATA_BY_SUBJECT } from "./final-challenge-kantogakuin-2026-1c";
 
-export type SchoolId = 'yasuda' | 'kantogakuin';
+export {
+  FINAL_CHALLENGE_KANTOGAKUIN_2026_1A_SANSU_SECTIONS,
+  FINAL_CHALLENGE_KANTOGAKUIN_2026_1A_SHAKAI_SECTIONS,
+  FINAL_CHALLENGE_KANTOGAKUIN_2026_1A_RIKA_SECTIONS,
+  FINAL_CHALLENGE_KANTOGAKUIN_2026_1A_KOKUGO_SECTIONS,
+  FINAL_CHALLENGE_KANTOGAKUIN_2026_1A_DATA_BY_SUBJECT,
+} from "./final-challenge-kantogakuin-2026-1a";
+
+export {
+  FINAL_CHALLENGE_KANTOGAKUIN_2026_1B_SANSU_SECTIONS,
+  FINAL_CHALLENGE_KANTOGAKUIN_2026_1B_KOKUGO_SECTIONS,
+  FINAL_CHALLENGE_KANTOGAKUIN_2026_1B_DATA_BY_SUBJECT,
+} from "./final-challenge-kantogakuin-2026-1b";
+
+export {
+  FINAL_CHALLENGE_KANTOGAKUIN_2026_1C_SANSU_SECTIONS,
+  FINAL_CHALLENGE_KANTOGAKUIN_2026_1C_SHAKAI_SECTIONS,
+  FINAL_CHALLENGE_KANTOGAKUIN_2026_1C_RIKA_SECTIONS,
+  FINAL_CHALLENGE_KANTOGAKUIN_2026_1C_KOKUGO_SECTIONS,
+  FINAL_CHALLENGE_KANTOGAKUIN_2026_1C_DATA_BY_SUBJECT,
+} from "./final-challenge-kantogakuin-2026-1c";
+
+export type ExamSchoolId = 'yasuda' | 'kantogakuin';
+export type SchoolId = ExamSchoolId;
 export type YasudaExamYear = 2026 | 2025 | 2024 | 2023 | 2022;
 export type KantoGakuinExamKey =
   | 'kantogakuin-2026-1a'
@@ -1039,7 +1065,7 @@ export interface SubjectChallengeData {
 
 export interface ExamMeta {
   key: ExamYear;
-  schoolId: SchoolId;
+  schoolId: ExamSchoolId;
   schoolName: string;
   shortSchoolName: string;
   yearNumber: number;
@@ -1050,7 +1076,7 @@ export interface ExamMeta {
 }
 
 export const EXAM_SCHOOLS: {
-  id: SchoolId;
+  id: ExamSchoolId;
   name: string;
   shortName: string;
   years: ExamYear[];
@@ -1176,7 +1202,31 @@ export function parseExamYearParam(raw: string | null): ExamYear {
   return 2024;
 }
 
-export const SUPPORTED_EXAM_YEARS: ExamYear[] = [2026, 2025, 2024, 2023, 2022];
+export function formatExamId(year: ExamYear, subject: Subject): string {
+  if (typeof year === 'string') {
+    return `${year}-${subject}`;
+  }
+  return `yasuda-${year}-${subject}`;
+}
+
+export function formatExamIdLabel(examId: string): string {
+  if (examId.includes('kantogakuin-2026-1a')) return '関東学院 2026年度 一期A';
+  if (examId.includes('kantogakuin-2026-1b')) return '関東学院 2026年度 一期B';
+  if (examId.includes('kantogakuin-2026-1c')) return '関東学院 2026年度 一期C';
+  const match = examId.match(/202\d/);
+  return match ? `${match[0]}年度` : '2024年度';
+}
+
+export const SUPPORTED_EXAM_YEARS: ExamYear[] = [
+  2026,
+  2025,
+  2024,
+  2023,
+  2022,
+  'kantogakuin-2026-1a',
+  'kantogakuin-2026-1b',
+  'kantogakuin-2026-1c',
+];
 
 export const FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT: Record<
   ExamYear,
@@ -1187,8 +1237,8 @@ export const FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT: Record<
   2024: FINAL_CHALLENGE_DATA_BY_SUBJECT,
   2023: FINAL_CHALLENGE_2023_DATA_BY_SUBJECT,
   2022: FINAL_CHALLENGE_2022_DATA_BY_SUBJECT,
-  'kantogakuin-2026-1a': {},
-  'kantogakuin-2026-1b': {},
-  'kantogakuin-2026-1c': {},
+  'kantogakuin-2026-1a': FINAL_CHALLENGE_KANTOGAKUIN_2026_1A_DATA_BY_SUBJECT,
+  'kantogakuin-2026-1b': FINAL_CHALLENGE_KANTOGAKUIN_2026_1B_DATA_BY_SUBJECT,
+  'kantogakuin-2026-1c': FINAL_CHALLENGE_KANTOGAKUIN_2026_1C_DATA_BY_SUBJECT,
 };
 

@@ -3,6 +3,7 @@ import type { SampleQuestion } from './sample-data';
 import {
   FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT,
   SUPPORTED_EXAM_YEARS,
+  getExamMeta,
   type ExamYear,
   type ChallengeSlot,
   type ChallengeSection,
@@ -101,10 +102,16 @@ export function convertSlotToSampleQuestion(
   // ヒント2段階（問題・解答に即した具体解法ヒントを動的生成）
   const hints = generateSlotHints(year, subject, section, slot);
 
+  // 学校・回次メタデータから出典表記を動的生成
+  const examMeta = getExamMeta(year);
+  const sourceLabel = examMeta.sessionLabel
+    ? `${examMeta.yearNumber}年度 ${examMeta.schoolName} ${examMeta.sessionLabel} ${subjectJa}`
+    : `${examMeta.yearNumber}年度 ${examMeta.schoolName} ${subjectJa}`;
+
   // 解説
   const explanation = {
     resultSummary: `正解は「${targetAnswer}」です。`,
-    keyTakeaway: `${year}年度 安田学園中学校 ${subjectJa}（${section.title}）`,
+    keyTakeaway: `${sourceLabel}（${section.title}）`,
     reasoning: `過去問の実戦類題を繰り返し解いて、入試本番で確実に得点できる力を養いましょう！`,
   };
 
@@ -115,7 +122,7 @@ export function convertSlotToSampleQuestion(
     prompt: slot.stage2Prompt || slot.label,
     category: section.title,
     skillTitle: section.title,
-    source: `${year}年度 安田学園中学校 ${subjectJa}`,
+    source: sourceLabel,
     originalScan: {
       year,
       subject,
@@ -280,21 +287,27 @@ export function selectBalancedDailyExamQuestions(
     return shuffleArray(pool);
   }
 
-  // 年度ごとに問題を分類
-  const questionsByYear: Record<number, SampleQuestion[]> = {
+  // 年度・回次ごとに問題を分類
+  const questionsByYear: Record<ExamYear, SampleQuestion[]> = {
     2026: [],
     2025: [],
     2024: [],
     2023: [],
     2022: [],
+    'kantogakuin-2026-1a': [],
+    'kantogakuin-2026-1b': [],
+    'kantogakuin-2026-1c': [],
   };
 
   for (const q of pool) {
     const id = q.id || '';
     const src = q.source || '';
-    let matchedYear = 2024; // デフォルト
+    let matchedYear: ExamYear = 2024; // デフォルト
 
-    if (id.includes('2026') || src.includes('2026')) matchedYear = 2026;
+    if (id.includes('kantogakuin-2026-1a') || src.includes('一期A')) matchedYear = 'kantogakuin-2026-1a';
+    else if (id.includes('kantogakuin-2026-1b') || src.includes('一期B')) matchedYear = 'kantogakuin-2026-1b';
+    else if (id.includes('kantogakuin-2026-1c') || src.includes('一期C')) matchedYear = 'kantogakuin-2026-1c';
+    else if (id.includes('2026') || src.includes('2026')) matchedYear = 2026;
     else if (id.includes('2025') || src.includes('2025')) matchedYear = 2025;
     else if (id.includes('2023') || src.includes('2023')) matchedYear = 2023;
     else if (id.includes('2022') || src.includes('2022')) matchedYear = 2022;

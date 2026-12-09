@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import type { Subject } from '../types';
 import { getExamScanImageUrl, getExamScanPageCount } from '../utils/exam-scan-helper';
+import { getExamMeta, type ExamYear } from '../data/final-challenge-data';
 import { useBodyScrollLock } from '../utils/use-body-scroll-lock';
 import { sound } from '../utils/sound-effects';
 import { usePinchToZoom } from '../utils/use-pinch-to-zoom';
@@ -8,7 +9,7 @@ import { usePinchToZoom } from '../utils/use-pinch-to-zoom';
 export interface OriginalScanModalProps {
   isOpen: boolean;
   onClose: () => void;
-  year: number;
+  year: number | string;
   subject: Subject;
   initialType?: 'mondai' | 'kaito';
   initialPage?: number;
@@ -116,9 +117,16 @@ export const OriginalScanModal: React.FC<OriginalScanModalProps> = ({
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           <span style={{ fontSize: '15px', fontWeight: 800 }}>
-            {scanType === 'kaito'
-              ? `✅ 模範解答原本 (${year}年度)`
-              : (title || `📸 問題用紙原本 (${year}年度)`)}
+            {(() => {
+              const meta = getExamMeta(year as ExamYear);
+              const label =
+                meta.schoolId === 'kantogakuin'
+                  ? `${meta.shortSchoolName} ${meta.displayLabel}`
+                  : `${year}年度`;
+              return scanType === 'kaito'
+                ? `✅ 模範解答原本 (${label})`
+                : (title || `📸 問題用紙原本 (${label})`);
+            })()}
           </span>
           {allowSwitchType && (
             <div
