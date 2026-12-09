@@ -111,4 +111,54 @@ describe('exam-scores utility tests & 報酬ランク検証', () => {
     expect(all[2026].rika.bestScore).toBeNull();
     expect(all[2024].sansu.bestScore).toBeNull();
   });
+
+  it('安田学園2026年度と関東学院2026年度(一期A/B/C)のスコアが混線せず独立集計されること', () => {
+    const history: FinalChallengeResult[] = [
+      {
+        id: 10,
+        examId: 'kantogakuin-2026-1a-sansu-stage1',
+        stage: 1,
+        score: 92,
+        totalScore: 100,
+        passed: true,
+        timestamp: 5000,
+        questionScores: {},
+      },
+      {
+        id: 11,
+        examId: 'kantogakuin-2026-1b-sansu-stage1',
+        stage: 1,
+        score: 75,
+        totalScore: 100,
+        passed: true,
+        timestamp: 6000,
+        questionScores: {},
+      },
+      {
+        id: 12,
+        examId: 'yasuda-2026-sansu',
+        stage: 1,
+        score: 64,
+        totalScore: 100,
+        passed: true,
+        timestamp: 7000,
+        questionScores: {},
+      },
+    ];
+
+    const yasuda2026 = getExamScoreSummary(history, 2026, 'sansu');
+    expect(yasuda2026.bestScore).toBe(64);
+    expect(yasuda2026.attemptCount).toBe(1);
+
+    const kanto1a = getExamScoreSummary(history, 'kantogakuin-2026-1a', 'sansu');
+    expect(kanto1a.bestScore).toBe(92);
+    expect(kanto1a.attemptCount).toBe(1);
+
+    const kanto1b = getExamScoreSummary(history, 'kantogakuin-2026-1b', 'sansu');
+    expect(kanto1b.bestScore).toBe(75);
+    expect(kanto1b.attemptCount).toBe(1);
+
+    const kanto1c = getExamScoreSummary(history, 'kantogakuin-2026-1c', 'sansu');
+    expect(kanto1c.bestScore).toBeNull();
+  });
 });
