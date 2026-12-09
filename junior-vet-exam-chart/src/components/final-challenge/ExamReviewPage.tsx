@@ -23,6 +23,7 @@ import { APP_TERMS } from '../../constants/terms';
 import { sound } from '../../utils/sound-effects';
 import { ExamProblemViewer } from './ExamProblemViewer';
 import { getExamScanImageUrl, getExamScanPageCount } from '../../utils/exam-scan-helper';
+import { evaluateSlotAnswer } from '../../utils/exam-grading';
 import styles from './ExamReviewPage.module.css';
 
 export interface ExamReviewPageProps {
@@ -196,8 +197,7 @@ export const ExamReviewPage: React.FC<ExamReviewPageProps> = ({
         };
       } else {
         const userAns = (answers[slot.id] || '').trim();
-        const expected = (slot.correctAnswer || '').trim();
-        const isCorrect = userAns.toLowerCase() === expected.toLowerCase();
+        const isCorrect = evaluateSlotAnswer(slot, userAns, 1);
         map[slot.id] = {
           isAnswered: userAns.length > 0,
           isEvaluated: true,

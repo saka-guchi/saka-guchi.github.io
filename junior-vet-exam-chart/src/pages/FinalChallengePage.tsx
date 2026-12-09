@@ -27,6 +27,7 @@ import { BUILTIN_YASUDA_PACK } from '../data/curriculum';
 import { DoctorCertificateModal } from '../components/DoctorCertificateModal';
 import { FinalExamHistoryModal } from '../components/FinalExamHistoryModal';
 import { getExamScoreSummary, getExamBadgeTier, getExamBadgeInfo } from '../utils/exam-scores';
+import { evaluateSlotAnswer, parseMultiChoiceSymbols, toggleMultiChoiceSymbol } from '../utils/exam-grading';
 import { sound } from '../utils/sound-effects';
 import { awardSessionPoints } from '../utils/points-manager';
 import { SubmitConfirmModal } from '../components/final-challenge/SubmitConfirmModal';
@@ -320,9 +321,7 @@ export const FinalChallengePage: React.FC = () => {
           if (isOk) correctCount++;
           questionScores[slot.id] = { isCorrect: isOk, userSelfScored: true };
         } else {
-          const userAns = (answers[slot.id] || '').trim();
-          const expected = (stage === 1 ? slot.correctAnswer : slot.stage2CorrectAnswer || slot.correctAnswer).trim();
-          const isOk = userAns.toLowerCase() === expected.toLowerCase();
+          const isOk = evaluateSlotAnswer(slot, answers[slot.id] || '', stage);
           if (isOk) correctCount++;
           questionScores[slot.id] = { isCorrect: isOk, userSelfScored: false };
         }
@@ -699,6 +698,12 @@ export const FinalChallengePage: React.FC = () => {
                 ? sec.slots.filter(s => s.questionNumber === '1')
                 : [];
               const isRikaSubGroup = rikaSubSlots.length > 1 && rikaSubSlots.some(s => Boolean(s.partNumber));
+              // 国語大問1の漢字専用グリッドは、全スロットが漢字語句(term)のセクション（安田学園等）にのみ適用する
+              const isKokugoKanjiGridSection =
+                currentSubject === 'kokugo' &&
+                sec.sectionNumber === 1 &&
+                sec.slots.length > 0 &&
+                sec.slots.every(s => s.answerType === 'term');
 
               return (
                 <div key={sec.sectionNumber} className={styles.sectionGroup}>
@@ -732,7 +737,7 @@ export const FinalChallengePage: React.FC = () => {
                   )}
 
                   {/* 国語大問1の漢字10問（書き取り・読み）は専用グリッドでスッキリ配置 */}
-                  {currentSubject === 'kokugo' && sec.sectionNumber === 1 && (
+                  {isKokugoKanjiGridSection && (
                     <div style={{ marginBottom: '12px' }}>
                       <div style={{ fontSize: '12px', fontWeight: 'bold', color: '#be123c', marginBottom: '6px' }}>
                         ✏️ 漢字の書き取り（①〜⑤）と読み（⑥〜⑩）
@@ -764,7 +769,7 @@ export const FinalChallengePage: React.FC = () => {
                   {/* その他の設問 */}
                   {sec.slots
                     .filter(s => !(isRikaSubGroup && s.questionNumber === '1'))
-                  .filter(s => !(currentSubject === 'kokugo' && sec.sectionNumber === 1))
+                  .filter(() => !isKokugoKanjiGridSection)
                   .map(slot => {
                     const currentAns = answers[slot.id] || '';
                     const ansLen = currentAns.length;
@@ -779,7 +784,7 @@ export const FinalChallengePage: React.FC = () => {
                       <div key={slot.id} className={styles.slotItem} style={{ marginBottom: '12px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '4px' }}>
                           <label style={{ fontWeight: 'bold' }}>
-                            大問{sec.sectionNumber} {slot.label}:
+                            {slot.label.startsWith('大問') ? slot.label : `大問${sec.sectionNumber} ${slot.label}`}:
                           </label>
                           {hasJump && (
                             <button
@@ -830,8 +835,9 @@ export const FinalChallengePage: React.FC = () => {
                           <input
                             id={`numeric-input-${slot.id}`}
                             name={`numeric_${slot.id}`}
-                            type="number"
-                            placeholder="数値を入力"
+                            type="text"
+                            inputMode="decimal"
+                            placeholder="数値・分数を入力（例: 12、5/6）"
                             className={styles.textInput}
                             value={currentAns}
                             onChange={e => handleInputChange(slot.id, e.target.value)}
@@ -847,16 +853,27 @@ export const FinalChallengePage: React.FC = () => {
                             {(() => {
                               const opts = (stage === 2 && slot.stage2Options) ? slot.stage2Options : (slot.options || []);
                               const symbolList = opts.map(o => o.trim().slice(0, 1)).filter(s => s.length > 0);
+                              const isMulti = slot.answerType === 'multi_choice';
+                              const selectedSymbols = isMulti
+                                ? parseMultiChoiceSymbols(currentAns)
+                                : currentAns
+                                ? [currentAns]
+                                : [];
                               return (
                                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
                                   {symbolList.map(sym => {
-                                    const isSelected = currentAns === sym;
+                                    const isSelected = selectedSymbols.includes(sym);
                                     return (
                                       <button
                                         key={sym}
                                         type="button"
                                         onClick={() => {
-                                          handleInputChange(slot.id, isSelected ? '' : sym);
+                                          if (isMulti) {
+                                            const nextVal = toggleMultiChoiceSymbol(currentAns, sym, symbolList);
+                                            handleInputChange(slot.id, nextVal);
+                                          } else {
+                                            handleInputChange(slot.id, isSelected ? '' : sym);
+                                          }
                                         }}
                                         style={{
                                           minWidth: '44px',
@@ -888,7 +905,7 @@ export const FinalChallengePage: React.FC = () => {
                                         marginLeft: '4px',
                                       }}
                                     >
-                                      ✓ 選択中: 【{currentAns}】
+                                      ✓ 選択中{isMulti ? '（複数可）' : ''}: 【{currentAns}】
                                     </span>
                                   )}
                                 </div>
