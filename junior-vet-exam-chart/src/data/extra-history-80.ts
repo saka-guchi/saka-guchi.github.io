@@ -1231,6 +1231,8 @@ export interface ReferenceBookInfo {
   totalFiguresOrItems: number;
   availableQuestionsCount: number;
   status: 'available' | 'coming_soon';
+  mode?: 'quiz_4choice' | 'image_mask';
+  sessionUnitLabel?: string;
 }
 
 export const REFERENCE_BOOKS: ReferenceBookInfo[] = [
@@ -1245,7 +1247,24 @@ export const REFERENCE_BOOKS: ReferenceBookInfo[] = [
     coverEmoji: '📕',
     totalFiguresOrItems: 80,
     availableQuestionsCount: HISTORY_80_FIGURES.length,
-    status: 'available'
+    status: 'available',
+    mode: 'quiz_4choice',
+    sessionUnitLabel: '10問'
+  },
+  {
+    id: 'pokederu-shakai-seiji',
+    title: '中学入試 でる順 ポケでる 社会 政治・国際（四訂版）',
+    shortTitle: 'ポケでる社会 政治・国際',
+    subject: 'shakai',
+    subjectLabel: '出題教科：🗾 社会',
+    badgeText: '💊 知識の処方箋 第2弾',
+    description: '国会・憲法・国際・経済・グラフ・しくみ図を赤シート風ふせん＆忘却曲線でまるごと攻略！',
+    coverEmoji: '📘',
+    totalFiguresOrItems: 205,
+    availableQuestionsCount: 205,
+    status: 'available',
+    mode: 'image_mask',
+    sessionUnitLabel: '5枚'
   },
   {
     id: 'science-keywords',

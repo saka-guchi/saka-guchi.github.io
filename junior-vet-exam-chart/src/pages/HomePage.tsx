@@ -15,6 +15,10 @@ import { fireConfetti } from '../utils/confetti';
 import { getDaysUntilExam } from '../utils/countdown-helper';
 import { AnimatedVetPet } from '../components/AnimatedVetPet';
 import { ReferenceBookQuizModal } from '../components/ReferenceBookQuizModal';
+import { ImageMaskStudyModal } from '../components/ImageMaskStudyModal';
+import { REFERENCE_BOOKS } from '../data/extra-history-80';
+import { POKEDERU_SHAKAI_DATA } from '../data/pokederu-shakai-seiji';
+import { getRefBookProgress, getRefBookDueCount } from '../utils/reference-book-store';
 import type { Subject, FinalChallengeResult } from '../types';
 import { db } from '../db';
 import {
@@ -125,6 +129,7 @@ export const HomePage: React.FC = () => {
   const [isFlashCardModalOpen, setIsFlashCardModalOpen] = useState(false);
   const [activePatientSkillId, setActivePatientSkillId] = useState<string | null>(null);
   const [activeRefBookId, setActiveRefBookId] = useState<string | null>(null);
+  const [selectedRefBookId, setSelectedRefBookId] = useState<string>('history-80');
   const [refBookTick, setRefBookTick] = useState<number>(0);
 
   // テーマ・サウンド状態
@@ -313,12 +318,31 @@ export const HomePage: React.FC = () => {
     }
   })();
 
+  const availableRefBooks = REFERENCE_BOOKS.filter(b => b.status === 'available');
+  const selectedRefBook =
+    availableRefBooks.find(b => b.id === selectedRefBookId) || availableRefBooks[0];
+
   const isRefBookPaused = (() => {
+    void refBookTick;
     try {
-      return Boolean(localStorage.getItem('jvet:refbook-paused:history-80'));
+      return Boolean(localStorage.getItem(`jvet:refbook-paused:${selectedRefBook.id}`));
     } catch {
       return false;
     }
+  })();
+
+  const selectedRefBookProgress = (() => {
+    void refBookTick;
+    return getRefBookProgress(selectedRefBook.id);
+  })();
+
+  const pokederuDueCount = (() => {
+    void refBookTick;
+    if (selectedRefBook.id !== 'pokederu-shakai-seiji') return 0;
+    return getRefBookDueCount(
+      'pokederu-shakai-seiji',
+      POKEDERU_SHAKAI_DATA.cards.map(c => c.id)
+    );
   })();
 
   const getStartButtonLabel = () => {
@@ -779,9 +803,46 @@ export const HomePage: React.FC = () => {
                 いろんな参考書の知識を吸収しよう
               </p>
 
+              <div
+                className={styles.refBookSelectorTray}
+                role="tablist"
+                aria-label="参考書をえらぶ"
+              >
+                {availableRefBooks.map(book => {
+                  const isActive = book.id === selectedRefBook.id;
+                  return (
+                    <button
+                      key={book.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`${styles.refBookTabBtn} ${isActive ? styles.refBookTabBtnActive : ''}`}
+                      onClick={() => {
+                        sound.playPop();
+                        setSelectedRefBookId(book.id);
+                      }}
+                      data-testid={`select-refbook-${book.id}`}
+                    >
+                      {book.coverEmoji} {book.id === 'history-80' ? '歴史人物80' : 'ポケでる政治・国際'}
+                    </button>
+                  );
+                })}
+              </div>
+
               <div className={styles.extraBookInfoRow}>
-                <span className={styles.extraBookTitle}>📕 歴史人物80</span>
+                <span className={styles.extraBookTitle}>
+                  {selectedRefBook.coverEmoji} {selectedRefBook.shortTitle}
+                </span>
                 <span className={styles.extraSubjectPill}>🗾 社会</span>
+              </div>
+              <div className={styles.refBookSubMeta}>
+                <span>
+                  マスター: {selectedRefBookProgress.masteredIds.length} / {selectedRefBook.availableQuestionsCount}
+                  {selectedRefBook.mode === 'image_mask' ? '枚' : '人'}
+                </span>
+                {selectedRefBook.mode === 'image_mask' && pokederuDueCount > 0 && (
+                  <span className={styles.refBookDueBadge}>🧠 復習待ち {pokederuDueCount}枚</span>
+                )}
               </div>
 
 
@@ -792,11 +853,11 @@ export const HomePage: React.FC = () => {
                 className={styles.extraStartBtn}
                 onClick={() => {
                   sound.playPop();
-                  setActiveRefBookId('history-80');
+                  setActiveRefBookId(selectedRefBook.id);
                 }}
                 data-testid="start-extra-book-btn"
               >
-                {isRefBookPaused ? '⏳' : '▶'} 知識の処方箋をつくる（10問）
+                {isRefBookPaused ? '⏳' : '▶'} 知識の処方箋をつくる（{selectedRefBook.sessionUnitLabel || '10問'}）
               </button>
             </div>
           </section>        </div>
@@ -2043,11 +2104,19 @@ export const HomePage: React.FC = () => {
 
       {/* 知識の処方箋・名作参考書特訓モーダル */}
       {activeRefBookId && (
-        <ReferenceBookQuizModal
-          bookId={activeRefBookId}
-          onClose={() => setActiveRefBookId(null)}
-          onUpdate={() => setRefBookTick(t => t + 1)}
-        />
+        activeRefBookId === 'pokederu-shakai-seiji' ? (
+          <ImageMaskStudyModal
+            bookId={activeRefBookId}
+            onClose={() => setActiveRefBookId(null)}
+            onUpdate={() => setRefBookTick(t => t + 1)}
+          />
+        ) : (
+          <ReferenceBookQuizModal
+            bookId={activeRefBookId}
+            onClose={() => setActiveRefBookId(null)}
+            onUpdate={() => setRefBookTick(t => t + 1)}
+          />
+        )
       )}
     </div>
   );
