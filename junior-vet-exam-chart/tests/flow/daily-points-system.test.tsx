@@ -178,4 +178,27 @@ describe('獣医師ストーリー ＆ どうぶつ元気のもと統合 UI/UX �
     expect(challengeBadge).toBeInTheDocument();
     expect(challengeBadge).toHaveTextContent(/元気のもと \+20個/);
   });
+
+  it('8. 手帳の獣医師ランク一覧に院長より先の5ランクが表示され、最高ランク到達時はホーム画面に最高ランク達成が表示されること', () => {
+    awardSessionPoints(5000, 'vet_challenge');
+
+    render(
+      <MemoryRouter>
+        <HomePage />
+      </MemoryRouter>
+    );
+
+    const rankCard = screen.getByTestId('current-rank-card');
+    expect(rankCard).toHaveTextContent('伝説のマスター獣医師');
+    expect(rankCard).toHaveTextContent('最高ランク「伝説のマスター獣医師」達成！');
+
+    fireEvent.click(screen.getByTestId('story-card-notebook-btn'));
+
+    expect(screen.getByTestId('rank-item-7')).toHaveTextContent('総院長');
+    expect(screen.getByTestId('rank-item-8')).toHaveTextContent('動物レスキュー隊長');
+    expect(screen.getByTestId('rank-item-9')).toHaveTextContent('獣医学博士');
+    expect(screen.getByTestId('rank-item-10')).toHaveTextContent('世界の動物ドクター');
+    expect(screen.getByTestId('rank-item-11')).toHaveTextContent('伝説のマスター獣医師');
+    expect(screen.getByTestId('rank-item-11')).toHaveTextContent('いまここ！');
+  });
 });

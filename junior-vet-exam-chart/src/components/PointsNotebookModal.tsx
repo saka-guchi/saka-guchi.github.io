@@ -183,7 +183,7 @@ export const PointsNotebookModal: React.FC<PointsNotebookModalProps> = ({ onClos
                         <div className={styles.rankItemTitle}>
                           {rank.title}
                           <span style={{ fontSize: '11px', color: '#64748b', marginLeft: '6px', fontWeight: 'normal' }}>
-                            ({rank.minPoints} こ〜)
+                            ({rank.minPoints.toLocaleString()} こ〜)
                           </span>
                         </div>
                         
@@ -194,7 +194,7 @@ export const PointsNotebookModal: React.FC<PointsNotebookModalProps> = ({ onClos
                       {isCleared && <span className={styles.rankStatusBadgeCleared}>達成 ✓</span>}
                       {isLocked && (
                         <span className={styles.rankStatusBadgeLocked}>
-                          あと {Math.max(0, rank.minPoints - summary.totalPoints)} こ
+                          あと {Math.max(0, rank.minPoints - summary.totalPoints).toLocaleString()} こ
                         </span>
                       )}
                     </div>

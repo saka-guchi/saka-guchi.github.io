@@ -83,11 +83,38 @@ describe('points-manager 獣医師ストーリー＆元気のもと基盤テス�
     expect(bySource.prescription).toBe(10);
   });
 
-  it('最高ランクに達した場合のサマリー計算が安全であること', () => {
+  it('院長より先の5ランク（Lv.7〜Lv.11）が昇順に定義され、正しくランク判定されること', () => {
+    expect(VET_RANKS).toHaveLength(11);
+    for (let i = 1; i < VET_RANKS.length; i++) {
+      expect(VET_RANKS[i].rankLevel).toBe(VET_RANKS[i - 1].rankLevel + 1);
+      expect(VET_RANKS[i].minPoints).toBeGreaterThan(VET_RANKS[i - 1].minPoints);
+    }
+
+    expect(getVetRank(800).title).toBe('院長');
+    expect(getVetRank(800).storyChapter).toBe('第6章: 病院をまかされる日');
+    expect(getVetRank(1200).title).toBe('総院長');
+    expect(getVetRank(1800).title).toBe('動物レスキュー隊長');
+    expect(getVetRank(2500).title).toBe('獣医学博士');
+    expect(getVetRank(3500).title).toBe('世界の動物ドクター');
+    expect(getVetRank(5000).title).toBe('伝説のマスター獣医師');
+  });
+
+  it('院長到達時は次の目標として総院長が示されること', () => {
     awardSessionPoints(1000, 'vet_challenge');
     const summary = getPointsSummary();
     expect(summary.currentRank.title).toBe('院長');
-    expect(summary.currentRank.storyChapter).toBe('最終章: 病院をまかされる日');
+    expect(summary.currentRank.storyChapter).toBe('第6章: 病院をまかされる日');
+    expect(summary.nextRank?.title).toBe('総院長');
+    expect(summary.pointsToNextRank).toBe(200);
+    expect(summary.rankProgressPercent).toBe(50);
+  });
+
+  it('最高ランク（伝説のマスター獣医師）に達した場合のサマリー計算が安全であること', () => {
+    awardSessionPoints(5000, 'vet_challenge');
+    const summary = getPointsSummary();
+    expect(summary.currentRank.rankLevel).toBe(11);
+    expect(summary.currentRank.title).toBe('伝説のマスター獣医師');
+    expect(summary.currentRank.storyChapter).toBe('最終章: 伝説のマスター獣医師へ');
     expect(summary.nextRank).toBeNull();
     expect(summary.pointsToNextRank).toBe(0);
     expect(summary.rankProgressPercent).toBe(100);
