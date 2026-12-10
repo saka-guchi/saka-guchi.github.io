@@ -855,11 +855,13 @@ export const HomePage: React.FC = () => {
                     次の目標：<strong>{pointsSummary.nextRank.title}</strong>
                   </span>
                   <span>
-                    元気のもと あと <strong>{pointsSummary.pointsToNextRank} こ</strong>
+                    元気のもと あと <strong>{pointsSummary.pointsToNextRank.toLocaleString()} こ</strong>
                   </span>
                 </>
               ) : (
-                <span>🏆 「森の動物病院 院長」就任！</span>
+                <span>
+                  {pointsSummary.currentRank.badge} 最高ランク「{pointsSummary.currentRank.title}」達成！
+                </span>
               )}
             </div>
             <div className={styles.storyProgressBarBg} aria-label="ランクアップ進捗バー">
