@@ -449,7 +449,6 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
                   data-testid="rate-again-btn"
                 >
                   <span className={styles.ratingMain}>🔁 まだあやしい</span>
-                  <span className={styles.ratingSub}>10分後に復習</span>
                 </button>
                 <button
                   type="button"
@@ -458,7 +457,6 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
                   data-testid="rate-hard-btn"
                 >
                   <span className={styles.ratingMain}>🤔 少し迷った</span>
-                  <span className={styles.ratingSub}>もう一回確認</span>
                 </button>
                 <button
                   type="button"
@@ -467,7 +465,6 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
                   data-testid="rate-good-btn"
                 >
                   <span className={styles.ratingMain}>✨ バッチリ！</span>
-                  <span className={styles.ratingSub}>忘却曲線で間隔UP</span>
                 </button>
               </div>
             </div>
