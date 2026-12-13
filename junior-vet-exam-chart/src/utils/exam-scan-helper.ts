@@ -54,6 +54,38 @@ export const SCAN_PAGE_COUNTS: Record<string | number, Partial<Record<Subject, S
     rika: { totalProblemPages: 8, totalAnswerPages: 1 },
     kokugo: { totalProblemPages: 16, totalAnswerPages: 1 },
   },
+  'kantogakuin-2025-1a': {
+    sansu: { totalProblemPages: 3, totalAnswerPages: 3 },
+    shakai: { totalProblemPages: 7, totalAnswerPages: 3 },
+    rika: { totalProblemPages: 7, totalAnswerPages: 3 },
+    kokugo: { totalProblemPages: 9, totalAnswerPages: 3 },
+  },
+  'kantogakuin-2025-1b': {
+    sansu: { totalProblemPages: 3, totalAnswerPages: 3 },
+    kokugo: { totalProblemPages: 9, totalAnswerPages: 3 },
+  },
+  'kantogakuin-2025-1c': {
+    sansu: { totalProblemPages: 3, totalAnswerPages: 1 },
+    shakai: { totalProblemPages: 14, totalAnswerPages: 1 },
+    rika: { totalProblemPages: 11, totalAnswerPages: 1 },
+    kokugo: { totalProblemPages: 13, totalAnswerPages: 1 },
+  },
+  'kantogakuin-2024-1a': {
+    sansu: { totalProblemPages: 2, totalAnswerPages: 2 },
+    shakai: { totalProblemPages: 7, totalAnswerPages: 4 },
+    rika: { totalProblemPages: 7, totalAnswerPages: 3 },
+    kokugo: { totalProblemPages: 7, totalAnswerPages: 3 },
+  },
+  'kantogakuin-2024-1b': {
+    sansu: { totalProblemPages: 2, totalAnswerPages: 2 },
+    kokugo: { totalProblemPages: 7, totalAnswerPages: 2 },
+  },
+  'kantogakuin-2024-1c': {
+    sansu: { totalProblemPages: 3, totalAnswerPages: 1 },
+    shakai: { totalProblemPages: 11, totalAnswerPages: 1 },
+    rika: { totalProblemPages: 9, totalAnswerPages: 2 },
+    kokugo: { totalProblemPages: 11, totalAnswerPages: 1 },
+  },
 };
 
 /**

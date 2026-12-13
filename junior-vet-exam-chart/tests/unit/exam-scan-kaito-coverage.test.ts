@@ -59,6 +59,38 @@ describe('2026年度 関東学院中学校（一期A・B・C）原本スキャ�
       rika: { mondai: 8, kaito: 1 },
       kokugo: { mondai: 16, kaito: 1 },
     },
+    'kantogakuin-2025-1a': {
+      sansu: { mondai: 3, kaito: 3 },
+      shakai: { mondai: 7, kaito: 3 },
+      rika: { mondai: 7, kaito: 3 },
+      kokugo: { mondai: 9, kaito: 3 },
+    },
+    'kantogakuin-2025-1b': {
+      sansu: { mondai: 3, kaito: 3 },
+      kokugo: { mondai: 9, kaito: 3 },
+    },
+    'kantogakuin-2025-1c': {
+      sansu: { mondai: 3, kaito: 1 },
+      shakai: { mondai: 14, kaito: 1 },
+      rika: { mondai: 11, kaito: 1 },
+      kokugo: { mondai: 13, kaito: 1 },
+    },
+    'kantogakuin-2024-1a': {
+      sansu: { mondai: 2, kaito: 2 },
+      shakai: { mondai: 7, kaito: 4 },
+      rika: { mondai: 7, kaito: 3 },
+      kokugo: { mondai: 7, kaito: 3 },
+    },
+    'kantogakuin-2024-1b': {
+      sansu: { mondai: 2, kaito: 2 },
+      kokugo: { mondai: 7, kaito: 2 },
+    },
+    'kantogakuin-2024-1c': {
+      sansu: { mondai: 3, kaito: 1 },
+      shakai: { mondai: 11, kaito: 1 },
+      rika: { mondai: 9, kaito: 2 },
+      kokugo: { mondai: 11, kaito: 1 },
+    },
   };
 
   for (const [examKey, subjects] of Object.entries(expectedCounts)) {

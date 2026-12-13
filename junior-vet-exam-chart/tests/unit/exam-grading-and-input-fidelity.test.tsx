@@ -137,12 +137,24 @@ describe('出題形式と解答UI・採点ロジックの総点検テスト', ()
   });
 
   describe('5. 全学校・全年度・全スロットの形式整合性自動監査', () => {
-    it('全スロットの選択問題に選択肢があり、全非記述スロットが自身の模範解答で正解判定されること', () => {
+    it('全スロットの選択問題に選択肢があり、ID重複・ページ範囲外・記述ルーブリック欠落がなく、全非記述スロットが自身の模範解答で正解判定されること', () => {
+      const seenIds = new Set<string>();
       for (const [yr, subMap] of Object.entries(FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT)) {
         for (const [sub, data] of Object.entries(subMap || {})) {
           if (!data) continue;
           for (const sec of data.sections) {
             for (const slot of sec.slots) {
+              expect(
+                seenIds.has(slot.id),
+                `[${yr}/${sub}] スロットIDが重複しています: ${slot.id}`
+              ).toBe(false);
+              seenIds.add(slot.id);
+
+              expect(
+                slot.pageNumber >= 1 && slot.pageNumber <= data.totalPages,
+                `[${yr}/${sub} ${slot.id}] pageNumber(${slot.pageNumber}) が totalPages(${data.totalPages}) の範囲外です`
+              ).toBe(true);
+
               if (slot.answerType === 'choice' || slot.answerType === 'multi_choice') {
                 expect(
                   slot.options && slot.options.length >= 2,
@@ -155,7 +167,12 @@ describe('出題形式と解答UI・採点ロジックの総点検テスト', ()
                   `[${yr}/${sub} ${slot.id}] 単一選択(choice)の正解に複数記号が含まれています: ${slot.correctAnswer}`
                 ).toBe(false);
               }
-              if (slot.answerType !== 'open') {
+              if (slot.answerType === 'open') {
+                expect(
+                  slot.rubricItems && slot.rubricItems.length >= 1,
+                  `[${yr}/${sub} ${slot.id}] open 記述問題には rubricItems が必須`
+                ).toBe(true);
+              } else {
                 expect(
                   evaluateSlotAnswer(slot, slot.correctAnswer),
                   `[${yr}/${sub} ${slot.id}] 自身の模範解答(${slot.correctAnswer})が正解判定されること`

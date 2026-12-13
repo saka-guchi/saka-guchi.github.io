@@ -1023,6 +1023,12 @@ import { FINAL_CHALLENGE_2026_DATA_BY_SUBJECT } from "./final-challenge-2026-dat
 import { FINAL_CHALLENGE_KANTOGAKUIN_2026_1A_DATA_BY_SUBJECT } from "./final-challenge-kantogakuin-2026-1a";
 import { FINAL_CHALLENGE_KANTOGAKUIN_2026_1B_DATA_BY_SUBJECT } from "./final-challenge-kantogakuin-2026-1b";
 import { FINAL_CHALLENGE_KANTOGAKUIN_2026_1C_DATA_BY_SUBJECT } from "./final-challenge-kantogakuin-2026-1c";
+import { FINAL_CHALLENGE_KANTOGAKUIN_2025_1A_DATA_BY_SUBJECT } from "./final-challenge-kantogakuin-2025-1a";
+import { FINAL_CHALLENGE_KANTOGAKUIN_2025_1B_DATA_BY_SUBJECT } from "./final-challenge-kantogakuin-2025-1b";
+import { FINAL_CHALLENGE_KANTOGAKUIN_2025_1C_DATA_BY_SUBJECT } from "./final-challenge-kantogakuin-2025-1c";
+import { FINAL_CHALLENGE_KANTOGAKUIN_2024_1A_DATA_BY_SUBJECT } from "./final-challenge-kantogakuin-2024-1a";
+import { FINAL_CHALLENGE_KANTOGAKUIN_2024_1B_DATA_BY_SUBJECT } from "./final-challenge-kantogakuin-2024-1b";
+import { FINAL_CHALLENGE_KANTOGAKUIN_2024_1C_DATA_BY_SUBJECT } from "./final-challenge-kantogakuin-2024-1c";
 
 export {
   FINAL_CHALLENGE_KANTOGAKUIN_2026_1A_SANSU_SECTIONS,
@@ -1052,7 +1058,13 @@ export type YasudaExamYear = 2026 | 2025 | 2024 | 2023 | 2022;
 export type KantoGakuinExamKey =
   | 'kantogakuin-2026-1a'
   | 'kantogakuin-2026-1b'
-  | 'kantogakuin-2026-1c';
+  | 'kantogakuin-2026-1c'
+  | 'kantogakuin-2025-1a'
+  | 'kantogakuin-2025-1b'
+  | 'kantogakuin-2025-1c'
+  | 'kantogakuin-2024-1a'
+  | 'kantogakuin-2024-1b'
+  | 'kantogakuin-2024-1c';
 export type ExamYear = YasudaExamYear | KantoGakuinExamKey;
 
 export interface SubjectChallengeData {
@@ -1091,7 +1103,17 @@ export const EXAM_SCHOOLS: {
     id: 'kantogakuin',
     name: '関東学院中学校',
     shortName: '関東学院',
-    years: ['kantogakuin-2026-1a', 'kantogakuin-2026-1b', 'kantogakuin-2026-1c'],
+    years: [
+      'kantogakuin-2026-1a',
+      'kantogakuin-2026-1b',
+      'kantogakuin-2026-1c',
+      'kantogakuin-2025-1a',
+      'kantogakuin-2025-1b',
+      'kantogakuin-2025-1c',
+      'kantogakuin-2024-1a',
+      'kantogakuin-2024-1b',
+      'kantogakuin-2024-1c',
+    ],
   },
 ];
 
@@ -1184,6 +1206,72 @@ export const EXAM_META_BY_KEY: Record<ExamYear, ExamMeta> = {
     shortLabel: '2026 一期C',
     availableSubjects: ['sansu', 'shakai', 'rika', 'kokugo'],
   },
+  'kantogakuin-2025-1a': {
+    key: 'kantogakuin-2025-1a',
+    schoolId: 'kantogakuin',
+    schoolName: '関東学院中学校',
+    shortSchoolName: '関東学院',
+    yearNumber: 2025,
+    sessionLabel: '一期A',
+    displayLabel: '2025年度 一期A',
+    shortLabel: '2025 一期A',
+    availableSubjects: ['sansu', 'shakai', 'rika', 'kokugo'],
+  },
+  'kantogakuin-2025-1b': {
+    key: 'kantogakuin-2025-1b',
+    schoolId: 'kantogakuin',
+    schoolName: '関東学院中学校',
+    shortSchoolName: '関東学院',
+    yearNumber: 2025,
+    sessionLabel: '一期B',
+    displayLabel: '2025年度 一期B',
+    shortLabel: '2025 一期B',
+    availableSubjects: ['sansu', 'kokugo'],
+  },
+  'kantogakuin-2025-1c': {
+    key: 'kantogakuin-2025-1c',
+    schoolId: 'kantogakuin',
+    schoolName: '関東学院中学校',
+    shortSchoolName: '関東学院',
+    yearNumber: 2025,
+    sessionLabel: '一期C',
+    displayLabel: '2025年度 一期C',
+    shortLabel: '2025 一期C',
+    availableSubjects: ['sansu', 'shakai', 'rika', 'kokugo'],
+  },
+  'kantogakuin-2024-1a': {
+    key: 'kantogakuin-2024-1a',
+    schoolId: 'kantogakuin',
+    schoolName: '関東学院中学校',
+    shortSchoolName: '関東学院',
+    yearNumber: 2024,
+    sessionLabel: '一期A',
+    displayLabel: '2024年度 一期A',
+    shortLabel: '2024 一期A',
+    availableSubjects: ['sansu', 'shakai', 'rika', 'kokugo'],
+  },
+  'kantogakuin-2024-1b': {
+    key: 'kantogakuin-2024-1b',
+    schoolId: 'kantogakuin',
+    schoolName: '関東学院中学校',
+    shortSchoolName: '関東学院',
+    yearNumber: 2024,
+    sessionLabel: '一期B',
+    displayLabel: '2024年度 一期B',
+    shortLabel: '2024 一期B',
+    availableSubjects: ['sansu', 'kokugo'],
+  },
+  'kantogakuin-2024-1c': {
+    key: 'kantogakuin-2024-1c',
+    schoolId: 'kantogakuin',
+    schoolName: '関東学院中学校',
+    shortSchoolName: '関東学院',
+    yearNumber: 2024,
+    sessionLabel: '一期C',
+    displayLabel: '2024年度 一期C',
+    shortLabel: '2024 一期C',
+    availableSubjects: ['sansu', 'shakai', 'rika', 'kokugo'],
+  },
 };
 
 export function getExamMeta(year: ExamYear): ExamMeta {
@@ -1210,9 +1298,11 @@ export function formatExamId(year: ExamYear, subject: Subject): string {
 }
 
 export function formatExamIdLabel(examId: string): string {
-  if (examId.includes('kantogakuin-2026-1a')) return '関東学院 2026年度 一期A';
-  if (examId.includes('kantogakuin-2026-1b')) return '関東学院 2026年度 一期B';
-  if (examId.includes('kantogakuin-2026-1c')) return '関東学院 2026年度 一期C';
+  for (const meta of Object.values(EXAM_META_BY_KEY)) {
+    if (typeof meta.key === 'string' && examId.includes(meta.key)) {
+      return `${meta.shortSchoolName} ${meta.displayLabel}`;
+    }
+  }
   const match = examId.match(/202\d/);
   return match ? `${match[0]}年度` : '2024年度';
 }
@@ -1226,6 +1316,12 @@ export const SUPPORTED_EXAM_YEARS: ExamYear[] = [
   'kantogakuin-2026-1a',
   'kantogakuin-2026-1b',
   'kantogakuin-2026-1c',
+  'kantogakuin-2025-1a',
+  'kantogakuin-2025-1b',
+  'kantogakuin-2025-1c',
+  'kantogakuin-2024-1a',
+  'kantogakuin-2024-1b',
+  'kantogakuin-2024-1c',
 ];
 
 export const FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT: Record<
@@ -1240,5 +1336,11 @@ export const FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT: Record<
   'kantogakuin-2026-1a': FINAL_CHALLENGE_KANTOGAKUIN_2026_1A_DATA_BY_SUBJECT,
   'kantogakuin-2026-1b': FINAL_CHALLENGE_KANTOGAKUIN_2026_1B_DATA_BY_SUBJECT,
   'kantogakuin-2026-1c': FINAL_CHALLENGE_KANTOGAKUIN_2026_1C_DATA_BY_SUBJECT,
+  'kantogakuin-2025-1a': FINAL_CHALLENGE_KANTOGAKUIN_2025_1A_DATA_BY_SUBJECT,
+  'kantogakuin-2025-1b': FINAL_CHALLENGE_KANTOGAKUIN_2025_1B_DATA_BY_SUBJECT,
+  'kantogakuin-2025-1c': FINAL_CHALLENGE_KANTOGAKUIN_2025_1C_DATA_BY_SUBJECT,
+  'kantogakuin-2024-1a': FINAL_CHALLENGE_KANTOGAKUIN_2024_1A_DATA_BY_SUBJECT,
+  'kantogakuin-2024-1b': FINAL_CHALLENGE_KANTOGAKUIN_2024_1B_DATA_BY_SUBJECT,
+  'kantogakuin-2024-1c': FINAL_CHALLENGE_KANTOGAKUIN_2024_1C_DATA_BY_SUBJECT,
 };
 

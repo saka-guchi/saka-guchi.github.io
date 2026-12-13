@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { formatExamIdLabel } from '../data/final-challenge-data';
 import { db } from '../db';
 import { ALL_PROGRESS_SKILLS } from '../data/all-skills';
 import { THEME_ENHANCEMENTS } from '../data/vet-curriculum-enhancement';
@@ -87,9 +88,8 @@ const getExamSubjectMeta = (subjectOrExamId: string) => {
 
 // 獣医師チャレンジの年度・学校回次抽出
 const getExamYearLabel = (examId: string): string => {
-  if (examId.includes('kantogakuin-2026-1a')) return '関東学院 2026年度 一期A';
-  if (examId.includes('kantogakuin-2026-1b')) return '関東学院 2026年度 一期B';
-  if (examId.includes('kantogakuin-2026-1c')) return '関東学院 2026年度 一期C';
+  if (!examId) return '';
+  if (examId.includes('kantogakuin-')) return formatExamIdLabel(examId);
   const match = examId.match(/202\d/);
   return match ? `${match[0]}年度` : '';
 };
