@@ -287,27 +287,23 @@ export function selectBalancedDailyExamQuestions(
     return shuffleArray(pool);
   }
 
-  // 年度・回次ごとに問題を分類
-  const questionsByYear: Record<ExamYear, SampleQuestion[]> = {
-    2026: [],
-    2025: [],
-    2024: [],
-    2023: [],
-    2022: [],
-    'kantogakuin-2026-1a': [],
-    'kantogakuin-2026-1b': [],
-    'kantogakuin-2026-1c': [],
-  };
+  // 年度・回次ごとに問題を分類（SUPPORTED_EXAM_YEARSから動的初期化）
+  const questionsByYear = {} as Record<ExamYear, SampleQuestion[]>;
+  for (const yr of SUPPORTED_EXAM_YEARS) {
+    questionsByYear[yr] = [];
+  }
 
   for (const q of pool) {
     const id = q.id || '';
     const src = q.source || '';
     let matchedYear: ExamYear = 2024; // デフォルト
 
-    if (id.includes('kantogakuin-2026-1a') || src.includes('一期A')) matchedYear = 'kantogakuin-2026-1a';
-    else if (id.includes('kantogakuin-2026-1b') || src.includes('一期B')) matchedYear = 'kantogakuin-2026-1b';
-    else if (id.includes('kantogakuin-2026-1c') || src.includes('一期C')) matchedYear = 'kantogakuin-2026-1c';
-    else if (id.includes('2026') || src.includes('2026')) matchedYear = 2026;
+    // 文字列キー（関東学院など）を最優先で判定
+    const strKeys = SUPPORTED_EXAM_YEARS.filter((y): y is Exclude<ExamYear, number> => typeof y === 'string');
+    const matchedStrKey = strKeys.find(k => id.includes(k));
+    if (matchedStrKey) {
+      matchedYear = matchedStrKey;
+    } else if (id.includes('2026') || src.includes('2026')) matchedYear = 2026;
     else if (id.includes('2025') || src.includes('2025')) matchedYear = 2025;
     else if (id.includes('2023') || src.includes('2023')) matchedYear = 2023;
     else if (id.includes('2022') || src.includes('2022')) matchedYear = 2022;

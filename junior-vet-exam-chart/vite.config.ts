@@ -48,6 +48,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       workbox: {
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         cleanupOutdatedCaches: true,
         skipWaiting: true,
         clientsClaim: true,
@@ -96,6 +97,20 @@ export default defineConfig({
       }
     })
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('final-challenge-kantogakuin-')) {
+            return 'exam-data-kantogakuin';
+          }
+          if (id.includes('final-challenge-202') || id.includes('final-challenge-pages')) {
+            return 'exam-data-yasuda';
+          }
+        },
+      },
+    },
+  },
   server: {
     port: 3000
   }

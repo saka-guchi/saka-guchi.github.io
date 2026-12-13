@@ -115,5 +115,19 @@ describe('2026年度 関東学院中学校（一期A・B・C）統合テスト',
     expect(FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT['kantogakuin-2026-1c'].shakai?.sections.length).toBe(3);
     expect(FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT['kantogakuin-2026-1c'].rika?.sections.length).toBe(4);
     expect(FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT['kantogakuin-2026-1c'].kokugo?.sections.length).toBe(2);
+
+    // 2025年度・2024年度（全6回分・20科目）
+    for (const yr of ['kantogakuin-2025-1a', 'kantogakuin-2025-1c', 'kantogakuin-2024-1a', 'kantogakuin-2024-1c'] as const) {
+      expect(FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT[yr].sansu?.sections.length).toBeGreaterThan(0);
+      expect(FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT[yr].shakai?.sections.length).toBeGreaterThan(0);
+      expect(FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT[yr].rika?.sections.length).toBeGreaterThan(0);
+      expect(FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT[yr].kokugo?.sections.length).toBeGreaterThan(0);
+    }
+    for (const yr of ['kantogakuin-2025-1b', 'kantogakuin-2024-1b'] as const) {
+      expect(FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT[yr].sansu?.sections.length).toBeGreaterThan(0);
+      expect(FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT[yr].kokugo?.sections.length).toBeGreaterThan(0);
+      expect(FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT[yr].rika).toBeUndefined();
+      expect(FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT[yr].shakai).toBeUndefined();
+    }
   });
 });

@@ -1,4 +1,9 @@
 {
+<<<<<<< HEAD
   "version": "1.45.1",
   "buildTimestamp": "2026-12-10 22:03:46 (日本時間)"
+=======
+  "version": "1.44.0",
+  "buildTimestamp": "2026-12-13 18:42:53 (日本時間)"
+>>>>>>> add_kantogakuin_exam_questions
 }

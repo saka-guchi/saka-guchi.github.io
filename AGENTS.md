@@ -314,6 +314,9 @@
   - `<input type="number">` は分数（`5/6`, `1/6` 等）や単位付き解答を入力不能にするため、`type="text" inputMode="decimal"` を使用し、採点側で `acceptableAnswers`・全角半角正規化・単位省略一致を確実に評価すること。
 - **ラベルの「大問N」二重表示防止**:
   - `slot.label` が既に `大問` で始まっている場合、UI側で `大問{sec.sectionNumber}` を重ねて付与しないこと。
+- **過去問データ拡充時のチャンク分割とPWA Workbox上限管理**:
+  - 複数学校・複数年度の過去問データ追加によりメインJSバンドルが 2 MiB を超えると `vite-plugin-pwa` (Workbox) のデフォルトプリキャッシュ上限でビルドエラーになる。`vite.config.ts` にて `manualChunks` で学校別過去問データチャンクへ分離するとともに、`workbox.maximumFileSizeToCacheInBytes` を十分量（5 MiB）確保すること。
+
 
 ### 54 獣医師ランク定義のデータ駆動・最高ランク動的表示原則
 - **最高ランク文言のハードコード禁止**:
