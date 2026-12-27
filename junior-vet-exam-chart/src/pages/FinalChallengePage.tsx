@@ -1,6 +1,7 @@
 import { APP_TERMS } from '../constants/terms';
 import { PauseConfirmModal } from '../components/PauseConfirmModal';
 import { recordDailyStudyCompleted } from '../utils/progress-analytics';
+import { recordExamResultStats } from '../utils/question-stats-store';
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAppStore } from '../store/appStore';
@@ -332,15 +333,23 @@ export const FinalChallengePage: React.FC = () => {
       const passed = score >= 60;
       setHasMasterBadge(getExamBadgeTier(score) === 'gold');
 
+      const examIdStr = formatExamId(currentYear, currentSubject);
+      const examTimestamp = Date.now();
       await db.finalChallengeResults.add({
-        examId: formatExamId(currentYear, currentSubject),
+        examId: examIdStr,
         stage,
-        timestamp: Date.now(),
+        timestamp: examTimestamp,
         score,
         totalScore: 100,
         passed,
         questionScores,
       });
+      // 問題単位の正答率・忘却曲線へ本番結果を反映（誤答は次回診察へ自動優先還流）
+      recordExamResultStats({
+        examId: examIdStr,
+        timestamp: examTimestamp,
+        questionScores,
+      }).catch(() => {});
       // 保存成功後にだけ判定中データを削除し、確定後のスナップショットをsessionStorageに保持
       clearPendingReview(currentYear, currentSubject);
       clearPausedAnswering(currentYear, currentSubject);

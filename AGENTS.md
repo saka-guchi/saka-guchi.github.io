@@ -346,6 +346,18 @@
   - カード単位の忘却曲線スケジュールは `src/domain/review.ts` の `REVIEW_INTERVALS_MS`（10分→1日→3日→7日→16日→35日、`forgetCount >= 2` で0.7倍短縮）を再利用し、3段階自己評価（`again` / `hard` / `good`）と「期限到来済み → 未学習（でる度順） → 既習」の優先抽出を実装すること。
   - 保存キーは必ず `junior_vet_` プレフィックス（`junior_vet_refbook_srs_<bookId>`）とし、設定画面のバックアップ／復元機能へ自動的に含まれることを単体テストで担保すること。
 
+### 56 問題単位の正答率管理・指数減衰忘却曲線（SRS）および過去問還流ループの設計原則
+- **誤答直後の基準定着率制限と即時復習化**:
+  - 指数減衰 $R(t) = B \times e^{-t / S}$ において、不正解直後（`recentResults` 末尾が `false` または `examMistakePriority === true`）に $B = 100$ のままにすると「誤答直後に 100% バッチリ定着」と誤表示されてしまう。誤答時は基準値を $B = 30$ に下げ、`nextReviewAt = nowMs`（即時復習対象）とすること。
+- **忘却ペナルティ時の漸近（ゼノンのパラドックス）防止**:
+  - `forgetCount >= 2` の問題に `prev + (nextStep - prev) * 0.7` の減衰係数を掛ける場合、次段階へ永久に近づき続ける不具合を防ぐため、残差が小さくなった時点（`prev >= nextStep * 0.85`）で `nextStep` へスナップ昇格させること。
+- **単元忘却メーターの合成方式と問題解答の競合排除**:
+  - 単元（スキル）定着度は `Math.max(問題統計の平均 R(t), 減衰済み暗記カードブースト)` で合成し、暗記カード操作時の即時反応（鉄則②）と問題演習側の復習スケジュール純度を両立すること。通常問題解答（`appStore.recordAnswer`）は `recordQuestionStat` に一本化し、暗記カード用の `boostMemoryRetention`（$S = 3$ 日）で問題側の忘却曲線を上書きしないこと。
+- **旧バックアップJSON復元時の強制バックフィルとUIガード**:
+  - `questionStats` を含まない旧バックアップJSONの復元時は、端末側に既存の `questionStats` が残っていても `backfillQuestionStatsIfNeeded({ forceRebuild: true })` で `refbook` 以外を履歴から完全再構築すること。
+  - 保護者カルテの問題別一覧（`QuestionStatsPanel`）では、`ALL_CURRICULUM_QUESTIONS` に存在しないIDに対して「この問題を特訓」ボタンを表示せず、`refbook-*` は `onOpenRefBook` 経由で専用モーダルを起動すること。
+
+
 
 
 

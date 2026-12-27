@@ -9,6 +9,8 @@ import { QuickFlashCardModal } from '../components/QuickFlashCardModal';
 import { FinalExamHistoryModal } from '../components/FinalExamHistoryModal';
 import { ParentDashboardModal } from '../components/ParentDashboardModal';
 import { getMemoryRetention } from '../utils/memory-retention';
+import { getRetentionStatusMeta } from '../domain/forgetting-curve';
+import { getDueReviewCount } from '../utils/question-stats-store';
 import { calculateExamChartCompletion, calculateStreakDays } from '../utils/progress-analytics';
 import { sound } from '../utils/sound-effects';
 import { fireConfetti } from '../utils/confetti';
@@ -192,8 +194,9 @@ export const HomePage: React.FC = () => {
     }, 0);
   }, [searchParams, setSearchParams]);
 
-  // 合格カルテ完成度（%）と連続学習日数（ストリーク）の動的計算
+  // 合格カルテ完成度（%）と連続学習日数（ストリーク）と復習チャンス件数の動的計算
   const [completionPercent, setCompletionPercent] = useState<number>(() => calculateExamChartCompletion());
+  const [dueReviewCount, setDueReviewCount] = useState<number>(() => getDueReviewCount());
   const [studyStreak, setStudyStreak] = useState<number>(() => {
     if (typeof window !== 'undefined' && window.localStorage) {
       const saved = localStorage.getItem('junior_vet_study_streak');
@@ -210,6 +213,7 @@ export const HomePage: React.FC = () => {
       if (!isMounted) return;
       setRetentionTick(t => t + 1);
       setCompletionPercent(calculateExamChartCompletion());
+      setDueReviewCount(getDueReviewCount());
     };
     const handleSkillStageUpdate = () => {
       if (!isMounted) return;
@@ -721,6 +725,16 @@ export const HomePage: React.FC = () => {
               <div className={styles.areaHeaderRow}>
                 <h2 className={styles.areaTitle}>🩺 本日の診察</h2>
                 <div className={styles.areaMetaGroup}>
+                  {dueReviewCount > 0 && (
+                    <span
+                      className={styles.areaPointsBadge}
+                      data-testid="daily-due-review-badge"
+                      title="忘却曲線や過去問本番のミスから優先出題される問題数"
+                      style={{ background: '#fff7ed', color: '#c2410c', border: '1px solid #fdba74' }}
+                    >
+                      🔁 復習チャンス {dueReviewCount}問
+                    </span>
+                  )}
                   <span className={styles.areaEstimatedTime}>⏱️ 目安: 約5分</span>
                   <span
                     className={styles.areaPointsBadge}
@@ -1197,13 +1211,13 @@ export const HomePage: React.FC = () => {
 
                     <div className={styles.skillMetaRow}>
                       <div className={styles.memoryBarWrap} title="忘却曲線に基づく記憶定着ゲージ">
-                        <span>🌱 記憶キープ:</span>
+                        <span>{getRetentionStatusMeta(retention).label}:</span>
                         <div className={styles.memoryBar}>
                           <div
                             className={styles.memoryBarFill}
                             style={{
                               width: `${retention}%`,
-                              background: retention >= 80 ? 'var(--success)' : retention >= 50 ? 'var(--warning)' : '#ef4444',
+                              background: getRetentionStatusMeta(retention).color,
                             }}
                           />
                         </div>
@@ -1298,13 +1312,13 @@ export const HomePage: React.FC = () => {
 
                     <div className={styles.skillMetaRow}>
                       <div className={styles.memoryBarWrap} title="忘却曲線に基づく記憶定着ゲージ">
-                        <span>🌱 記憶キープ:</span>
+                        <span>{getRetentionStatusMeta(retention).label}:</span>
                         <div className={styles.memoryBar}>
                           <div
                             className={styles.memoryBarFill}
                             style={{
                               width: `${retention}%`,
-                              background: retention >= 80 ? 'var(--success)' : retention >= 50 ? 'var(--warning)' : '#ef4444',
+                              background: getRetentionStatusMeta(retention).color,
                             }}
                           />
                         </div>
@@ -2078,6 +2092,9 @@ export const HomePage: React.FC = () => {
             setShowParentModal(false);
             startSingleQuestionSession(questionId);
             navigate('/study');
+          }}
+          onOpenRefBook={(bookId) => {
+            setActiveRefBookId(bookId);
           }}
         />
       )}

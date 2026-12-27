@@ -19,6 +19,7 @@ import {
   RefBookSrsRating,
   getSrsStageLabel,
 } from '../utils/reference-book-store';
+import { recordRefBookQuestionStat } from '../utils/question-stats-store';
 import { sound } from '../utils/sound-effects';
 import { awardSessionPoints } from '../utils/points-manager';
 import { recordDailyStudyCompleted } from '../utils/progress-analytics';
@@ -173,6 +174,24 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
     if (!currentCard) return;
 
     recordRefBookSrsReview(effectiveBookId, currentCard.id, rating);
+    const resolvedSubject: 'shakai' | 'rika' | 'sansu' | 'kokugo' =
+      bookInfo.subject !== 'all'
+        ? bookInfo.subject
+        : currentCard.sectionId.startsWith('rika')
+        ? 'rika'
+        : currentCard.sectionId.startsWith('sansu')
+        ? 'sansu'
+        : currentCard.sectionId.startsWith('kokugo')
+        ? 'kokugo'
+        : 'shakai';
+    recordRefBookQuestionStat({
+      bookId: effectiveBookId,
+      itemId: currentCard.id,
+      subject: resolvedSubject,
+      label: currentCard.title,
+      isCorrect: rating !== 'again',
+      directRecall: rating === 'good',
+    }).catch(() => {});
 
     let nextGoodCount = goodCount;
     if (rating === 'good') {

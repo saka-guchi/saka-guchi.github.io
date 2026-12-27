@@ -11,7 +11,8 @@ import { getRefBookProgress, type RefBookProgress } from '../utils/reference-boo
 import { getSkillStage } from '../utils/mastery-helper';
 import { sound } from '../utils/sound-effects';
 import { fireConfetti } from '../utils/confetti';
-import type { FinalChallengeResult } from '../types';
+import type { FinalChallengeResult, QuestionStat } from '../types';
+import { QuestionStatsPanel } from './QuestionStatsPanel';
 import { getQuestionReports, toggleReportResolved, deleteQuestionReport, type QuestionReportItem } from '../utils/question-reports';
 import styles from './ParentDashboardModal.module.css';
 import {
@@ -45,6 +46,7 @@ interface ParentDashboardModalProps {
   onClose: () => void;
   onStartWeaknessQuiz?: (skillId: string) => void;
   onInspectQuestion?: (questionId: string) => void;
+  onOpenRefBook?: (bookId: string) => void;
 }
 
 interface DailyCount {
@@ -128,9 +130,11 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
   onClose,
   onStartWeaknessQuiz,
   onInspectQuestion,
+  onOpenRefBook,
 }) => {
   useBodyScrollLock();
-  const [activeTab, setActiveTab] = useState<'charts' | 'advice' | 'mental' | 'reports'>('charts');
+  const [activeTab, setActiveTab] = useState<'charts' | 'qstats' | 'advice' | 'mental' | 'reports'>('charts');
+  const [questionStatsList, setQuestionStatsList] = useState<QuestionStat[]>([]);
 
   // こころ機能データ（保護者開示データのみ・private非参照）
   const [sharedWeatherMap, setSharedWeatherMap] = useState<SharedWeatherDaily>({});
@@ -400,6 +404,11 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
       setTotalCorrect(correct);
     });
 
+    // 2.5 問題別正答率＆忘却曲線統計
+    db.questionStats.toArray().then(stats => {
+      setQuestionStatsList(stats);
+    }).catch(() => {});
+
     // 3. 直近14日間の日別学習問題数
     db.dailySessions.toArray().then(sessions => {
       const now = new Date();
@@ -435,9 +444,16 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
         }))
       );
     };
+    const handleRetentionStatsUpdate = () => {
+      db.questionStats.toArray().then(stats => {
+        setQuestionStatsList(stats);
+      }).catch(() => {});
+    };
     window.addEventListener('junior-vet-points-updated', handlePointsUpdate);
+    window.addEventListener('memory-retention-updated', handleRetentionStatsUpdate);
     return () => {
       window.removeEventListener('junior-vet-points-updated', handlePointsUpdate);
+      window.removeEventListener('memory-retention-updated', handleRetentionStatsUpdate);
     };
   }, []);
 
@@ -628,6 +644,7 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
             const unresolvedCount = reports.filter(r => !r.resolved).length;
             return [
               { id: 'charts', label: '📈 成績カルテ', badge: 0 },
+              { id: 'qstats', label: '📊 問題別正答率', badge: 0 },
               { id: 'advice', label: '💬 コミュニケーション', badge: 0 },
               { id: 'mental', label: `💚 こころ${careSignal?.active ? ' 🔴' : ''}`, badge: careSignal?.active ? 1 : 0 },
               {
@@ -682,7 +699,17 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
 
         {/* コンテンツエリア */}
         <div style={{ padding: '20px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '20px', flex: 1 }}>
-          {activeTab === 'charts' && (
+          {activeTab === 'qstats' && (
+          <div className={styles.body} style={{ padding: '16px' }}>
+            <QuestionStatsPanel
+              stats={questionStatsList}
+              onInspectQuestion={onInspectQuestion}
+              onOpenRefBook={onOpenRefBook}
+            />
+          </div>
+        )}
+
+        {activeTab === 'charts' && (
             <>
               {/* サマリーカード 4枚（本日の学習実績を最優先表示） */}
               <div className={styles.summaryGrid}>
