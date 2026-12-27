@@ -161,49 +161,49 @@
       "bookPage": 11,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-01.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-01.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 52.78,
-          "y": 49.64,
-          "w": 2.98,
-          "h": 1.58
+          "x": 53.53,
+          "y": 50.48,
+          "w": 3.79,
+          "h": 1.92
         },
         {
           "id": "m2",
-          "x": 24.94,
-          "y": 49.82,
-          "w": 1.96,
-          "h": 2.0
+          "x": 18.14,
+          "y": 50.7,
+          "w": 2.49,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 20.86,
-          "y": 59.76,
-          "w": 3.22,
-          "h": 2.0
+          "x": 12.96,
+          "y": 62.81,
+          "w": 4.09,
+          "h": 2.44
         },
         {
           "id": "m4",
-          "x": 27.45,
-          "y": 59.82,
-          "w": 3.29,
-          "h": 1.94
+          "x": 21.33,
+          "y": 62.88,
+          "w": 4.18,
+          "h": 2.36
         },
         {
           "id": "m5",
-          "x": 20.71,
-          "y": 72.24,
-          "w": 3.37,
-          "h": 2.0
+          "x": 12.77,
+          "y": 78.0,
+          "w": 4.28,
+          "h": 2.44
         },
         {
           "id": "m6",
-          "x": 28.0,
-          "y": 72.24,
-          "w": 1.96,
-          "h": 2.0
+          "x": 22.03,
+          "y": 78.0,
+          "w": 2.49,
+          "h": 2.44
         }
       ]
     },
@@ -219,42 +219,42 @@
       "bookPage": 13,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-02.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-02.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.7386,
       "masks": [
         {
           "id": "m1",
-          "x": 56.71,
-          "y": 42.06,
-          "w": 2.04,
-          "h": 2.0
+          "x": 58.53,
+          "y": 41.16,
+          "w": 2.59,
+          "h": 2.43
         },
         {
           "id": "m2",
-          "x": 29.18,
-          "y": 47.03,
-          "w": 1.96,
-          "h": 2.06
+          "x": 23.53,
+          "y": 47.2,
+          "w": 2.49,
+          "h": 2.5
         },
         {
           "id": "m3",
-          "x": 31.06,
-          "y": 57.03,
-          "w": 1.57,
-          "h": 1.94
+          "x": 25.92,
+          "y": 59.35,
+          "w": 2.0,
+          "h": 2.36
         },
         {
           "id": "m4",
-          "x": 36.78,
-          "y": 57.03,
-          "w": 2.04,
-          "h": 2.0
+          "x": 33.19,
+          "y": 59.35,
+          "w": 2.59,
+          "h": 2.43
         },
         {
           "id": "m5",
-          "x": 31.22,
-          "y": 64.48,
-          "w": 1.96,
-          "h": 2.0
+          "x": 26.13,
+          "y": 68.4,
+          "w": 2.49,
+          "h": 2.43
         }
       ]
     },
@@ -270,42 +270,42 @@
       "bookPage": 15,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-03.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-03.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 70.51,
-          "y": 52.85,
-          "w": 3.37,
-          "h": 1.58
+          "x": 76.07,
+          "y": 54.39,
+          "w": 4.28,
+          "h": 1.92
         },
         {
           "id": "m2",
-          "x": 26.59,
-          "y": 66.67,
-          "w": 3.37,
-          "h": 2.0
+          "x": 20.24,
+          "y": 71.22,
+          "w": 4.28,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 35.29,
-          "y": 79.21,
-          "w": 3.14,
-          "h": 3.76
+          "x": 31.3,
+          "y": 86.49,
+          "w": 3.99,
+          "h": 4.58
         },
         {
           "id": "m4",
-          "x": 27.45,
-          "y": 80.12,
-          "w": 3.29,
-          "h": 2.0
+          "x": 21.33,
+          "y": 87.6,
+          "w": 4.18,
+          "h": 2.44
         },
         {
           "id": "m5",
-          "x": 41.41,
-          "y": 80.12,
-          "w": 4.71,
-          "h": 2.0
+          "x": 39.08,
+          "y": 87.6,
+          "w": 5.99,
+          "h": 2.44
         }
       ]
     },
@@ -321,28 +321,28 @@
       "bookPage": 17,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-04.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-04.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 33.33,
-          "y": 47.64,
-          "w": 3.53,
-          "h": 2.0
+          "x": 28.81,
+          "y": 48.05,
+          "w": 4.49,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 25.02,
-          "y": 53.15,
-          "w": 3.37,
-          "h": 2.0
+          "x": 18.25,
+          "y": 54.76,
+          "w": 4.28,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 25.41,
-          "y": 58.67,
-          "w": 4.24,
-          "h": 2.0
+          "x": 18.74,
+          "y": 61.48,
+          "w": 5.39,
+          "h": 2.44
         }
       ]
     },
@@ -358,28 +358,28 @@
       "bookPage": 19,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-05.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-05.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 20.71,
-          "y": 60.0,
-          "w": 4.24,
-          "h": 2.06
+          "x": 12.77,
+          "y": 63.1,
+          "w": 5.39,
+          "h": 2.51
         },
         {
           "id": "m2",
-          "x": 33.41,
-          "y": 60.0,
-          "w": 4.24,
-          "h": 2.0
+          "x": 28.91,
+          "y": 63.1,
+          "w": 5.39,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 39.53,
-          "y": 65.88,
-          "w": 4.24,
-          "h": 2.0
+          "x": 36.69,
+          "y": 70.26,
+          "w": 5.39,
+          "h": 2.44
         }
       ]
     },
@@ -395,28 +395,28 @@
       "bookPage": 21,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-06.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-06.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 37.02,
-          "y": 52.3,
-          "w": 2.04,
-          "h": 2.0
+          "x": 33.5,
+          "y": 53.72,
+          "w": 2.59,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 33.33,
-          "y": 60.18,
-          "w": 1.96,
-          "h": 2.0
+          "x": 28.81,
+          "y": 63.32,
+          "w": 2.49,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 33.33,
-          "y": 67.64,
-          "w": 3.45,
-          "h": 2.0
+          "x": 28.81,
+          "y": 72.4,
+          "w": 4.39,
+          "h": 2.44
         }
       ]
     },
@@ -432,35 +432,35 @@
       "bookPage": 23,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-07.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-07.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.7386,
       "masks": [
         {
           "id": "m1",
-          "x": 40.94,
-          "y": 50.61,
-          "w": 3.45,
-          "h": 2.0
+          "x": 38.48,
+          "y": 51.55,
+          "w": 4.39,
+          "h": 2.43
         },
         {
           "id": "m2",
-          "x": 26.75,
-          "y": 75.52,
-          "w": 3.37,
-          "h": 2.0
+          "x": 20.44,
+          "y": 81.82,
+          "w": 4.28,
+          "h": 2.43
         },
         {
           "id": "m3",
-          "x": 36.08,
-          "y": 75.52,
-          "w": 1.96,
-          "h": 1.94
+          "x": 32.31,
+          "y": 81.82,
+          "w": 2.49,
+          "h": 2.36
         },
         {
           "id": "m4",
-          "x": 41.18,
-          "y": 75.52,
-          "w": 2.04,
-          "h": 2.0
+          "x": 38.79,
+          "y": 81.82,
+          "w": 2.59,
+          "h": 2.43
         }
       ]
     },
@@ -476,63 +476,63 @@
       "bookPage": 25,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-08.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-08.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 35.53,
-          "y": 53.64,
-          "w": 3.45,
-          "h": 2.0
+          "x": 31.61,
+          "y": 55.35,
+          "w": 4.39,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 25.41,
-          "y": 58.61,
-          "w": 3.45,
-          "h": 2.0
+          "x": 18.74,
+          "y": 61.41,
+          "w": 4.39,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 41.49,
-          "y": 58.61,
-          "w": 3.45,
-          "h": 2.0
+          "x": 39.18,
+          "y": 61.41,
+          "w": 4.39,
+          "h": 2.44
         },
         {
           "id": "m4",
-          "x": 37.65,
-          "y": 66.06,
-          "w": 3.45,
-          "h": 2.0
+          "x": 34.3,
+          "y": 70.48,
+          "w": 4.39,
+          "h": 2.44
         },
         {
           "id": "m5",
-          "x": 44.94,
-          "y": 66.06,
-          "w": 1.96,
-          "h": 2.0
+          "x": 43.57,
+          "y": 70.48,
+          "w": 2.49,
+          "h": 2.44
         },
         {
           "id": "m6",
-          "x": 39.92,
-          "y": 76.0,
-          "w": 3.45,
-          "h": 2.0
+          "x": 37.19,
+          "y": 82.58,
+          "w": 4.39,
+          "h": 2.44
         },
         {
           "id": "m7",
-          "x": 20.86,
-          "y": 81.03,
-          "w": 3.22,
-          "h": 2.0
+          "x": 12.96,
+          "y": 88.71,
+          "w": 4.09,
+          "h": 2.44
         },
         {
           "id": "m8",
-          "x": 29.02,
-          "y": 80.97,
-          "w": 1.96,
-          "h": 2.06
+          "x": 23.33,
+          "y": 88.64,
+          "w": 2.49,
+          "h": 2.51
         }
       ]
     },
@@ -548,42 +548,42 @@
       "bookPage": 27,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-09.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-09.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 48.39,
-          "y": 45.21,
-          "w": 4.08,
-          "h": 2.0
+          "x": 47.95,
+          "y": 45.09,
+          "w": 5.19,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 26.12,
-          "y": 50.18,
-          "w": 4.08,
-          "h": 2.0
+          "x": 19.64,
+          "y": 51.14,
+          "w": 5.19,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 34.04,
-          "y": 50.18,
-          "w": 4.24,
-          "h": 2.0
+          "x": 29.71,
+          "y": 51.14,
+          "w": 5.39,
+          "h": 2.44
         },
         {
           "id": "m4",
-          "x": 20.71,
-          "y": 62.61,
-          "w": 4.86,
-          "h": 2.0
+          "x": 12.77,
+          "y": 66.28,
+          "w": 6.18,
+          "h": 2.44
         },
         {
           "id": "m5",
-          "x": 29.41,
-          "y": 62.61,
-          "w": 5.65,
-          "h": 2.0
+          "x": 23.83,
+          "y": 66.28,
+          "w": 7.18,
+          "h": 2.44
         }
       ]
     },
@@ -599,49 +599,49 @@
       "bookPage": 29,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-10.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-10.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 26.67,
-          "y": 50.12,
-          "w": 3.92,
-          "h": 2.0
+          "x": 20.34,
+          "y": 51.07,
+          "w": 4.98,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 69.8,
-          "y": 52.85,
-          "w": 2.27,
-          "h": 1.7
+          "x": 75.17,
+          "y": 54.39,
+          "w": 2.89,
+          "h": 2.07
         },
         {
           "id": "m3",
-          "x": 29.41,
-          "y": 57.58,
-          "w": 6.2,
-          "h": 2.0
+          "x": 23.83,
+          "y": 60.15,
+          "w": 7.88,
+          "h": 2.44
         },
         {
           "id": "m4",
-          "x": 40.47,
-          "y": 57.58,
-          "w": 3.45,
-          "h": 2.0
+          "x": 37.89,
+          "y": 60.15,
+          "w": 4.39,
+          "h": 2.44
         },
         {
           "id": "m5",
-          "x": 38.67,
-          "y": 72.55,
-          "w": 3.69,
-          "h": 1.94
+          "x": 35.6,
+          "y": 78.38,
+          "w": 4.69,
+          "h": 2.36
         },
         {
           "id": "m6",
-          "x": 25.33,
-          "y": 74.97,
-          "w": 3.45,
-          "h": 2.06
+          "x": 18.64,
+          "y": 81.33,
+          "w": 4.39,
+          "h": 2.51
         }
       ]
     },
@@ -657,21 +657,21 @@
       "bookPage": 31,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-11.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-11.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 20.71,
-          "y": 62.55,
-          "w": 3.37,
-          "h": 2.0
+          "x": 12.77,
+          "y": 66.2,
+          "w": 4.28,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 26.43,
-          "y": 73.15,
-          "w": 3.69,
-          "h": 3.76
+          "x": 20.04,
+          "y": 79.11,
+          "w": 4.69,
+          "h": 4.58
         }
       ]
     },
@@ -687,70 +687,70 @@
       "bookPage": 33,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-12.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-12.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.7386,
       "masks": [
         {
           "id": "m1",
-          "x": 20.86,
-          "y": 50.12,
-          "w": 3.22,
-          "h": 2.0
+          "x": 12.96,
+          "y": 50.96,
+          "w": 4.09,
+          "h": 2.43
         },
         {
           "id": "m2",
-          "x": 20.86,
-          "y": 55.09,
-          "w": 2.9,
-          "h": 1.94
+          "x": 12.96,
+          "y": 56.99,
+          "w": 3.69,
+          "h": 2.36
         },
         {
           "id": "m3",
-          "x": 59.22,
-          "y": 54.79,
-          "w": 2.2,
-          "h": 1.64
+          "x": 61.72,
+          "y": 56.63,
+          "w": 2.8,
+          "h": 1.99
         },
         {
           "id": "m4",
-          "x": 79.92,
-          "y": 54.79,
-          "w": 2.2,
-          "h": 1.64
+          "x": 88.03,
+          "y": 56.63,
+          "w": 2.8,
+          "h": 1.99
         },
         {
           "id": "m5",
-          "x": 20.71,
-          "y": 62.55,
-          "w": 3.06,
-          "h": 2.0
+          "x": 12.77,
+          "y": 66.06,
+          "w": 3.89,
+          "h": 2.43
         },
         {
           "id": "m6",
-          "x": 28.0,
-          "y": 62.55,
-          "w": 3.37,
-          "h": 2.0
+          "x": 22.03,
+          "y": 66.06,
+          "w": 4.28,
+          "h": 2.43
         },
         {
           "id": "m7",
-          "x": 59.22,
-          "y": 62.91,
-          "w": 2.04,
-          "h": 1.52
+          "x": 61.72,
+          "y": 66.5,
+          "w": 2.59,
+          "h": 1.85
         },
         {
           "id": "m8",
-          "x": 79.92,
-          "y": 62.85,
-          "w": 1.96,
-          "h": 1.58
+          "x": 88.03,
+          "y": 66.42,
+          "w": 2.49,
+          "h": 1.92
         },
         {
           "id": "m9",
-          "x": 26.43,
-          "y": 73.52,
-          "w": 3.69,
-          "h": 3.82
+          "x": 20.04,
+          "y": 79.39,
+          "w": 4.69,
+          "h": 4.64
         }
       ]
     },
@@ -766,49 +766,49 @@
       "bookPage": 35,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-13.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-13.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 26.98,
-          "y": 60.06,
-          "w": 3.37,
-          "h": 2.0
+          "x": 20.74,
+          "y": 63.17,
+          "w": 4.28,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 78.04,
-          "y": 61.82,
-          "w": 2.27,
-          "h": 1.64
+          "x": 85.64,
+          "y": 65.32,
+          "w": 2.89,
+          "h": 2.0
         },
         {
           "id": "m3",
-          "x": 75.69,
-          "y": 66.12,
-          "w": 2.35,
-          "h": 1.64
+          "x": 82.66,
+          "y": 70.55,
+          "w": 2.99,
+          "h": 2.0
         },
         {
           "id": "m4",
-          "x": 42.2,
-          "y": 67.52,
-          "w": 3.45,
-          "h": 2.0
+          "x": 40.08,
+          "y": 72.26,
+          "w": 4.39,
+          "h": 2.44
         },
         {
           "id": "m5",
-          "x": 20.63,
-          "y": 72.55,
-          "w": 3.45,
-          "h": 1.94
+          "x": 12.67,
+          "y": 78.38,
+          "w": 4.39,
+          "h": 2.36
         },
         {
           "id": "m6",
-          "x": 28.0,
-          "y": 72.48,
-          "w": 3.37,
-          "h": 2.0
+          "x": 22.03,
+          "y": 78.3,
+          "w": 4.28,
+          "h": 2.44
         }
       ]
     },
@@ -824,49 +824,49 @@
       "bookPage": 37,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-2-01.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-2-01.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 34.35,
-          "y": 55.64,
-          "w": 6.12,
-          "h": 2.0
+          "x": 30.11,
+          "y": 57.79,
+          "w": 7.78,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 28.0,
-          "y": 63.09,
-          "w": 2.04,
-          "h": 2.0
+          "x": 22.03,
+          "y": 66.86,
+          "w": 2.59,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 28.0,
-          "y": 70.55,
-          "w": 3.45,
-          "h": 2.0
+          "x": 22.03,
+          "y": 75.95,
+          "w": 4.39,
+          "h": 2.44
         },
         {
           "id": "m4",
-          "x": 21.73,
-          "y": 75.52,
-          "w": 4.86,
-          "h": 2.0
+          "x": 14.06,
+          "y": 82.0,
+          "w": 6.18,
+          "h": 2.44
         },
         {
           "id": "m5",
-          "x": 29.73,
-          "y": 75.52,
-          "w": 3.45,
-          "h": 2.0
+          "x": 24.23,
+          "y": 82.0,
+          "w": 4.39,
+          "h": 2.44
         },
         {
           "id": "m6",
-          "x": 42.59,
-          "y": 75.52,
-          "w": 4.71,
-          "h": 2.0
+          "x": 40.58,
+          "y": 82.0,
+          "w": 5.99,
+          "h": 2.44
         }
       ]
     },
@@ -882,35 +882,35 @@
       "bookPage": 39,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-2-02.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-2-02.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 20.31,
-          "y": 72.3,
-          "w": 3.14,
-          "h": 3.76
+          "x": 12.26,
+          "y": 78.08,
+          "w": 3.99,
+          "h": 4.58
         },
         {
           "id": "m2",
-          "x": 26.67,
-          "y": 72.3,
-          "w": 3.14,
-          "h": 3.76
+          "x": 20.34,
+          "y": 78.08,
+          "w": 3.99,
+          "h": 4.58
         },
         {
           "id": "m3",
-          "x": 27.29,
-          "y": 82.0,
-          "w": 2.04,
-          "h": 2.06
+          "x": 21.13,
+          "y": 89.89,
+          "w": 2.59,
+          "h": 2.51
         },
         {
           "id": "m4",
-          "x": 33.18,
-          "y": 82.0,
-          "w": 2.04,
-          "h": 2.0
+          "x": 28.62,
+          "y": 89.89,
+          "w": 2.59,
+          "h": 2.44
         }
       ]
     },
@@ -926,21 +926,21 @@
       "bookPage": 41,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-2-03.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-2-03.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 26.75,
-          "y": 61.7,
-          "w": 1.96,
-          "h": 2.0
+          "x": 20.44,
+          "y": 65.17,
+          "w": 2.49,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 26.82,
-          "y": 82.91,
-          "w": 6.51,
-          "h": 3.82
+          "x": 20.53,
+          "y": 91.0,
+          "w": 8.28,
+          "h": 4.65
         }
       ]
     },
@@ -956,49 +956,49 @@
       "bookPage": 43,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-2-04.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-2-04.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.7386,
       "masks": [
         {
           "id": "m1",
-          "x": 24.94,
-          "y": 52.61,
-          "w": 1.96,
-          "h": 1.94
+          "x": 18.14,
+          "y": 53.98,
+          "w": 2.49,
+          "h": 2.36
         },
         {
           "id": "m2",
-          "x": 20.71,
-          "y": 61.7,
-          "w": 3.37,
-          "h": 2.0
+          "x": 12.77,
+          "y": 65.03,
+          "w": 4.28,
+          "h": 2.43
         },
         {
           "id": "m3",
-          "x": 28.0,
-          "y": 61.7,
-          "w": 1.96,
-          "h": 2.0
+          "x": 22.03,
+          "y": 65.03,
+          "w": 2.49,
+          "h": 2.43
         },
         {
           "id": "m4",
-          "x": 26.59,
-          "y": 70.85,
-          "w": 3.29,
-          "h": 2.0
+          "x": 20.24,
+          "y": 76.14,
+          "w": 4.18,
+          "h": 2.43
         },
         {
           "id": "m5",
-          "x": 33.65,
-          "y": 70.85,
-          "w": 2.12,
-          "h": 1.94
+          "x": 29.22,
+          "y": 76.14,
+          "w": 2.69,
+          "h": 2.36
         },
         {
           "id": "m6",
-          "x": 25.33,
-          "y": 77.45,
-          "w": 3.37,
-          "h": 2.0
+          "x": 18.64,
+          "y": 84.16,
+          "w": 4.28,
+          "h": 2.43
         }
       ]
     },
@@ -1014,35 +1014,35 @@
       "bookPage": 45,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-2-05.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-2-05.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 61.65,
-          "y": 63.39,
-          "w": 4.24,
-          "h": 2.06
+          "x": 64.81,
+          "y": 67.23,
+          "w": 5.39,
+          "h": 2.51
         },
         {
           "id": "m2",
-          "x": 29.33,
-          "y": 78.36,
-          "w": 4.71,
-          "h": 2.0
+          "x": 23.72,
+          "y": 85.46,
+          "w": 5.99,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 38.04,
-          "y": 78.36,
-          "w": 3.22,
-          "h": 2.0
+          "x": 34.8,
+          "y": 85.46,
+          "w": 4.09,
+          "h": 2.44
         },
         {
           "id": "m4",
-          "x": 34.04,
-          "y": 83.82,
-          "w": 6.04,
-          "h": 3.82
+          "x": 29.71,
+          "y": 92.11,
+          "w": 7.68,
+          "h": 4.65
         }
       ]
     },
@@ -1058,21 +1058,21 @@
       "bookPage": 47,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-2-06.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-2-06.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 20.63,
-          "y": 60.36,
-          "w": 2.12,
-          "h": 1.94
+          "x": 12.67,
+          "y": 63.54,
+          "w": 2.69,
+          "h": 2.36
         },
         {
           "id": "m2",
-          "x": 25.33,
-          "y": 70.3,
-          "w": 2.12,
-          "h": 1.94
+          "x": 18.64,
+          "y": 75.64,
+          "w": 2.69,
+          "h": 2.36
         }
       ]
     },
@@ -1088,35 +1088,35 @@
       "bookPage": 49,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-2-07.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-2-07.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 20.71,
-          "y": 52.06,
-          "w": 1.96,
-          "h": 2.0
+          "x": 12.77,
+          "y": 53.43,
+          "w": 2.49,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 26.04,
-          "y": 66.97,
-          "w": 3.45,
-          "h": 2.0
+          "x": 19.54,
+          "y": 71.59,
+          "w": 4.39,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 20.71,
-          "y": 76.91,
-          "w": 4.86,
-          "h": 2.0
+          "x": 12.77,
+          "y": 83.69,
+          "w": 6.18,
+          "h": 2.44
         },
         {
           "id": "m4",
-          "x": 29.41,
-          "y": 76.91,
-          "w": 4.86,
-          "h": 2.0
+          "x": 23.83,
+          "y": 83.69,
+          "w": 6.18,
+          "h": 2.44
         }
       ]
     },
@@ -1132,42 +1132,42 @@
       "bookPage": 51,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-2-08.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-2-08.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 20.86,
-          "y": 52.61,
-          "w": 4.71,
-          "h": 2.0
+          "x": 12.96,
+          "y": 54.1,
+          "w": 5.99,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 29.41,
-          "y": 52.61,
-          "w": 3.45,
-          "h": 2.0
+          "x": 23.83,
+          "y": 54.1,
+          "w": 4.39,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 20.86,
-          "y": 62.55,
-          "w": 3.22,
-          "h": 2.0
+          "x": 12.96,
+          "y": 66.2,
+          "w": 4.09,
+          "h": 2.44
         },
         {
           "id": "m4",
-          "x": 28.16,
-          "y": 62.55,
-          "w": 3.22,
-          "h": 2.0
+          "x": 22.24,
+          "y": 66.2,
+          "w": 4.09,
+          "h": 2.44
         },
         {
           "id": "m5",
-          "x": 26.67,
-          "y": 72.48,
-          "w": 3.45,
-          "h": 2.0
+          "x": 20.34,
+          "y": 78.3,
+          "w": 4.39,
+          "h": 2.44
         }
       ]
     },
@@ -1183,42 +1183,42 @@
       "bookPage": 53,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-2-09.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-2-09.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.7386,
       "masks": [
         {
           "id": "m1",
-          "x": 20.86,
-          "y": 47.33,
-          "w": 3.22,
-          "h": 2.0
+          "x": 12.96,
+          "y": 47.57,
+          "w": 4.09,
+          "h": 2.43
         },
         {
           "id": "m2",
-          "x": 28.16,
-          "y": 47.33,
-          "w": 3.22,
-          "h": 2.0
+          "x": 22.24,
+          "y": 47.57,
+          "w": 4.09,
+          "h": 2.43
         },
         {
           "id": "m3",
-          "x": 20.71,
-          "y": 62.24,
-          "w": 1.96,
-          "h": 2.06
+          "x": 12.77,
+          "y": 65.68,
+          "w": 2.49,
+          "h": 2.5
         },
         {
           "id": "m4",
-          "x": 20.71,
-          "y": 72.24,
-          "w": 4.86,
-          "h": 2.0
+          "x": 12.77,
+          "y": 77.83,
+          "w": 6.18,
+          "h": 2.43
         },
         {
           "id": "m5",
-          "x": 29.49,
-          "y": 72.24,
-          "w": 4.78,
-          "h": 2.0
+          "x": 23.93,
+          "y": 77.83,
+          "w": 6.08,
+          "h": 2.43
         }
       ]
     },
@@ -1234,21 +1234,21 @@
       "bookPage": 55,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-3-01.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-3-01.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 31.37,
-          "y": 68.67,
-          "w": 2.98,
-          "h": 1.94
+          "x": 26.32,
+          "y": 73.66,
+          "w": 3.79,
+          "h": 2.36
         },
         {
           "id": "m2",
-          "x": 31.29,
-          "y": 73.58,
-          "w": 4.47,
-          "h": 2.06
+          "x": 26.22,
+          "y": 79.64,
+          "w": 5.68,
+          "h": 2.51
         }
       ]
     },
@@ -1264,28 +1264,28 @@
       "bookPage": 57,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-3-02.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-3-02.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 26.75,
-          "y": 60.06,
-          "w": 1.96,
-          "h": 2.0
+          "x": 20.44,
+          "y": 63.17,
+          "w": 2.49,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 30.27,
-          "y": 70.06,
-          "w": 1.49,
-          "h": 1.94
+          "x": 24.92,
+          "y": 75.35,
+          "w": 1.89,
+          "h": 2.36
         },
         {
           "id": "m3",
-          "x": 24.24,
-          "y": 77.52,
-          "w": 4.71,
-          "h": 2.0
+          "x": 17.25,
+          "y": 84.43,
+          "w": 5.99,
+          "h": 2.44
         }
       ]
     },
@@ -1301,14 +1301,14 @@
       "bookPage": 59,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-3-03.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-3-03.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 29.33,
-          "y": 73.7,
-          "w": 1.49,
-          "h": 1.94
+          "x": 23.72,
+          "y": 79.78,
+          "w": 1.89,
+          "h": 2.36
         }
       ]
     },
@@ -1324,28 +1324,28 @@
       "bookPage": 61,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-4-01.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-4-01.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 25.33,
-          "y": 48.73,
-          "w": 2.12,
-          "h": 1.94
+          "x": 18.64,
+          "y": 49.38,
+          "w": 2.69,
+          "h": 2.36
         },
         {
           "id": "m2",
-          "x": 31.22,
-          "y": 47.82,
-          "w": 3.69,
-          "h": 3.82
+          "x": 26.13,
+          "y": 48.27,
+          "w": 4.69,
+          "h": 4.65
         },
         {
           "id": "m3",
-          "x": 28.31,
-          "y": 57.15,
-          "w": 4.94,
-          "h": 2.0
+          "x": 22.43,
+          "y": 59.63,
+          "w": 6.28,
+          "h": 2.44
         }
       ]
     },
@@ -1361,49 +1361,49 @@
       "bookPage": 63,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-4-02.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-4-02.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.7386,
       "masks": [
         {
           "id": "m1",
-          "x": 77.33,
-          "y": 42.12,
-          "w": 1.96,
-          "h": 1.94
+          "x": 84.74,
+          "y": 41.24,
+          "w": 2.49,
+          "h": 2.36
         },
         {
           "id": "m2",
-          "x": 39.69,
-          "y": 57.03,
-          "w": 2.04,
-          "h": 1.94
+          "x": 36.89,
+          "y": 59.35,
+          "w": 2.59,
+          "h": 2.36
         },
         {
           "id": "m3",
-          "x": 20.63,
-          "y": 62.0,
-          "w": 3.45,
-          "h": 2.0
+          "x": 12.67,
+          "y": 65.39,
+          "w": 4.39,
+          "h": 2.43
         },
         {
           "id": "m4",
-          "x": 20.71,
-          "y": 64.91,
-          "w": 3.37,
-          "h": 2.0
+          "x": 12.77,
+          "y": 68.93,
+          "w": 4.28,
+          "h": 2.43
         },
         {
           "id": "m5",
-          "x": 20.71,
-          "y": 67.82,
-          "w": 3.37,
-          "h": 2.0
+          "x": 12.77,
+          "y": 72.46,
+          "w": 4.28,
+          "h": 2.43
         },
         {
           "id": "m6",
-          "x": 20.86,
-          "y": 70.67,
-          "w": 4.71,
-          "h": 2.06
+          "x": 12.96,
+          "y": 75.92,
+          "w": 5.99,
+          "h": 2.5
         }
       ]
     },
@@ -1419,56 +1419,56 @@
       "bookPage": 65,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-4-03.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-4-03.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.7393,
       "masks": [
         {
           "id": "m1",
-          "x": 24.86,
-          "y": 58.42,
-          "w": 2.12,
-          "h": 1.94
+          "x": 18.04,
+          "y": 61.09,
+          "w": 2.69,
+          "h": 2.36
         },
         {
           "id": "m2",
-          "x": 30.82,
-          "y": 58.36,
-          "w": 3.06,
-          "h": 2.0
+          "x": 25.62,
+          "y": 61.01,
+          "w": 3.89,
+          "h": 2.43
         },
         {
           "id": "m3",
-          "x": 38.2,
-          "y": 58.36,
-          "w": 3.29,
-          "h": 2.0
+          "x": 35.0,
+          "y": 61.01,
+          "w": 4.18,
+          "h": 2.43
         },
         {
           "id": "m4",
-          "x": 29.88,
-          "y": 61.58,
-          "w": 3.45,
-          "h": 2.0
+          "x": 24.42,
+          "y": 64.93,
+          "w": 4.39,
+          "h": 2.43
         },
         {
           "id": "m5",
-          "x": 37.18,
-          "y": 61.58,
-          "w": 3.14,
-          "h": 2.0
+          "x": 33.7,
+          "y": 64.93,
+          "w": 3.99,
+          "h": 2.43
         },
         {
           "id": "m6",
-          "x": 51.84,
-          "y": 69.7,
-          "w": 3.45,
-          "h": 2.0
+          "x": 52.34,
+          "y": 74.8,
+          "w": 4.39,
+          "h": 2.43
         },
         {
           "id": "m7",
-          "x": 52.78,
-          "y": 72.18,
-          "w": 3.22,
-          "h": 2.06
+          "x": 53.53,
+          "y": 77.82,
+          "w": 4.09,
+          "h": 2.5
         }
       ]
     },
@@ -1484,35 +1484,35 @@
       "bookPage": 67,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-4-04.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-4-04.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 20.71,
-          "y": 57.82,
-          "w": 7.69,
-          "h": 2.06
+          "x": 12.77,
+          "y": 60.45,
+          "w": 9.78,
+          "h": 2.51
         },
         {
           "id": "m2",
-          "x": 32.24,
-          "y": 57.82,
-          "w": 7.69,
-          "h": 2.06
+          "x": 27.42,
+          "y": 60.45,
+          "w": 9.78,
+          "h": 2.51
         },
         {
           "id": "m3",
-          "x": 20.71,
-          "y": 67.82,
-          "w": 7.69,
-          "h": 2.0
+          "x": 12.77,
+          "y": 72.62,
+          "w": 9.78,
+          "h": 2.44
         },
         {
           "id": "m4",
-          "x": 32.24,
-          "y": 67.82,
-          "w": 7.69,
-          "h": 2.0
+          "x": 27.42,
+          "y": 72.62,
+          "w": 9.78,
+          "h": 2.44
         }
       ]
     },
@@ -1528,49 +1528,49 @@
       "bookPage": 69,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-5-01.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-5-01.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 26.59,
-          "y": 68.67,
-          "w": 3.29,
-          "h": 1.94
+          "x": 20.24,
+          "y": 73.66,
+          "w": 4.18,
+          "h": 2.36
         },
         {
           "id": "m2",
-          "x": 33.88,
-          "y": 68.67,
-          "w": 3.29,
-          "h": 1.94
+          "x": 29.51,
+          "y": 73.66,
+          "w": 4.18,
+          "h": 2.36
         },
         {
           "id": "m3",
-          "x": 40.16,
-          "y": 78.61,
-          "w": 3.37,
-          "h": 1.94
+          "x": 37.49,
+          "y": 85.76,
+          "w": 4.28,
+          "h": 2.36
         },
         {
           "id": "m4",
-          "x": 47.45,
-          "y": 78.61,
-          "w": 3.37,
-          "h": 1.94
+          "x": 46.76,
+          "y": 85.76,
+          "w": 4.28,
+          "h": 2.36
         },
         {
           "id": "m5",
-          "x": 20.86,
-          "y": 83.52,
-          "w": 3.22,
-          "h": 2.0
+          "x": 12.96,
+          "y": 91.74,
+          "w": 4.09,
+          "h": 2.44
         },
         {
           "id": "m6",
-          "x": 28.0,
-          "y": 83.52,
-          "w": 1.96,
-          "h": 2.06
+          "x": 22.03,
+          "y": 91.74,
+          "w": 2.49,
+          "h": 2.51
         }
       ]
     },
@@ -1586,42 +1586,42 @@
       "bookPage": 71,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-5-02.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-5-02.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 32.86,
-          "y": 61.15,
-          "w": 3.29,
-          "h": 2.0
+          "x": 28.21,
+          "y": 64.5,
+          "w": 4.18,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 39.37,
-          "y": 61.15,
-          "w": 1.96,
-          "h": 2.0
+          "x": 36.49,
+          "y": 64.5,
+          "w": 2.49,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 39.22,
-          "y": 73.64,
-          "w": 2.98,
-          "h": 1.94
+          "x": 36.3,
+          "y": 79.71,
+          "w": 3.79,
+          "h": 2.36
         },
         {
           "id": "m4",
-          "x": 25.41,
-          "y": 78.55,
-          "w": 3.45,
-          "h": 2.06
+          "x": 18.74,
+          "y": 85.69,
+          "w": 4.39,
+          "h": 2.51
         },
         {
           "id": "m5",
-          "x": 32.16,
-          "y": 78.61,
-          "w": 3.29,
-          "h": 1.94
+          "x": 27.32,
+          "y": 85.76,
+          "w": 4.18,
+          "h": 2.36
         }
       ]
     },
@@ -1637,70 +1637,70 @@
       "bookPage": 73,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-5-03.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-5-03.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.7386,
       "masks": [
         {
           "id": "m1",
-          "x": 20.71,
-          "y": 52.06,
-          "w": 3.37,
-          "h": 2.0
+          "x": 12.77,
+          "y": 53.31,
+          "w": 4.28,
+          "h": 2.43
         },
         {
           "id": "m2",
-          "x": 66.59,
-          "y": 51.88,
-          "w": 2.35,
-          "h": 1.64
+          "x": 71.09,
+          "y": 53.09,
+          "w": 2.99,
+          "h": 1.99
         },
         {
           "id": "m3",
-          "x": 74.67,
-          "y": 51.88,
-          "w": 2.2,
-          "h": 1.64
+          "x": 81.36,
+          "y": 53.09,
+          "w": 2.8,
+          "h": 1.99
         },
         {
           "id": "m4",
-          "x": 27.37,
-          "y": 55.09,
-          "w": 3.37,
-          "h": 2.0
+          "x": 21.23,
+          "y": 56.99,
+          "w": 4.28,
+          "h": 2.43
         },
         {
           "id": "m5",
-          "x": 35.61,
-          "y": 63.94,
-          "w": 4.08,
-          "h": 2.0
+          "x": 31.71,
+          "y": 67.75,
+          "w": 5.19,
+          "h": 2.43
         },
         {
           "id": "m6",
-          "x": 57.57,
-          "y": 63.94,
-          "w": 4.24,
-          "h": 1.94
+          "x": 59.62,
+          "y": 67.75,
+          "w": 5.39,
+          "h": 2.36
         },
         {
           "id": "m7",
-          "x": 49.57,
-          "y": 66.97,
-          "w": 4.16,
-          "h": 2.0
+          "x": 49.45,
+          "y": 71.43,
+          "w": 5.29,
+          "h": 2.43
         },
         {
           "id": "m8",
-          "x": 57.73,
-          "y": 66.97,
-          "w": 4.08,
-          "h": 2.0
+          "x": 59.83,
+          "y": 71.43,
+          "w": 5.19,
+          "h": 2.43
         },
         {
           "id": "m9",
-          "x": 26.35,
-          "y": 75.64,
-          "w": 2.9,
-          "h": 1.94
+          "x": 19.94,
+          "y": 81.96,
+          "w": 3.69,
+          "h": 2.36
         }
       ]
     },
@@ -1716,28 +1716,28 @@
       "bookPage": 75,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-5-04.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-5-04.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 26.67,
-          "y": 64.73,
-          "w": 7.06,
-          "h": 2.06
+          "x": 20.34,
+          "y": 68.86,
+          "w": 8.97,
+          "h": 2.51
         },
         {
           "id": "m2",
-          "x": 20.86,
-          "y": 74.73,
-          "w": 6.9,
-          "h": 2.0
+          "x": 12.96,
+          "y": 81.04,
+          "w": 8.77,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 26.82,
-          "y": 79.7,
-          "w": 6.9,
-          "h": 2.0
+          "x": 20.53,
+          "y": 87.09,
+          "w": 8.77,
+          "h": 2.44
         }
       ]
     },
@@ -1753,56 +1753,56 @@
       "bookPage": 77,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-5-05.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-5-05.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 26.75,
-          "y": 55.33,
-          "w": 3.37,
-          "h": 2.0
+          "x": 20.44,
+          "y": 57.41,
+          "w": 4.28,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 33.96,
-          "y": 55.33,
-          "w": 2.04,
-          "h": 2.0
+          "x": 29.61,
+          "y": 57.41,
+          "w": 2.59,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 25.33,
-          "y": 65.27,
-          "w": 3.53,
-          "h": 2.06
+          "x": 18.64,
+          "y": 69.52,
+          "w": 4.49,
+          "h": 2.51
         },
         {
           "id": "m4",
-          "x": 32.71,
-          "y": 65.27,
-          "w": 4.86,
-          "h": 2.06
+          "x": 28.02,
+          "y": 69.52,
+          "w": 6.18,
+          "h": 2.51
         },
         {
           "id": "m5",
-          "x": 27.84,
-          "y": 70.3,
-          "w": 3.29,
-          "h": 2.0
+          "x": 21.83,
+          "y": 75.64,
+          "w": 4.18,
+          "h": 2.44
         },
         {
           "id": "m6",
-          "x": 35.14,
-          "y": 70.3,
-          "w": 3.29,
-          "h": 2.0
+          "x": 31.11,
+          "y": 75.64,
+          "w": 4.18,
+          "h": 2.44
         },
         {
           "id": "m7",
-          "x": 24.71,
-          "y": 80.24,
-          "w": 2.04,
-          "h": 2.0
+          "x": 17.85,
+          "y": 87.75,
+          "w": 2.59,
+          "h": 2.44
         }
       ]
     },
@@ -1818,28 +1818,28 @@
       "bookPage": 79,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-5-06.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-5-06.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 24.63,
-          "y": 52.42,
-          "w": 2.98,
-          "h": 2.24
+          "x": 17.75,
+          "y": 53.87,
+          "w": 3.79,
+          "h": 2.73
         },
         {
           "id": "m2",
-          "x": 24.71,
-          "y": 60.06,
-          "w": 3.45,
-          "h": 2.0
+          "x": 17.85,
+          "y": 63.17,
+          "w": 4.39,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 27.45,
-          "y": 70.0,
-          "w": 4.71,
-          "h": 2.0
+          "x": 21.33,
+          "y": 75.28,
+          "w": 5.99,
+          "h": 2.44
         }
       ]
     },
@@ -1855,63 +1855,63 @@
       "bookPage": 81,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-5-07.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-5-07.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 33.57,
-          "y": 55.09,
-          "w": 3.29,
-          "h": 1.94
+          "x": 29.11,
+          "y": 57.12,
+          "w": 4.18,
+          "h": 2.36
         },
         {
           "id": "m2",
-          "x": 35.69,
-          "y": 57.58,
-          "w": 2.04,
-          "h": 2.0
+          "x": 31.81,
+          "y": 60.15,
+          "w": 2.59,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 35.69,
-          "y": 60.06,
-          "w": 2.04,
-          "h": 2.0
+          "x": 31.81,
+          "y": 63.17,
+          "w": 2.59,
+          "h": 2.44
         },
         {
           "id": "m4",
-          "x": 58.82,
-          "y": 60.24,
-          "w": 9.65,
-          "h": 12.12
+          "x": 61.21,
+          "y": 63.39,
+          "w": 12.27,
+          "h": 14.76
         },
         {
           "id": "m5",
-          "x": 72.24,
-          "y": 60.24,
-          "w": 9.65,
-          "h": 4.91
+          "x": 78.27,
+          "y": 63.39,
+          "w": 12.27,
+          "h": 5.98
         },
         {
           "id": "m6",
-          "x": 30.9,
-          "y": 73.88,
-          "w": 1.96,
-          "h": 2.06
+          "x": 25.72,
+          "y": 80.0,
+          "w": 2.49,
+          "h": 2.51
         },
         {
           "id": "m7",
-          "x": 61.25,
-          "y": 74.18,
-          "w": 16.0,
-          "h": 5.21
+          "x": 64.3,
+          "y": 80.37,
+          "w": 20.34,
+          "h": 6.34
         },
         {
           "id": "m8",
-          "x": 31.53,
-          "y": 81.33,
-          "w": 4.86,
-          "h": 2.0
+          "x": 26.52,
+          "y": 89.07,
+          "w": 6.18,
+          "h": 2.44
         }
       ]
     },
@@ -1927,21 +1927,21 @@
       "bookPage": 83,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-5-08.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-5-08.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.7386,
       "masks": [
         {
           "id": "m1",
-          "x": 39.69,
-          "y": 62.55,
-          "w": 2.04,
-          "h": 2.0
+          "x": 36.89,
+          "y": 66.06,
+          "w": 2.59,
+          "h": 2.43
         },
         {
           "id": "m2",
-          "x": 31.37,
-          "y": 74.97,
-          "w": 4.71,
-          "h": 2.0
+          "x": 26.32,
+          "y": 81.15,
+          "w": 5.99,
+          "h": 2.43
         }
       ]
     },
@@ -1957,28 +1957,28 @@
       "bookPage": 85,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-5-09.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-5-09.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 49.88,
-          "y": 57.58,
-          "w": 1.96,
-          "h": 2.0
+          "x": 49.85,
+          "y": 60.15,
+          "w": 2.49,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 25.25,
-          "y": 68.61,
-          "w": 3.37,
-          "h": 2.0
+          "x": 18.54,
+          "y": 73.58,
+          "w": 4.28,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 32.47,
-          "y": 68.67,
-          "w": 3.53,
-          "h": 1.94
+          "x": 27.72,
+          "y": 73.66,
+          "w": 4.49,
+          "h": 2.36
         }
       ]
     },
@@ -1994,28 +1994,28 @@
       "bookPage": 87,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-6-01.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-6-01.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 45.57,
-          "y": 55.64,
-          "w": 3.29,
-          "h": 2.0
+          "x": 44.37,
+          "y": 57.79,
+          "w": 4.18,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 25.1,
-          "y": 63.09,
-          "w": 3.29,
-          "h": 2.0
+          "x": 18.35,
+          "y": 66.86,
+          "w": 4.18,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 20.71,
-          "y": 68.06,
-          "w": 4.86,
-          "h": 2.0
+          "x": 12.77,
+          "y": 72.91,
+          "w": 6.18,
+          "h": 2.44
         }
       ]
     },
@@ -2031,21 +2031,21 @@
       "bookPage": 89,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-6-02.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-6-02.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 32.0,
-          "y": 57.88,
-          "w": 1.49,
-          "h": 1.94
+          "x": 27.12,
+          "y": 60.52,
+          "w": 1.89,
+          "h": 2.36
         },
         {
           "id": "m2",
-          "x": 27.06,
-          "y": 67.82,
-          "w": 1.96,
-          "h": 2.0
+          "x": 20.84,
+          "y": 72.62,
+          "w": 2.49,
+          "h": 2.44
         }
       ]
     },
@@ -2061,182 +2061,182 @@
       "bookPage": 91,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-6-03.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-6-03.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 21.8,
-          "y": 65.03,
-          "w": 1.57,
-          "h": 1.94
+          "x": 14.15,
+          "y": 69.22,
+          "w": 2.0,
+          "h": 2.36
         },
         {
           "id": "m2",
-          "x": 27.69,
-          "y": 65.03,
-          "w": 1.57,
-          "h": 1.94
+          "x": 21.64,
+          "y": 69.22,
+          "w": 2.0,
+          "h": 2.36
         },
         {
           "id": "m3",
-          "x": 33.41,
-          "y": 65.03,
-          "w": 2.04,
-          "h": 2.0
+          "x": 28.91,
+          "y": 69.22,
+          "w": 2.59,
+          "h": 2.44
         },
         {
           "id": "m4",
-          "x": 41.49,
-          "y": 65.03,
-          "w": 1.57,
-          "h": 1.94
+          "x": 39.18,
+          "y": 69.22,
+          "w": 2.0,
+          "h": 2.36
         },
         {
           "id": "m5",
-          "x": 47.22,
-          "y": 65.03,
-          "w": 2.04,
-          "h": 1.94
+          "x": 46.47,
+          "y": 69.22,
+          "w": 2.59,
+          "h": 2.36
         },
         {
           "id": "m6",
-          "x": 53.1,
-          "y": 65.03,
-          "w": 2.04,
-          "h": 1.94
+          "x": 53.94,
+          "y": 69.22,
+          "w": 2.59,
+          "h": 2.36
         },
         {
           "id": "m7",
-          "x": 21.8,
-          "y": 68.24,
-          "w": 1.57,
-          "h": 1.94
+          "x": 14.15,
+          "y": 73.13,
+          "w": 2.0,
+          "h": 2.36
         },
         {
           "id": "m8",
-          "x": 27.53,
-          "y": 68.18,
-          "w": 2.04,
-          "h": 2.06
+          "x": 21.44,
+          "y": 73.06,
+          "w": 2.59,
+          "h": 2.51
         },
         {
           "id": "m9",
-          "x": 33.41,
-          "y": 68.18,
-          "w": 2.04,
-          "h": 2.06
+          "x": 28.91,
+          "y": 73.06,
+          "w": 2.59,
+          "h": 2.51
         },
         {
           "id": "m10",
-          "x": 41.49,
-          "y": 68.24,
-          "w": 1.57,
-          "h": 1.94
+          "x": 39.18,
+          "y": 73.13,
+          "w": 2.0,
+          "h": 2.36
         },
         {
           "id": "m11",
-          "x": 47.22,
-          "y": 68.24,
-          "w": 2.04,
-          "h": 1.94
+          "x": 46.47,
+          "y": 73.13,
+          "w": 2.59,
+          "h": 2.36
         },
         {
           "id": "m12",
-          "x": 53.1,
-          "y": 68.24,
-          "w": 2.04,
-          "h": 2.0
+          "x": 53.94,
+          "y": 73.13,
+          "w": 2.59,
+          "h": 2.44
         },
         {
           "id": "m13",
-          "x": 21.73,
-          "y": 71.39,
-          "w": 1.96,
-          "h": 2.0
+          "x": 14.06,
+          "y": 76.97,
+          "w": 2.49,
+          "h": 2.44
         },
         {
           "id": "m14",
-          "x": 27.61,
-          "y": 71.39,
-          "w": 1.96,
-          "h": 2.0
+          "x": 21.54,
+          "y": 76.97,
+          "w": 2.49,
+          "h": 2.44
         },
         {
           "id": "m15",
-          "x": 33.41,
-          "y": 71.39,
-          "w": 2.04,
-          "h": 2.0
+          "x": 28.91,
+          "y": 76.97,
+          "w": 2.59,
+          "h": 2.44
         },
         {
           "id": "m16",
-          "x": 41.41,
-          "y": 71.39,
-          "w": 1.96,
-          "h": 2.0
+          "x": 39.08,
+          "y": 76.97,
+          "w": 2.49,
+          "h": 2.44
         },
         {
           "id": "m17",
-          "x": 47.22,
-          "y": 71.39,
-          "w": 2.04,
-          "h": 2.0
+          "x": 46.47,
+          "y": 76.97,
+          "w": 2.59,
+          "h": 2.44
         },
         {
           "id": "m18",
-          "x": 53.1,
-          "y": 71.39,
-          "w": 2.04,
-          "h": 2.0
+          "x": 53.94,
+          "y": 76.97,
+          "w": 2.59,
+          "h": 2.44
         },
         {
           "id": "m19",
-          "x": 21.73,
-          "y": 74.55,
-          "w": 1.96,
-          "h": 2.0
+          "x": 14.06,
+          "y": 80.82,
+          "w": 2.49,
+          "h": 2.44
         },
         {
           "id": "m20",
-          "x": 27.53,
-          "y": 74.61,
-          "w": 2.12,
-          "h": 1.94
+          "x": 21.44,
+          "y": 80.89,
+          "w": 2.69,
+          "h": 2.36
         },
         {
           "id": "m21",
-          "x": 33.41,
-          "y": 74.61,
-          "w": 2.04,
-          "h": 1.94
+          "x": 28.91,
+          "y": 80.89,
+          "w": 2.59,
+          "h": 2.36
         },
         {
           "id": "m22",
-          "x": 41.33,
-          "y": 74.55,
-          "w": 2.04,
-          "h": 2.0
+          "x": 38.98,
+          "y": 80.82,
+          "w": 2.59,
+          "h": 2.44
         },
         {
           "id": "m23",
-          "x": 47.22,
-          "y": 74.55,
-          "w": 2.04,
-          "h": 2.0
+          "x": 46.47,
+          "y": 80.82,
+          "w": 2.59,
+          "h": 2.44
         },
         {
           "id": "m24",
-          "x": 53.1,
-          "y": 74.61,
-          "w": 2.04,
-          "h": 1.94
+          "x": 53.94,
+          "y": 80.89,
+          "w": 2.59,
+          "h": 2.36
         },
         {
           "id": "m25",
-          "x": 22.82,
-          "y": 77.76,
-          "w": 1.96,
-          "h": 2.0
+          "x": 15.45,
+          "y": 84.73,
+          "w": 2.49,
+          "h": 2.44
         }
       ]
     },
@@ -2252,42 +2252,42 @@
       "bookPage": 93,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-6-04.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-6-04.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.7386,
       "masks": [
         {
           "id": "m1",
-          "x": 27.06,
-          "y": 50.12,
-          "w": 1.96,
-          "h": 2.0
+          "x": 20.84,
+          "y": 50.96,
+          "w": 2.49,
+          "h": 2.43
         },
         {
           "id": "m2",
-          "x": 41.41,
-          "y": 50.12,
-          "w": 3.37,
-          "h": 2.0
+          "x": 39.08,
+          "y": 50.96,
+          "w": 4.28,
+          "h": 2.43
         },
         {
           "id": "m3",
-          "x": 26.75,
-          "y": 53.15,
-          "w": 1.96,
-          "h": 1.94
+          "x": 20.44,
+          "y": 54.64,
+          "w": 2.49,
+          "h": 2.36
         },
         {
           "id": "m4",
-          "x": 52.0,
-          "y": 53.15,
-          "w": 1.96,
-          "h": 1.94
+          "x": 52.54,
+          "y": 54.64,
+          "w": 2.49,
+          "h": 2.36
         },
         {
           "id": "m5",
-          "x": 66.51,
-          "y": 53.15,
-          "w": 2.04,
-          "h": 2.0
+          "x": 70.99,
+          "y": 54.64,
+          "w": 2.59,
+          "h": 2.43
         }
       ]
     },
@@ -2303,35 +2303,35 @@
       "bookPage": 95,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-6-05.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-6-05.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 20.63,
-          "y": 60.36,
-          "w": 2.12,
-          "h": 1.94
+          "x": 12.67,
+          "y": 63.54,
+          "w": 2.69,
+          "h": 2.36
         },
         {
           "id": "m2",
-          "x": 29.57,
-          "y": 72.79,
-          "w": 3.29,
-          "h": 1.94
+          "x": 24.03,
+          "y": 78.67,
+          "w": 4.18,
+          "h": 2.36
         },
         {
           "id": "m3",
-          "x": 20.86,
-          "y": 77.76,
-          "w": 3.22,
-          "h": 1.94
+          "x": 12.96,
+          "y": 84.73,
+          "w": 4.09,
+          "h": 2.36
         },
         {
           "id": "m4",
-          "x": 27.92,
-          "y": 77.76,
-          "w": 2.12,
-          "h": 1.94
+          "x": 21.93,
+          "y": 84.73,
+          "w": 2.69,
+          "h": 2.36
         }
       ]
     },
@@ -2347,63 +2347,63 @@
       "bookPage": 97,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-7-01.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-7-01.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 28.86,
-          "y": 50.85,
-          "w": 3.14,
-          "h": 3.76
+          "x": 23.13,
+          "y": 51.96,
+          "w": 3.99,
+          "h": 4.58
         },
         {
           "id": "m2",
-          "x": 24.47,
-          "y": 58.97,
-          "w": 3.45,
-          "h": 1.94
+          "x": 17.55,
+          "y": 61.85,
+          "w": 4.39,
+          "h": 2.36
         },
         {
           "id": "m3",
-          "x": 35.76,
-          "y": 58.06,
-          "w": 3.14,
-          "h": 3.76
+          "x": 31.9,
+          "y": 60.74,
+          "w": 3.99,
+          "h": 4.58
         },
         {
           "id": "m4",
-          "x": 34.27,
-          "y": 69.15,
-          "w": 2.04,
-          "h": 2.06
+          "x": 30.0,
+          "y": 74.24,
+          "w": 2.59,
+          "h": 2.51
         },
         {
           "id": "m5",
-          "x": 35.06,
-          "y": 71.94,
-          "w": 2.04,
-          "h": 2.0
+          "x": 31.01,
+          "y": 77.64,
+          "w": 2.59,
+          "h": 2.44
         },
         {
           "id": "m6",
-          "x": 33.88,
-          "y": 77.39,
-          "w": 3.14,
-          "h": 3.76
+          "x": 29.51,
+          "y": 84.28,
+          "w": 3.99,
+          "h": 4.58
         },
         {
           "id": "m7",
-          "x": 29.65,
-          "y": 81.88,
-          "w": 3.14,
-          "h": 3.7
+          "x": 24.13,
+          "y": 89.74,
+          "w": 3.99,
+          "h": 4.51
         },
         {
           "id": "m8",
-          "x": 36.0,
-          "y": 81.82,
-          "w": 3.14,
-          "h": 3.76
+          "x": 32.2,
+          "y": 89.67,
+          "w": 3.99,
+          "h": 4.58
         }
       ]
     },
@@ -2419,35 +2419,35 @@
       "bookPage": 99,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-7-02.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-7-02.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 20.63,
-          "y": 62.42,
-          "w": 3.45,
-          "h": 2.0
+          "x": 12.67,
+          "y": 66.05,
+          "w": 4.39,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 26.67,
-          "y": 67.94,
-          "w": 5.65,
-          "h": 2.0
+          "x": 20.34,
+          "y": 72.77,
+          "w": 7.18,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 20.86,
-          "y": 72.97,
-          "w": 1.49,
-          "h": 1.94
+          "x": 12.96,
+          "y": 78.89,
+          "w": 1.89,
+          "h": 2.36
         },
         {
           "id": "m4",
-          "x": 25.02,
-          "y": 77.94,
-          "w": 4.78,
-          "h": 2.0
+          "x": 18.25,
+          "y": 84.95,
+          "w": 6.08,
+          "h": 2.44
         }
       ]
     },
@@ -2463,28 +2463,28 @@
       "bookPage": 105,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-1-01.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-1-01.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 20.71,
-          "y": 52.85,
-          "w": 1.96,
-          "h": 2.0
+          "x": 12.77,
+          "y": 54.39,
+          "w": 2.49,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 29.18,
-          "y": 70.3,
-          "w": 1.96,
-          "h": 2.0
+          "x": 23.53,
+          "y": 75.64,
+          "w": 2.49,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 47.69,
-          "y": 70.3,
-          "w": 2.04,
-          "h": 2.0
+          "x": 47.06,
+          "y": 75.64,
+          "w": 2.59,
+          "h": 2.44
         }
       ]
     },
@@ -2500,21 +2500,21 @@
       "bookPage": 107,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-1-02.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-1-02.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 25.96,
-          "y": 65.33,
-          "w": 4.08,
-          "h": 1.94
+          "x": 19.44,
+          "y": 69.59,
+          "w": 5.19,
+          "h": 2.36
         },
         {
           "id": "m2",
-          "x": 33.49,
-          "y": 65.27,
-          "w": 4.0,
-          "h": 2.06
+          "x": 29.01,
+          "y": 69.52,
+          "w": 5.08,
+          "h": 2.51
         }
       ]
     },
@@ -2530,28 +2530,28 @@
       "bookPage": 109,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-1-03.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-1-03.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 24.94,
-          "y": 58.91,
-          "w": 1.96,
-          "h": 2.0
+          "x": 18.14,
+          "y": 61.77,
+          "w": 2.49,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 20.71,
-          "y": 70.79,
-          "w": 1.96,
-          "h": 2.06
+          "x": 12.77,
+          "y": 76.24,
+          "w": 2.49,
+          "h": 2.51
         },
         {
           "id": "m3",
-          "x": 26.59,
-          "y": 70.79,
-          "w": 1.96,
-          "h": 2.0
+          "x": 20.24,
+          "y": 76.24,
+          "w": 2.49,
+          "h": 2.44
         }
       ]
     },
@@ -2567,35 +2567,35 @@
       "bookPage": 111,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-1-04.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-1-04.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 21.73,
-          "y": 70.18,
-          "w": 1.96,
-          "h": 1.94
+          "x": 14.06,
+          "y": 75.5,
+          "w": 2.49,
+          "h": 2.36
         },
         {
           "id": "m2",
-          "x": 27.61,
-          "y": 70.18,
-          "w": 1.96,
-          "h": 1.94
+          "x": 21.54,
+          "y": 75.5,
+          "w": 2.49,
+          "h": 2.36
         },
         {
           "id": "m3",
-          "x": 40.47,
-          "y": 70.12,
-          "w": 3.29,
-          "h": 2.0
+          "x": 37.89,
+          "y": 75.42,
+          "w": 4.18,
+          "h": 2.44
         },
         {
           "id": "m4",
-          "x": 47.76,
-          "y": 70.12,
-          "w": 3.29,
-          "h": 2.0
+          "x": 47.15,
+          "y": 75.42,
+          "w": 4.18,
+          "h": 2.44
         }
       ]
     },
@@ -2611,21 +2611,21 @@
       "bookPage": 113,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-1-05.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-1-05.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.7386,
       "masks": [
         {
           "id": "m1",
-          "x": 20.47,
-          "y": 51.64,
-          "w": 6.04,
-          "h": 2.0
+          "x": 12.46,
+          "y": 52.8,
+          "w": 7.68,
+          "h": 2.43
         },
         {
           "id": "m2",
-          "x": 37.18,
-          "y": 70.67,
-          "w": 4.86,
-          "h": 3.82
+          "x": 33.7,
+          "y": 75.92,
+          "w": 6.18,
+          "h": 4.64
         }
       ]
     },
@@ -2641,35 +2641,35 @@
       "bookPage": 115,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-1-06.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-1-06.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 45.96,
-          "y": 57.15,
-          "w": 2.04,
-          "h": 2.0
+          "x": 44.86,
+          "y": 59.63,
+          "w": 2.59,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 30.59,
-          "y": 59.64,
-          "w": 4.71,
-          "h": 2.0
+          "x": 25.33,
+          "y": 62.66,
+          "w": 5.99,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 35.61,
-          "y": 78.67,
-          "w": 4.86,
-          "h": 3.82
+          "x": 31.71,
+          "y": 85.83,
+          "w": 6.18,
+          "h": 4.65
         },
         {
           "id": "m4",
-          "x": 59.14,
-          "y": 78.67,
-          "w": 4.86,
-          "h": 3.82
+          "x": 61.62,
+          "y": 85.83,
+          "w": 6.18,
+          "h": 4.65
         }
       ]
     },
@@ -2685,14 +2685,14 @@
       "bookPage": 117,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-2-01.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-2-01.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 33.02,
-          "y": 64.67,
-          "w": 1.96,
-          "h": 1.94
+          "x": 28.42,
+          "y": 68.79,
+          "w": 2.49,
+          "h": 2.36
         }
       ]
     },
@@ -2708,42 +2708,42 @@
       "bookPage": 119,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-2-02.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-2-02.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 25.18,
-          "y": 53.03,
-          "w": 4.86,
-          "h": 2.0
+          "x": 18.45,
+          "y": 54.61,
+          "w": 6.18,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 49.02,
-          "y": 53.03,
-          "w": 2.04,
-          "h": 2.0
+          "x": 48.75,
+          "y": 54.61,
+          "w": 2.59,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 25.18,
-          "y": 59.39,
-          "w": 3.45,
-          "h": 2.0
+          "x": 18.45,
+          "y": 62.36,
+          "w": 4.39,
+          "h": 2.44
         },
         {
           "id": "m4",
-          "x": 21.1,
-          "y": 70.73,
-          "w": 4.71,
-          "h": 2.0
+          "x": 13.26,
+          "y": 76.17,
+          "w": 5.99,
+          "h": 2.44
         },
         {
           "id": "m5",
-          "x": 58.12,
-          "y": 78.0,
-          "w": 2.27,
-          "h": 1.76
+          "x": 60.32,
+          "y": 85.02,
+          "w": 2.89,
+          "h": 2.14
         }
       ]
     },
@@ -2759,21 +2759,21 @@
       "bookPage": 121,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-2-03.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-2-03.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 29.41,
-          "y": 61.45,
-          "w": 3.45,
-          "h": 1.94
+          "x": 23.83,
+          "y": 64.87,
+          "w": 4.39,
+          "h": 2.36
         },
         {
           "id": "m2",
-          "x": 37.88,
-          "y": 75.82,
-          "w": 3.45,
-          "h": 2.0
+          "x": 34.59,
+          "y": 82.36,
+          "w": 4.39,
+          "h": 2.44
         }
       ]
     },
@@ -2789,21 +2789,21 @@
       "bookPage": 123,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-3-01.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-3-01.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.7386,
       "masks": [
         {
           "id": "m1",
-          "x": 30.2,
-          "y": 69.94,
-          "w": 3.45,
-          "h": 2.0
+          "x": 24.83,
+          "y": 75.04,
+          "w": 4.39,
+          "h": 2.43
         },
         {
           "id": "m2",
-          "x": 37.41,
-          "y": 73.15,
-          "w": 4.86,
-          "h": 3.82
+          "x": 34.0,
+          "y": 78.94,
+          "w": 6.18,
+          "h": 4.64
         }
       ]
     },
@@ -2819,56 +2819,56 @@
       "bookPage": 125,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-3-02.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-3-02.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 29.02,
-          "y": 61.03,
-          "w": 2.04,
-          "h": 1.94
+          "x": 23.33,
+          "y": 64.35,
+          "w": 2.59,
+          "h": 2.36
         },
         {
           "id": "m2",
-          "x": 38.59,
-          "y": 63.52,
-          "w": 1.96,
-          "h": 2.0
+          "x": 35.5,
+          "y": 67.39,
+          "w": 2.49,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 44.39,
-          "y": 63.52,
-          "w": 2.04,
-          "h": 2.0
+          "x": 42.87,
+          "y": 67.39,
+          "w": 2.59,
+          "h": 2.44
         },
         {
           "id": "m4",
-          "x": 43.37,
-          "y": 70.67,
-          "w": 3.45,
-          "h": 2.06
+          "x": 41.57,
+          "y": 76.09,
+          "w": 4.39,
+          "h": 2.51
         },
         {
           "id": "m5",
-          "x": 29.02,
-          "y": 75.58,
-          "w": 2.04,
-          "h": 1.94
+          "x": 23.33,
+          "y": 82.07,
+          "w": 2.59,
+          "h": 2.36
         },
         {
           "id": "m6",
-          "x": 35.92,
-          "y": 75.58,
-          "w": 2.04,
-          "h": 1.94
+          "x": 32.1,
+          "y": 82.07,
+          "w": 2.59,
+          "h": 2.36
         },
         {
           "id": "m7",
-          "x": 41.8,
-          "y": 75.52,
-          "w": 2.04,
-          "h": 2.0
+          "x": 39.58,
+          "y": 82.0,
+          "w": 2.59,
+          "h": 2.44
         }
       ]
     },
@@ -2884,63 +2884,63 @@
       "bookPage": 127,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-3-03.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-3-03.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 24.31,
-          "y": 61.03,
-          "w": 1.96,
-          "h": 1.94
+          "x": 17.34,
+          "y": 64.35,
+          "w": 2.49,
+          "h": 2.36
         },
         {
           "id": "m2",
-          "x": 48.31,
-          "y": 67.88,
-          "w": 3.22,
-          "h": 2.0
+          "x": 47.85,
+          "y": 72.7,
+          "w": 4.09,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 55.22,
-          "y": 67.82,
-          "w": 2.04,
-          "h": 2.06
+          "x": 56.64,
+          "y": 72.62,
+          "w": 2.59,
+          "h": 2.51
         },
         {
           "id": "m4",
-          "x": 63.53,
-          "y": 70.18,
-          "w": 2.04,
-          "h": 1.94
+          "x": 67.2,
+          "y": 75.5,
+          "w": 2.59,
+          "h": 2.36
         },
         {
           "id": "m5",
-          "x": 29.88,
-          "y": 76.97,
-          "w": 1.96,
-          "h": 2.0
+          "x": 24.42,
+          "y": 83.76,
+          "w": 2.49,
+          "h": 2.44
         },
         {
           "id": "m6",
-          "x": 32.16,
-          "y": 74.73,
-          "w": 3.29,
-          "h": 2.0
+          "x": 27.32,
+          "y": 81.04,
+          "w": 4.18,
+          "h": 2.44
         },
         {
           "id": "m7",
-          "x": 34.04,
-          "y": 83.82,
-          "w": 1.96,
-          "h": 2.0
+          "x": 29.71,
+          "y": 92.11,
+          "w": 2.49,
+          "h": 2.44
         },
         {
           "id": "m8",
-          "x": 39.92,
-          "y": 83.82,
-          "w": 1.96,
-          "h": 2.0
+          "x": 37.19,
+          "y": 92.11,
+          "w": 2.49,
+          "h": 2.44
         }
       ]
     },
@@ -2956,42 +2956,42 @@
       "bookPage": 129,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-3-04.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-3-04.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 26.35,
-          "y": 65.39,
-          "w": 3.22,
-          "h": 2.0
+          "x": 19.94,
+          "y": 69.66,
+          "w": 4.09,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 33.33,
-          "y": 65.39,
-          "w": 1.96,
-          "h": 2.0
+          "x": 28.81,
+          "y": 69.66,
+          "w": 2.49,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 30.2,
-          "y": 69.09,
-          "w": 3.14,
-          "h": 3.76
+          "x": 24.83,
+          "y": 74.17,
+          "w": 3.99,
+          "h": 4.58
         },
         {
           "id": "m4",
-          "x": 26.67,
-          "y": 76.24,
-          "w": 2.04,
-          "h": 1.94
+          "x": 20.34,
+          "y": 82.88,
+          "w": 2.59,
+          "h": 2.36
         },
         {
           "id": "m5",
-          "x": 41.88,
-          "y": 76.18,
-          "w": 2.04,
-          "h": 2.0
+          "x": 39.68,
+          "y": 82.8,
+          "w": 2.59,
+          "h": 2.44
         }
       ]
     },
@@ -3007,28 +3007,28 @@
       "bookPage": 131,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-4-01.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-4-01.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 40.55,
-          "y": 64.06,
-          "w": 3.14,
-          "h": 3.82
+          "x": 37.99,
+          "y": 68.04,
+          "w": 3.99,
+          "h": 4.65
         },
         {
           "id": "m2",
-          "x": 46.98,
-          "y": 64.06,
-          "w": 3.14,
-          "h": 3.76
+          "x": 46.16,
+          "y": 68.04,
+          "w": 3.99,
+          "h": 4.58
         },
         {
           "id": "m3",
-          "x": 37.25,
-          "y": 72.73,
-          "w": 1.49,
-          "h": 1.94
+          "x": 33.79,
+          "y": 78.6,
+          "w": 1.89,
+          "h": 2.36
         }
       ]
     },
@@ -3044,56 +3044,56 @@
       "bookPage": 133,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-4-02.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-4-02.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.7386,
       "masks": [
         {
           "id": "m1",
-          "x": 54.43,
-          "y": 55.94,
-          "w": 2.04,
-          "h": 2.0
+          "x": 55.63,
+          "y": 58.03,
+          "w": 2.59,
+          "h": 2.43
         },
         {
           "id": "m2",
-          "x": 60.31,
-          "y": 55.94,
-          "w": 2.04,
-          "h": 2.0
+          "x": 63.11,
+          "y": 58.03,
+          "w": 2.59,
+          "h": 2.43
         },
         {
           "id": "m3",
-          "x": 31.92,
-          "y": 60.91,
-          "w": 2.04,
-          "h": 2.0
+          "x": 27.02,
+          "y": 64.07,
+          "w": 2.59,
+          "h": 2.43
         },
         {
           "id": "m4",
-          "x": 37.8,
-          "y": 60.91,
-          "w": 2.04,
-          "h": 2.0
+          "x": 34.49,
+          "y": 64.07,
+          "w": 2.59,
+          "h": 2.43
         },
         {
           "id": "m5",
-          "x": 46.67,
-          "y": 70.36,
-          "w": 3.14,
-          "h": 3.82
+          "x": 45.77,
+          "y": 75.55,
+          "w": 3.99,
+          "h": 4.64
         },
         {
           "id": "m6",
-          "x": 20.71,
-          "y": 82.18,
-          "w": 3.37,
-          "h": 2.0
+          "x": 12.77,
+          "y": 89.91,
+          "w": 4.28,
+          "h": 2.43
         },
         {
           "id": "m7",
-          "x": 36.31,
-          "y": 82.24,
-          "w": 2.12,
-          "h": 1.94
+          "x": 32.6,
+          "y": 89.98,
+          "w": 2.69,
+          "h": 2.36
         }
       ]
     },
@@ -3109,63 +3109,63 @@
       "bookPage": 135,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-4-03.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-4-03.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 37.33,
-          "y": 60.06,
-          "w": 4.16,
-          "h": 2.0
+          "x": 33.89,
+          "y": 63.17,
+          "w": 5.29,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 37.33,
-          "y": 65.88,
-          "w": 1.96,
-          "h": 1.94
+          "x": 33.89,
+          "y": 70.26,
+          "w": 2.49,
+          "h": 2.36
         },
         {
           "id": "m3",
-          "x": 43.22,
-          "y": 65.88,
-          "w": 1.96,
-          "h": 1.94
+          "x": 41.38,
+          "y": 70.26,
+          "w": 2.49,
+          "h": 2.36
         },
         {
           "id": "m4",
-          "x": 49.18,
-          "y": 65.88,
-          "w": 1.57,
-          "h": 1.94
+          "x": 48.96,
+          "y": 70.26,
+          "w": 2.0,
+          "h": 2.36
         },
         {
           "id": "m5",
-          "x": 31.92,
-          "y": 73.33,
-          "w": 1.96,
-          "h": 2.0
+          "x": 27.02,
+          "y": 79.33,
+          "w": 2.49,
+          "h": 2.44
         },
         {
           "id": "m6",
-          "x": 37.8,
-          "y": 73.33,
-          "w": 1.96,
-          "h": 2.0
+          "x": 34.49,
+          "y": 79.33,
+          "w": 2.49,
+          "h": 2.44
         },
         {
           "id": "m7",
-          "x": 32.24,
-          "y": 79.15,
-          "w": 1.49,
-          "h": 1.94
+          "x": 27.42,
+          "y": 86.42,
+          "w": 1.89,
+          "h": 2.36
         },
         {
           "id": "m8",
-          "x": 38.12,
-          "y": 79.15,
-          "w": 1.49,
-          "h": 1.94
+          "x": 34.9,
+          "y": 86.42,
+          "w": 1.89,
+          "h": 2.36
         }
       ]
     },
@@ -3181,35 +3181,35 @@
       "bookPage": 141,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-1-01.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-1-01.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 29.1,
-          "y": 65.76,
-          "w": 2.12,
-          "h": 1.94
+          "x": 23.43,
+          "y": 70.11,
+          "w": 2.69,
+          "h": 2.36
         },
         {
           "id": "m2",
-          "x": 34.98,
-          "y": 65.76,
-          "w": 2.12,
-          "h": 1.94
+          "x": 30.91,
+          "y": 70.11,
+          "w": 2.69,
+          "h": 2.36
         },
         {
           "id": "m3",
-          "x": 25.41,
-          "y": 83.15,
-          "w": 2.04,
-          "h": 1.94
+          "x": 18.74,
+          "y": 91.29,
+          "w": 2.59,
+          "h": 2.36
         },
         {
           "id": "m4",
-          "x": 31.29,
-          "y": 83.09,
-          "w": 1.96,
-          "h": 2.06
+          "x": 26.22,
+          "y": 91.22,
+          "w": 2.49,
+          "h": 2.51
         }
       ]
     },
@@ -3225,42 +3225,42 @@
       "bookPage": 143,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-1-02.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-1-02.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.7386,
       "masks": [
         {
           "id": "m1",
-          "x": 30.35,
-          "y": 60.36,
-          "w": 2.04,
-          "h": 1.94
+          "x": 25.02,
+          "y": 63.4,
+          "w": 2.59,
+          "h": 2.36
         },
         {
           "id": "m2",
-          "x": 20.86,
-          "y": 65.33,
-          "w": 3.22,
-          "h": 2.0
+          "x": 12.96,
+          "y": 69.44,
+          "w": 4.09,
+          "h": 2.43
         },
         {
           "id": "m3",
-          "x": 32.94,
-          "y": 65.33,
-          "w": 2.04,
-          "h": 1.94
+          "x": 28.31,
+          "y": 69.44,
+          "w": 2.59,
+          "h": 2.36
         },
         {
           "id": "m4",
-          "x": 34.12,
-          "y": 74.42,
-          "w": 4.86,
-          "h": 2.0
+          "x": 29.81,
+          "y": 80.48,
+          "w": 6.18,
+          "h": 2.43
         },
         {
           "id": "m5",
-          "x": 42.82,
-          "y": 74.42,
-          "w": 4.86,
-          "h": 2.0
+          "x": 40.87,
+          "y": 80.48,
+          "w": 6.18,
+          "h": 2.43
         }
       ]
     },
@@ -3276,28 +3276,28 @@
       "bookPage": 145,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-1-03.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-1-03.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 36.94,
-          "y": 57.88,
-          "w": 2.04,
-          "h": 1.94
+          "x": 33.4,
+          "y": 60.52,
+          "w": 2.59,
+          "h": 2.36
         },
         {
           "id": "m2",
-          "x": 36.94,
-          "y": 60.91,
-          "w": 2.04,
-          "h": 1.94
+          "x": 33.4,
+          "y": 64.21,
+          "w": 2.59,
+          "h": 2.36
         },
         {
           "id": "m3",
-          "x": 31.45,
-          "y": 68.36,
-          "w": 3.37,
-          "h": 2.0
+          "x": 26.42,
+          "y": 73.28,
+          "w": 4.28,
+          "h": 2.44
         }
       ]
     },
@@ -3313,28 +3313,28 @@
       "bookPage": 147,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-2-01.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-2-01.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 29.18,
-          "y": 68.85,
-          "w": 1.96,
-          "h": 2.0
+          "x": 23.53,
+          "y": 73.88,
+          "w": 2.49,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 41.1,
-          "y": 72.06,
-          "w": 4.24,
-          "h": 2.0
+          "x": 38.69,
+          "y": 77.79,
+          "w": 5.39,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 38.98,
-          "y": 79.52,
-          "w": 2.04,
-          "h": 2.0
+          "x": 35.99,
+          "y": 86.87,
+          "w": 2.59,
+          "h": 2.44
         }
       ]
     },
@@ -3350,42 +3350,42 @@
       "bookPage": 149,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-2-02.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-2-02.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 34.2,
-          "y": 66.91,
-          "w": 3.29,
-          "h": 2.0
+          "x": 29.92,
+          "y": 71.51,
+          "w": 4.18,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 32.94,
-          "y": 71.88,
-          "w": 2.04,
-          "h": 2.0
+          "x": 28.31,
+          "y": 77.57,
+          "w": 2.59,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 31.61,
-          "y": 79.33,
-          "w": 2.04,
-          "h": 2.0
+          "x": 26.62,
+          "y": 86.64,
+          "w": 2.59,
+          "h": 2.44
         },
         {
           "id": "m4",
-          "x": 37.49,
-          "y": 79.33,
-          "w": 3.45,
-          "h": 2.0
+          "x": 34.1,
+          "y": 86.64,
+          "w": 4.39,
+          "h": 2.44
         },
         {
           "id": "m5",
-          "x": 45.1,
-          "y": 81.82,
-          "w": 3.45,
-          "h": 2.0
+          "x": 43.77,
+          "y": 89.67,
+          "w": 4.39,
+          "h": 2.44
         }
       ]
     },
@@ -3401,42 +3401,42 @@
       "bookPage": 151,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-2-03.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-2-03.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 30.75,
-          "y": 66.06,
-          "w": 2.04,
-          "h": 2.0
+          "x": 25.53,
+          "y": 70.48,
+          "w": 2.59,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 36.78,
-          "y": 66.12,
-          "w": 1.49,
-          "h": 1.94
+          "x": 33.19,
+          "y": 70.55,
+          "w": 1.89,
+          "h": 2.36
         },
         {
           "id": "m3",
-          "x": 38.59,
-          "y": 71.03,
-          "w": 1.96,
-          "h": 2.0
+          "x": 35.5,
+          "y": 76.53,
+          "w": 2.49,
+          "h": 2.44
         },
         {
           "id": "m4",
-          "x": 44.63,
-          "y": 71.09,
-          "w": 1.49,
-          "h": 1.94
+          "x": 43.17,
+          "y": 76.6,
+          "w": 1.89,
+          "h": 2.36
         },
         {
           "id": "m5",
-          "x": 20.63,
-          "y": 78.48,
-          "w": 3.45,
-          "h": 2.0
+          "x": 12.67,
+          "y": 85.6,
+          "w": 4.39,
+          "h": 2.44
         }
       ]
     },
@@ -3452,56 +3452,56 @@
       "bookPage": 153,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-2-04.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-2-04.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.7386,
       "masks": [
         {
           "id": "m1",
-          "x": 42.75,
-          "y": 70.0,
-          "w": 4.86,
-          "h": 2.0
+          "x": 40.78,
+          "y": 75.11,
+          "w": 6.18,
+          "h": 2.43
         },
         {
           "id": "m2",
-          "x": 25.1,
-          "y": 77.33,
-          "w": 3.29,
-          "h": 2.0
+          "x": 18.35,
+          "y": 84.02,
+          "w": 4.18,
+          "h": 2.43
         },
         {
           "id": "m3",
-          "x": 46.98,
-          "y": 77.33,
-          "w": 2.04,
-          "h": 2.0
+          "x": 46.16,
+          "y": 84.02,
+          "w": 2.59,
+          "h": 2.43
         },
         {
           "id": "m4",
-          "x": 25.02,
-          "y": 80.18,
-          "w": 3.37,
-          "h": 2.06
+          "x": 18.25,
+          "y": 87.48,
+          "w": 4.28,
+          "h": 2.5
         },
         {
           "id": "m5",
-          "x": 46.9,
-          "y": 80.24,
-          "w": 2.12,
-          "h": 1.94
+          "x": 46.06,
+          "y": 87.55,
+          "w": 2.69,
+          "h": 2.36
         },
         {
           "id": "m6",
-          "x": 46.12,
-          "y": 83.09,
-          "w": 2.04,
-          "h": 2.06
+          "x": 45.07,
+          "y": 91.02,
+          "w": 2.59,
+          "h": 2.5
         },
         {
           "id": "m7",
-          "x": 51.92,
-          "y": 83.15,
-          "w": 2.12,
-          "h": 1.94
+          "x": 52.44,
+          "y": 91.09,
+          "w": 2.69,
+          "h": 2.36
         }
       ]
     },
@@ -3517,21 +3517,21 @@
       "bookPage": 155,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-3-01.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-3-01.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 46.51,
-          "y": 65.52,
-          "w": 4.31,
-          "h": 1.94
+          "x": 45.56,
+          "y": 69.82,
+          "w": 5.48,
+          "h": 2.36
         },
         {
           "id": "m2",
-          "x": 41.65,
-          "y": 70.42,
-          "w": 2.9,
-          "h": 2.06
+          "x": 39.39,
+          "y": 75.79,
+          "w": 3.69,
+          "h": 2.51
         }
       ]
     },
@@ -3547,21 +3547,21 @@
       "bookPage": 157,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-3-02.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-3-02.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 37.25,
-          "y": 62.97,
-          "w": 3.45,
-          "h": 2.06
+          "x": 33.79,
+          "y": 66.72,
+          "w": 4.39,
+          "h": 2.51
         },
         {
           "id": "m2",
-          "x": 44.63,
-          "y": 62.97,
-          "w": 1.96,
-          "h": 2.0
+          "x": 43.17,
+          "y": 66.72,
+          "w": 2.49,
+          "h": 2.44
         }
       ]
     },
@@ -3577,28 +3577,28 @@
       "bookPage": 159,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-4-01.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-4-01.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 24.08,
-          "y": 59.52,
-          "w": 2.04,
-          "h": 2.0
+          "x": 17.05,
+          "y": 62.52,
+          "w": 2.59,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 39.37,
-          "y": 59.52,
-          "w": 2.04,
-          "h": 2.0
+          "x": 36.49,
+          "y": 62.52,
+          "w": 2.59,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 27.29,
-          "y": 68.67,
-          "w": 2.04,
-          "h": 2.0
+          "x": 21.13,
+          "y": 73.66,
+          "w": 2.59,
+          "h": 2.44
         }
       ]
     },
@@ -3614,35 +3614,35 @@
       "bookPage": 161,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-4-02.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-4-02.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 24.78,
-          "y": 72.73,
-          "w": 2.82,
-          "h": 0.91
+          "x": 17.94,
+          "y": 78.6,
+          "w": 3.58,
+          "h": 1.11
         },
         {
           "id": "m2",
-          "x": 31.22,
-          "y": 72.06,
-          "w": 2.67,
-          "h": 2.24
+          "x": 26.13,
+          "y": 77.79,
+          "w": 3.39,
+          "h": 2.73
         },
         {
           "id": "m3",
-          "x": 46.12,
-          "y": 72.06,
-          "w": 2.67,
-          "h": 2.24
+          "x": 45.07,
+          "y": 77.79,
+          "w": 3.39,
+          "h": 2.73
         },
         {
           "id": "m4",
-          "x": 56.63,
-          "y": 72.73,
-          "w": 2.9,
-          "h": 0.91
+          "x": 58.43,
+          "y": 78.6,
+          "w": 3.69,
+          "h": 1.11
         }
       ]
     },
@@ -3658,35 +3658,35 @@
       "bookPage": 163,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-4-03.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-4-03.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.7386,
       "masks": [
         {
           "id": "m1",
-          "x": 34.67,
-          "y": 61.82,
-          "w": 2.04,
-          "h": 2.0
+          "x": 30.51,
+          "y": 65.17,
+          "w": 2.59,
+          "h": 2.43
         },
         {
           "id": "m2",
-          "x": 31.37,
-          "y": 66.85,
-          "w": 3.37,
-          "h": 1.94
+          "x": 26.32,
+          "y": 71.28,
+          "w": 4.28,
+          "h": 2.36
         },
         {
           "id": "m3",
-          "x": 20.86,
-          "y": 74.91,
-          "w": 3.29,
-          "h": 1.94
+          "x": 12.96,
+          "y": 81.08,
+          "w": 4.18,
+          "h": 2.36
         },
         {
           "id": "m4",
-          "x": 38.75,
-          "y": 74.91,
-          "w": 3.29,
-          "h": 1.94
+          "x": 35.7,
+          "y": 81.08,
+          "w": 4.18,
+          "h": 2.36
         }
       ]
     },
@@ -3702,42 +3702,42 @@
       "bookPage": 165,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-4-04.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-4-04.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 35.29,
-          "y": 58.97,
-          "w": 3.37,
-          "h": 2.0
+          "x": 31.3,
+          "y": 61.85,
+          "w": 4.28,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 38.27,
-          "y": 61.76,
-          "w": 4.86,
-          "h": 2.0
+          "x": 35.09,
+          "y": 65.24,
+          "w": 6.18,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 30.75,
-          "y": 69.58,
-          "w": 3.69,
-          "h": 3.76
+          "x": 25.53,
+          "y": 74.77,
+          "w": 4.69,
+          "h": 4.58
         },
         {
           "id": "m4",
-          "x": 47.61,
-          "y": 76.67,
-          "w": 3.29,
-          "h": 2.0
+          "x": 46.96,
+          "y": 83.4,
+          "w": 4.18,
+          "h": 2.44
         },
         {
           "id": "m5",
-          "x": 54.9,
-          "y": 76.67,
-          "w": 3.29,
-          "h": 2.0
+          "x": 56.23,
+          "y": 83.4,
+          "w": 4.18,
+          "h": 2.44
         }
       ]
     },
@@ -3753,35 +3753,35 @@
       "bookPage": 171,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-chumoku-1-01.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-chumoku-1-01.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 41.1,
-          "y": 55.33,
-          "w": 3.45,
-          "h": 2.0
+          "x": 38.69,
+          "y": 57.41,
+          "w": 4.39,
+          "h": 2.44
         },
         {
           "id": "m2",
-          "x": 48.39,
-          "y": 55.33,
-          "w": 3.45,
-          "h": 2.0
+          "x": 47.95,
+          "y": 57.41,
+          "w": 4.39,
+          "h": 2.44
         },
         {
           "id": "m3",
-          "x": 36.55,
-          "y": 68.97,
-          "w": 9.33,
-          "h": 3.94
+          "x": 32.9,
+          "y": 74.02,
+          "w": 11.86,
+          "h": 4.8
         },
         {
           "id": "m4",
-          "x": 48.39,
-          "y": 68.97,
-          "w": 4.78,
-          "h": 3.94
+          "x": 47.95,
+          "y": 74.02,
+          "w": 6.08,
+          "h": 4.8
         }
       ]
     },
@@ -3797,35 +3797,35 @@
       "bookPage": 173,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-chumoku-2-01.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-chumoku-2-01.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.7386,
       "masks": [
         {
           "id": "m1",
-          "x": 29.18,
-          "y": 63.39,
-          "w": 1.49,
-          "h": 1.94
+          "x": 23.53,
+          "y": 67.08,
+          "w": 1.89,
+          "h": 2.36
         },
         {
           "id": "m2",
-          "x": 34.9,
-          "y": 63.39,
-          "w": 5.65,
-          "h": 2.0
+          "x": 30.81,
+          "y": 67.08,
+          "w": 7.18,
+          "h": 2.43
         },
         {
           "id": "m3",
-          "x": 20.63,
-          "y": 68.36,
-          "w": 6.35,
-          "h": 2.0
+          "x": 12.67,
+          "y": 73.12,
+          "w": 8.07,
+          "h": 2.43
         },
         {
           "id": "m4",
-          "x": 30.82,
-          "y": 68.36,
-          "w": 3.45,
-          "h": 2.0
+          "x": 25.62,
+          "y": 73.12,
+          "w": 4.39,
+          "h": 2.43
         }
       ]
     },
@@ -3841,49 +3841,49 @@
       "bookPage": 175,
       "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-chumoku-3-01.webp",
       "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-chumoku-3-01.webp",
-      "aspectRatio": 0.7724,
+      "aspectRatio": 0.74,
       "masks": [
         {
           "id": "m1",
-          "x": 30.75,
-          "y": 49.52,
-          "w": 1.88,
-          "h": 1.88
+          "x": 25.53,
+          "y": 50.34,
+          "w": 2.39,
+          "h": 2.29
         },
         {
           "id": "m2",
-          "x": 72.16,
-          "y": 47.39,
-          "w": 1.96,
-          "h": 1.94
+          "x": 78.17,
+          "y": 47.74,
+          "w": 2.49,
+          "h": 2.36
         },
         {
           "id": "m3",
-          "x": 55.06,
-          "y": 50.12,
-          "w": 1.96,
-          "h": 2.0
+          "x": 56.43,
+          "y": 51.07,
+          "w": 2.49,
+          "h": 2.44
         },
         {
           "id": "m4",
-          "x": 60.86,
-          "y": 50.12,
-          "w": 2.12,
-          "h": 1.94
+          "x": 63.81,
+          "y": 51.07,
+          "w": 2.69,
+          "h": 2.36
         },
         {
           "id": "m5",
-          "x": 30.75,
-          "y": 58.18,
-          "w": 1.88,
-          "h": 1.88
+          "x": 25.53,
+          "y": 60.88,
+          "w": 2.39,
+          "h": 2.29
         },
         {
           "id": "m6",
-          "x": 48.71,
-          "y": 58.18,
-          "w": 1.88,
-          "h": 1.88
+          "x": 48.36,
+          "y": 60.88,
+          "w": 2.39,
+          "h": 2.29
         }
       ]
     }
