@@ -1,0 +1,4067 @@
+{
+  "bookId": "pokederu-sansu-hayawaza",
+  "title": "中学入試 でる順 ポケでる 算数 文章題・図形早ワザ解法テクニック（四訂版）",
+  "shortTitle": "ポケでる算数 早ワザ解法",
+  "sections": [
+    {
+      "id": "bunsho-1",
+      "title": "割合と比",
+      "category": "main",
+      "groupTitle": "📐 文章題編",
+      "badge": "でる順1位",
+      "cardCount": 13
+    },
+    {
+      "id": "bunsho-2",
+      "title": "速さ",
+      "category": "main",
+      "groupTitle": "📐 文章題編",
+      "badge": "でる順2位",
+      "cardCount": 9
+    },
+    {
+      "id": "bunsho-3",
+      "title": "規則性",
+      "category": "main",
+      "groupTitle": "📐 文章題編",
+      "badge": "でる順3位",
+      "cardCount": 3
+    },
+    {
+      "id": "bunsho-4",
+      "title": "数の性質",
+      "category": "main",
+      "groupTitle": "📐 文章題編",
+      "badge": "でる順4位",
+      "cardCount": 4
+    },
+    {
+      "id": "bunsho-5",
+      "title": "和と差に関する問題",
+      "category": "main",
+      "groupTitle": "📐 文章題編",
+      "badge": "でる順5位",
+      "cardCount": 9
+    },
+    {
+      "id": "bunsho-6",
+      "title": "場合の数",
+      "category": "main",
+      "groupTitle": "📐 文章題編",
+      "badge": "でる順6位",
+      "cardCount": 5
+    },
+    {
+      "id": "bunsho-7",
+      "title": "調べと推理・グラフ",
+      "category": "main",
+      "groupTitle": "📐 文章題編",
+      "badge": "でる順7位",
+      "cardCount": 3
+    },
+    {
+      "id": "heimen-1",
+      "title": "面積",
+      "category": "main",
+      "groupTitle": "📐 平面図形編",
+      "badge": "でる順1位",
+      "cardCount": 6
+    },
+    {
+      "id": "heimen-2",
+      "title": "角の大きさ",
+      "category": "main",
+      "groupTitle": "📐 平面図形編",
+      "badge": "でる順2位",
+      "cardCount": 3
+    },
+    {
+      "id": "heimen-3",
+      "title": "図形の移動",
+      "category": "main",
+      "groupTitle": "📐 平面図形編",
+      "badge": "でる順3位",
+      "cardCount": 4
+    },
+    {
+      "id": "heimen-4",
+      "title": "面積や辺の比",
+      "category": "main",
+      "groupTitle": "📐 平面図形編",
+      "badge": "でる順4位",
+      "cardCount": 4
+    },
+    {
+      "id": "kukan-1",
+      "title": "立体図形の体積と表面積",
+      "category": "main",
+      "groupTitle": "📐 空間図形編",
+      "badge": "でる順1位",
+      "cardCount": 3
+    },
+    {
+      "id": "kukan-2",
+      "title": "容積",
+      "category": "main",
+      "groupTitle": "📐 空間図形編",
+      "badge": "でる順2位",
+      "cardCount": 4
+    },
+    {
+      "id": "kukan-3",
+      "title": "立体図形の切断",
+      "category": "main",
+      "groupTitle": "📐 空間図形編",
+      "badge": "でる順3位",
+      "cardCount": 2
+    },
+    {
+      "id": "kukan-4",
+      "title": "展開図とその利用",
+      "category": "main",
+      "groupTitle": "📐 空間図形編",
+      "badge": "でる順4位",
+      "cardCount": 6
+    },
+    {
+      "id": "chumoku-1",
+      "title": "３つ以上の量の関係",
+      "category": "pinpoint",
+      "groupTitle": "🎯 注目問題編",
+      "badge": "でる順1位",
+      "cardCount": 1
+    },
+    {
+      "id": "chumoku-2",
+      "title": "もとにする量と比べられる量",
+      "category": "pinpoint",
+      "groupTitle": "🎯 注目問題編",
+      "badge": "でる順2位",
+      "cardCount": 1
+    },
+    {
+      "id": "chumoku-3",
+      "title": "かけ算の筆算",
+      "category": "pinpoint",
+      "groupTitle": "🎯 注目問題編",
+      "badge": "でる順3位",
+      "cardCount": 1
+    }
+  ],
+  "cards": [
+    {
+      "id": "sansu-bunsho-1-01",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-1",
+      "sectionTitle": "割合と比",
+      "themeNumber": 1,
+      "title": "２つの食塩水を混ぜて平均化する",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 11,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-01.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-01.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 52.78,
+          "y": 49.64,
+          "w": 2.98,
+          "h": 1.58
+        },
+        {
+          "id": "m2",
+          "x": 24.94,
+          "y": 49.82,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 20.86,
+          "y": 59.76,
+          "w": 3.22,
+          "h": 2.0
+        },
+        {
+          "id": "m4",
+          "x": 27.45,
+          "y": 59.82,
+          "w": 3.29,
+          "h": 1.94
+        },
+        {
+          "id": "m5",
+          "x": 20.71,
+          "y": 72.24,
+          "w": 3.37,
+          "h": 2.0
+        },
+        {
+          "id": "m6",
+          "x": 28.0,
+          "y": 72.24,
+          "w": 1.96,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-1-02",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-1",
+      "sectionTitle": "割合と比",
+      "themeNumber": 2,
+      "title": "２つの食塩水の量とのう度",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 13,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-02.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-02.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 56.71,
+          "y": 42.06,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 29.18,
+          "y": 47.03,
+          "w": 1.96,
+          "h": 2.06
+        },
+        {
+          "id": "m3",
+          "x": 31.06,
+          "y": 57.03,
+          "w": 1.57,
+          "h": 1.94
+        },
+        {
+          "id": "m4",
+          "x": 36.78,
+          "y": 57.03,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m5",
+          "x": 31.22,
+          "y": 64.48,
+          "w": 1.96,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-1-03",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-1",
+      "sectionTitle": "割合と比",
+      "themeNumber": 3,
+      "title": "残ったページ数から全ページ数を求める",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 15,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-03.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-03.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 70.51,
+          "y": 52.85,
+          "w": 3.37,
+          "h": 1.58
+        },
+        {
+          "id": "m2",
+          "x": 26.59,
+          "y": 66.67,
+          "w": 3.37,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 35.29,
+          "y": 79.21,
+          "w": 3.14,
+          "h": 3.76
+        },
+        {
+          "id": "m4",
+          "x": 27.45,
+          "y": 80.12,
+          "w": 3.29,
+          "h": 2.0
+        },
+        {
+          "id": "m5",
+          "x": 41.41,
+          "y": 80.12,
+          "w": 4.71,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-1-04",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-1",
+      "sectionTitle": "割合と比",
+      "themeNumber": 4,
+      "title": "男子と女子の割合から生徒数を求める",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 17,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-04.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-04.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 33.33,
+          "y": 47.64,
+          "w": 3.53,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 25.02,
+          "y": 53.15,
+          "w": 3.37,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 25.41,
+          "y": 58.67,
+          "w": 4.24,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-1-05",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-1",
+      "sectionTitle": "割合と比",
+      "themeNumber": 5,
+      "title": "もとにする量が２つある割合",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 19,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-05.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-05.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 20.71,
+          "y": 60.0,
+          "w": 4.24,
+          "h": 2.06
+        },
+        {
+          "id": "m2",
+          "x": 33.41,
+          "y": 60.0,
+          "w": 4.24,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 39.53,
+          "y": 65.88,
+          "w": 4.24,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-1-06",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-1",
+      "sectionTitle": "割合と比",
+      "themeNumber": 6,
+      "title": "仕事をする人数がと中で変わる場合",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 21,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-06.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-06.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 37.02,
+          "y": 52.3,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 33.33,
+          "y": 60.18,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 33.33,
+          "y": 67.64,
+          "w": 3.45,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-1-07",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-1",
+      "sectionTitle": "割合と比",
+      "themeNumber": 7,
+      "title": "２人がある仕事をする場合",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 23,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-07.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-07.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 40.94,
+          "y": 50.61,
+          "w": 3.45,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 26.75,
+          "y": 75.52,
+          "w": 3.37,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 36.08,
+          "y": 75.52,
+          "w": 1.96,
+          "h": 1.94
+        },
+        {
+          "id": "m4",
+          "x": 41.18,
+          "y": 75.52,
+          "w": 2.04,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-1-08",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-1",
+      "sectionTitle": "割合と比",
+      "themeNumber": 8,
+      "title": "２人のうちの１人が仕事を休む場合",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 25,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-08.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-08.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 35.53,
+          "y": 53.64,
+          "w": 3.45,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 25.41,
+          "y": 58.61,
+          "w": 3.45,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 41.49,
+          "y": 58.61,
+          "w": 3.45,
+          "h": 2.0
+        },
+        {
+          "id": "m4",
+          "x": 37.65,
+          "y": 66.06,
+          "w": 3.45,
+          "h": 2.0
+        },
+        {
+          "id": "m5",
+          "x": 44.94,
+          "y": 66.06,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m6",
+          "x": 39.92,
+          "y": 76.0,
+          "w": 3.45,
+          "h": 2.0
+        },
+        {
+          "id": "m7",
+          "x": 20.86,
+          "y": 81.03,
+          "w": 3.22,
+          "h": 2.0
+        },
+        {
+          "id": "m8",
+          "x": 29.02,
+          "y": 80.97,
+          "w": 1.96,
+          "h": 2.06
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-1-09",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-1",
+      "sectionTitle": "割合と比",
+      "themeNumber": 9,
+      "title": "割引き後の利益がわかる場合",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 27,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-09.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-09.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 48.39,
+          "y": 45.21,
+          "w": 4.08,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 26.12,
+          "y": 50.18,
+          "w": 4.08,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 34.04,
+          "y": 50.18,
+          "w": 4.24,
+          "h": 2.0
+        },
+        {
+          "id": "m4",
+          "x": 20.71,
+          "y": 62.61,
+          "w": 4.86,
+          "h": 2.0
+        },
+        {
+          "id": "m5",
+          "x": 29.41,
+          "y": 62.61,
+          "w": 5.65,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-1-10",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-1",
+      "sectionTitle": "割合と比",
+      "themeNumber": 10,
+      "title": "品物の一部を割引いて売る場合",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 29,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-10.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-10.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 26.67,
+          "y": 50.12,
+          "w": 3.92,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 69.8,
+          "y": 52.85,
+          "w": 2.27,
+          "h": 1.7
+        },
+        {
+          "id": "m3",
+          "x": 29.41,
+          "y": 57.58,
+          "w": 6.2,
+          "h": 2.0
+        },
+        {
+          "id": "m4",
+          "x": 40.47,
+          "y": 57.58,
+          "w": 3.45,
+          "h": 2.0
+        },
+        {
+          "id": "m5",
+          "x": 38.67,
+          "y": 72.55,
+          "w": 3.69,
+          "h": 1.94
+        },
+        {
+          "id": "m6",
+          "x": 25.33,
+          "y": 74.97,
+          "w": 3.45,
+          "h": 2.06
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-1-11",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-1",
+      "sectionTitle": "割合と比",
+      "themeNumber": 11,
+      "title": "同じ金額を使った後の残りの金額の比",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 31,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-11.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-11.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 20.71,
+          "y": 62.55,
+          "w": 3.37,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 26.43,
+          "y": 73.15,
+          "w": 3.69,
+          "h": 3.76
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-1-12",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-1",
+      "sectionTitle": "割合と比",
+      "themeNumber": 12,
+      "title": "やりとりで所持金の比が変わる場合",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 33,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-12.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-12.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 20.86,
+          "y": 50.12,
+          "w": 3.22,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 20.86,
+          "y": 55.09,
+          "w": 2.9,
+          "h": 1.94
+        },
+        {
+          "id": "m3",
+          "x": 59.22,
+          "y": 54.79,
+          "w": 2.2,
+          "h": 1.64
+        },
+        {
+          "id": "m4",
+          "x": 79.92,
+          "y": 54.79,
+          "w": 2.2,
+          "h": 1.64
+        },
+        {
+          "id": "m5",
+          "x": 20.71,
+          "y": 62.55,
+          "w": 3.06,
+          "h": 2.0
+        },
+        {
+          "id": "m6",
+          "x": 28.0,
+          "y": 62.55,
+          "w": 3.37,
+          "h": 2.0
+        },
+        {
+          "id": "m7",
+          "x": 59.22,
+          "y": 62.91,
+          "w": 2.04,
+          "h": 1.52
+        },
+        {
+          "id": "m8",
+          "x": 79.92,
+          "y": 62.85,
+          "w": 1.96,
+          "h": 1.58
+        },
+        {
+          "id": "m9",
+          "x": 26.43,
+          "y": 73.52,
+          "w": 3.69,
+          "h": 3.82
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-1-13",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-1",
+      "sectionTitle": "割合と比",
+      "themeNumber": 13,
+      "title": "年れい差がうまる場合",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 35,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-1-13.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-1-13.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 26.98,
+          "y": 60.06,
+          "w": 3.37,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 78.04,
+          "y": 61.82,
+          "w": 2.27,
+          "h": 1.64
+        },
+        {
+          "id": "m3",
+          "x": 75.69,
+          "y": 66.12,
+          "w": 2.35,
+          "h": 1.64
+        },
+        {
+          "id": "m4",
+          "x": 42.2,
+          "y": 67.52,
+          "w": 3.45,
+          "h": 2.0
+        },
+        {
+          "id": "m5",
+          "x": 20.63,
+          "y": 72.55,
+          "w": 3.45,
+          "h": 1.94
+        },
+        {
+          "id": "m6",
+          "x": 28.0,
+          "y": 72.48,
+          "w": 3.37,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-2-01",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-2",
+      "sectionTitle": "速さ",
+      "themeNumber": 1,
+      "title": "池の周りを進む２人",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 37,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-2-01.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-2-01.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 34.35,
+          "y": 55.64,
+          "w": 6.12,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 28.0,
+          "y": 63.09,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 28.0,
+          "y": 70.55,
+          "w": 3.45,
+          "h": 2.0
+        },
+        {
+          "id": "m4",
+          "x": 21.73,
+          "y": 75.52,
+          "w": 4.86,
+          "h": 2.0
+        },
+        {
+          "id": "m5",
+          "x": 29.73,
+          "y": 75.52,
+          "w": 3.45,
+          "h": 2.0
+        },
+        {
+          "id": "m6",
+          "x": 42.59,
+          "y": 75.52,
+          "w": 4.71,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-2-02",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-2",
+      "sectionTitle": "速さ",
+      "themeNumber": 2,
+      "title": "後から出発した人が前の人を追いこす",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 39,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-2-02.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-2-02.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 20.31,
+          "y": 72.3,
+          "w": 3.14,
+          "h": 3.76
+        },
+        {
+          "id": "m2",
+          "x": 26.67,
+          "y": 72.3,
+          "w": 3.14,
+          "h": 3.76
+        },
+        {
+          "id": "m3",
+          "x": 27.29,
+          "y": 82.0,
+          "w": 2.04,
+          "h": 2.06
+        },
+        {
+          "id": "m4",
+          "x": 33.18,
+          "y": 82.0,
+          "w": 2.04,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-2-03",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-2",
+      "sectionTitle": "速さ",
+      "themeNumber": 3,
+      "title": "２人が同じ道を往復する場合",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 41,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-2-03.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-2-03.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 26.75,
+          "y": 61.7,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 26.82,
+          "y": 82.91,
+          "w": 6.51,
+          "h": 3.82
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-2-04",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-2",
+      "sectionTitle": "速さ",
+      "themeNumber": 4,
+      "title": "速さを変えて進む道のり",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 43,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-2-04.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-2-04.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 24.94,
+          "y": 52.61,
+          "w": 1.96,
+          "h": 1.94
+        },
+        {
+          "id": "m2",
+          "x": 20.71,
+          "y": 61.7,
+          "w": 3.37,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 28.0,
+          "y": 61.7,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m4",
+          "x": 26.59,
+          "y": 70.85,
+          "w": 3.29,
+          "h": 2.0
+        },
+        {
+          "id": "m5",
+          "x": 33.65,
+          "y": 70.85,
+          "w": 2.12,
+          "h": 1.94
+        },
+        {
+          "id": "m6",
+          "x": 25.33,
+          "y": 77.45,
+          "w": 3.37,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-2-05",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-2",
+      "sectionTitle": "速さ",
+      "themeNumber": 5,
+      "title": "２人がすれちがう進行グラフ",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 45,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-2-05.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-2-05.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 61.65,
+          "y": 63.39,
+          "w": 4.24,
+          "h": 2.06
+        },
+        {
+          "id": "m2",
+          "x": 29.33,
+          "y": 78.36,
+          "w": 4.71,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 38.04,
+          "y": 78.36,
+          "w": 3.22,
+          "h": 2.0
+        },
+        {
+          "id": "m4",
+          "x": 34.04,
+          "y": 83.82,
+          "w": 6.04,
+          "h": 3.82
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-2-06",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-2",
+      "sectionTitle": "速さ",
+      "themeNumber": 6,
+      "title": "出会いと追いこしの回数を読みとる",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 47,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-2-06.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-2-06.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 20.63,
+          "y": 60.36,
+          "w": 2.12,
+          "h": 1.94
+        },
+        {
+          "id": "m2",
+          "x": 25.33,
+          "y": 70.3,
+          "w": 2.12,
+          "h": 1.94
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-2-07",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-2",
+      "sectionTitle": "速さ",
+      "themeNumber": 7,
+      "title": "長針が短針に追いつく時刻",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 49,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-2-07.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-2-07.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 20.71,
+          "y": 52.06,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 26.04,
+          "y": 66.97,
+          "w": 3.45,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 20.71,
+          "y": 76.91,
+          "w": 4.86,
+          "h": 2.0
+        },
+        {
+          "id": "m4",
+          "x": 29.41,
+          "y": 76.91,
+          "w": 4.86,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-2-08",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-2",
+      "sectionTitle": "速さ",
+      "themeNumber": 8,
+      "title": "２つの列車が向かい合って進む",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 51,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-2-08.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-2-08.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 20.86,
+          "y": 52.61,
+          "w": 4.71,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 29.41,
+          "y": 52.61,
+          "w": 3.45,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 20.86,
+          "y": 62.55,
+          "w": 3.22,
+          "h": 2.0
+        },
+        {
+          "id": "m4",
+          "x": 28.16,
+          "y": 62.55,
+          "w": 3.22,
+          "h": 2.0
+        },
+        {
+          "id": "m5",
+          "x": 26.67,
+          "y": 72.48,
+          "w": 3.45,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-2-09",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-2",
+      "sectionTitle": "速さ",
+      "themeNumber": 9,
+      "title": "２つの列車が同じ方向に進む",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 53,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-2-09.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-2-09.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 20.86,
+          "y": 47.33,
+          "w": 3.22,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 28.16,
+          "y": 47.33,
+          "w": 3.22,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 20.71,
+          "y": 62.24,
+          "w": 1.96,
+          "h": 2.06
+        },
+        {
+          "id": "m4",
+          "x": 20.71,
+          "y": 72.24,
+          "w": 4.86,
+          "h": 2.0
+        },
+        {
+          "id": "m5",
+          "x": 29.49,
+          "y": 72.24,
+          "w": 4.78,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-3-01",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-3",
+      "sectionTitle": "規則性",
+      "themeNumber": 1,
+      "title": "２進法で表されるきまり",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 55,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-3-01.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-3-01.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 31.37,
+          "y": 68.67,
+          "w": 2.98,
+          "h": 1.94
+        },
+        {
+          "id": "m2",
+          "x": 31.29,
+          "y": 73.58,
+          "w": 4.47,
+          "h": 2.06
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-3-02",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-3",
+      "sectionTitle": "規則性",
+      "themeNumber": 2,
+      "title": "ある数で割った余りで考える数列",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 57,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-3-02.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-3-02.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 26.75,
+          "y": 60.06,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 30.27,
+          "y": 70.06,
+          "w": 1.49,
+          "h": 1.94
+        },
+        {
+          "id": "m3",
+          "x": 24.24,
+          "y": 77.52,
+          "w": 4.71,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-3-03",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-3",
+      "sectionTitle": "規則性",
+      "themeNumber": 3,
+      "title": "ご石を並べたときの個数",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 59,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-3-03.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-3-03.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 29.33,
+          "y": 73.7,
+          "w": 1.49,
+          "h": 1.94
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-4-01",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-4",
+      "sectionTitle": "数の性質",
+      "themeNumber": 1,
+      "title": "２つの数の最大公約数と最小公倍数",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 61,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-4-01.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-4-01.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 25.33,
+          "y": 48.73,
+          "w": 2.12,
+          "h": 1.94
+        },
+        {
+          "id": "m2",
+          "x": 31.22,
+          "y": 47.82,
+          "w": 3.69,
+          "h": 3.82
+        },
+        {
+          "id": "m3",
+          "x": 28.31,
+          "y": 57.15,
+          "w": 4.94,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-4-02",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-4",
+      "sectionTitle": "数の性質",
+      "themeNumber": 2,
+      "title": "公倍数と余りの関係",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 63,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-4-02.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-4-02.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 77.33,
+          "y": 42.12,
+          "w": 1.96,
+          "h": 1.94
+        },
+        {
+          "id": "m2",
+          "x": 39.69,
+          "y": 57.03,
+          "w": 2.04,
+          "h": 1.94
+        },
+        {
+          "id": "m3",
+          "x": 20.63,
+          "y": 62.0,
+          "w": 3.45,
+          "h": 2.0
+        },
+        {
+          "id": "m4",
+          "x": 20.71,
+          "y": 64.91,
+          "w": 3.37,
+          "h": 2.0
+        },
+        {
+          "id": "m5",
+          "x": 20.71,
+          "y": 67.82,
+          "w": 3.37,
+          "h": 2.0
+        },
+        {
+          "id": "m6",
+          "x": 20.86,
+          "y": 70.67,
+          "w": 4.71,
+          "h": 2.06
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-4-03",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-4",
+      "sectionTitle": "数の性質",
+      "themeNumber": 3,
+      "title": "最大公約数・最小公倍数を求める",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 65,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-4-03.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-4-03.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 24.86,
+          "y": 58.42,
+          "w": 2.12,
+          "h": 1.94
+        },
+        {
+          "id": "m2",
+          "x": 30.82,
+          "y": 58.36,
+          "w": 3.06,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 38.2,
+          "y": 58.36,
+          "w": 3.29,
+          "h": 2.0
+        },
+        {
+          "id": "m4",
+          "x": 29.88,
+          "y": 61.58,
+          "w": 3.45,
+          "h": 2.0
+        },
+        {
+          "id": "m5",
+          "x": 37.18,
+          "y": 61.58,
+          "w": 3.14,
+          "h": 2.0
+        },
+        {
+          "id": "m6",
+          "x": 51.84,
+          "y": 69.7,
+          "w": 3.45,
+          "h": 2.0
+        },
+        {
+          "id": "m7",
+          "x": 52.78,
+          "y": 72.18,
+          "w": 3.22,
+          "h": 2.06
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-4-04",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-4",
+      "sectionTitle": "数の性質",
+      "themeNumber": 4,
+      "title": "四捨五入した数のつきとめ",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 67,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-4-04.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-4-04.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 20.71,
+          "y": 57.82,
+          "w": 7.69,
+          "h": 2.06
+        },
+        {
+          "id": "m2",
+          "x": 32.24,
+          "y": 57.82,
+          "w": 7.69,
+          "h": 2.06
+        },
+        {
+          "id": "m3",
+          "x": 20.71,
+          "y": 67.82,
+          "w": 7.69,
+          "h": 2.0
+        },
+        {
+          "id": "m4",
+          "x": 32.24,
+          "y": 67.82,
+          "w": 7.69,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-5-01",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-5",
+      "sectionTitle": "和と差に関する問題",
+      "themeNumber": 1,
+      "title": "値段の異なるものの個数を逆にした場合",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 69,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-5-01.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-5-01.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 26.59,
+          "y": 68.67,
+          "w": 3.29,
+          "h": 1.94
+        },
+        {
+          "id": "m2",
+          "x": 33.88,
+          "y": 68.67,
+          "w": 3.29,
+          "h": 1.94
+        },
+        {
+          "id": "m3",
+          "x": 40.16,
+          "y": 78.61,
+          "w": 3.37,
+          "h": 1.94
+        },
+        {
+          "id": "m4",
+          "x": 47.45,
+          "y": 78.61,
+          "w": 3.37,
+          "h": 1.94
+        },
+        {
+          "id": "m5",
+          "x": 20.86,
+          "y": 83.52,
+          "w": 3.22,
+          "h": 2.0
+        },
+        {
+          "id": "m6",
+          "x": 28.0,
+          "y": 83.52,
+          "w": 1.96,
+          "h": 2.06
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-5-02",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-5",
+      "sectionTitle": "和と差に関する問題",
+      "themeNumber": 2,
+      "title": "長いすに座る人数から全体の人数を考える",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 71,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-5-02.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-5-02.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 32.86,
+          "y": 61.15,
+          "w": 3.29,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 39.37,
+          "y": 61.15,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 39.22,
+          "y": 73.64,
+          "w": 2.98,
+          "h": 1.94
+        },
+        {
+          "id": "m4",
+          "x": 25.41,
+          "y": 78.55,
+          "w": 3.45,
+          "h": 2.06
+        },
+        {
+          "id": "m5",
+          "x": 32.16,
+          "y": 78.61,
+          "w": 3.29,
+          "h": 1.94
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-5-03",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-5",
+      "sectionTitle": "和と差に関する問題",
+      "themeNumber": 3,
+      "title": "平均点の差から人数を求める",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 73,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-5-03.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-5-03.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 20.71,
+          "y": 52.06,
+          "w": 3.37,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 66.59,
+          "y": 51.88,
+          "w": 2.35,
+          "h": 1.64
+        },
+        {
+          "id": "m3",
+          "x": 74.67,
+          "y": 51.88,
+          "w": 2.2,
+          "h": 1.64
+        },
+        {
+          "id": "m4",
+          "x": 27.37,
+          "y": 55.09,
+          "w": 3.37,
+          "h": 2.0
+        },
+        {
+          "id": "m5",
+          "x": 35.61,
+          "y": 63.94,
+          "w": 4.08,
+          "h": 2.0
+        },
+        {
+          "id": "m6",
+          "x": 57.57,
+          "y": 63.94,
+          "w": 4.24,
+          "h": 1.94
+        },
+        {
+          "id": "m7",
+          "x": 49.57,
+          "y": 66.97,
+          "w": 4.16,
+          "h": 2.0
+        },
+        {
+          "id": "m8",
+          "x": 57.73,
+          "y": 66.97,
+          "w": 4.08,
+          "h": 2.0
+        },
+        {
+          "id": "m9",
+          "x": 26.35,
+          "y": 75.64,
+          "w": 2.9,
+          "h": 1.94
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-5-04",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-5",
+      "sectionTitle": "和と差に関する問題",
+      "themeNumber": 4,
+      "title": "いくつかの組み合わせの平均",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 75,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-5-04.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-5-04.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 26.67,
+          "y": 64.73,
+          "w": 7.06,
+          "h": 2.06
+        },
+        {
+          "id": "m2",
+          "x": 20.86,
+          "y": 74.73,
+          "w": 6.9,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 26.82,
+          "y": 79.7,
+          "w": 6.9,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-5-05",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-5",
+      "sectionTitle": "和と差に関する問題",
+      "themeNumber": 5,
+      "title": "一方の値段をもう一方にそろえる",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 77,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-5-05.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-5-05.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 26.75,
+          "y": 55.33,
+          "w": 3.37,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 33.96,
+          "y": 55.33,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 25.33,
+          "y": 65.27,
+          "w": 3.53,
+          "h": 2.06
+        },
+        {
+          "id": "m4",
+          "x": 32.71,
+          "y": 65.27,
+          "w": 4.86,
+          "h": 2.06
+        },
+        {
+          "id": "m5",
+          "x": 27.84,
+          "y": 70.3,
+          "w": 3.29,
+          "h": 2.0
+        },
+        {
+          "id": "m6",
+          "x": 35.14,
+          "y": 70.3,
+          "w": 3.29,
+          "h": 2.0
+        },
+        {
+          "id": "m7",
+          "x": 24.71,
+          "y": 80.24,
+          "w": 2.04,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-5-06",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-5",
+      "sectionTitle": "和と差に関する問題",
+      "themeNumber": 6,
+      "title": "点がもらえたり引かれたりする場合",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 79,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-5-06.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-5-06.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 24.63,
+          "y": 52.42,
+          "w": 2.98,
+          "h": 2.24
+        },
+        {
+          "id": "m2",
+          "x": 24.71,
+          "y": 60.06,
+          "w": 3.45,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 27.45,
+          "y": 70.0,
+          "w": 4.71,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-5-07",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-5",
+      "sectionTitle": "和と差に関する問題",
+      "themeNumber": 7,
+      "title": "一方の数量が等しい２式をつくる",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 81,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-5-07.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-5-07.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 33.57,
+          "y": 55.09,
+          "w": 3.29,
+          "h": 1.94
+        },
+        {
+          "id": "m2",
+          "x": 35.69,
+          "y": 57.58,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 35.69,
+          "y": 60.06,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m4",
+          "x": 58.82,
+          "y": 60.24,
+          "w": 9.65,
+          "h": 12.12
+        },
+        {
+          "id": "m5",
+          "x": 72.24,
+          "y": 60.24,
+          "w": 9.65,
+          "h": 4.91
+        },
+        {
+          "id": "m6",
+          "x": 30.9,
+          "y": 73.88,
+          "w": 1.96,
+          "h": 2.06
+        },
+        {
+          "id": "m7",
+          "x": 61.25,
+          "y": 74.18,
+          "w": 16.0,
+          "h": 5.21
+        },
+        {
+          "id": "m8",
+          "x": 31.53,
+          "y": 81.33,
+          "w": 4.86,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-5-08",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-5",
+      "sectionTitle": "和と差に関する問題",
+      "themeNumber": 8,
+      "title": "いくつかの組み合わせの合計",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 83,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-5-08.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-5-08.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 39.69,
+          "y": 62.55,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 31.37,
+          "y": 74.97,
+          "w": 4.71,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-5-09",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-5",
+      "sectionTitle": "和と差に関する問題",
+      "themeNumber": 9,
+      "title": "図を利用して数の集まりを考える",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 85,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-5-09.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-5-09.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 49.88,
+          "y": 57.58,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 25.25,
+          "y": 68.61,
+          "w": 3.37,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 32.47,
+          "y": 68.67,
+          "w": 3.53,
+          "h": 1.94
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-6-01",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-6",
+      "sectionTitle": "場合の数",
+      "themeNumber": 1,
+      "title": "交差点で合流する道順の数",
+      "pageType": "drill",
+      "stars": 1,
+      "bookPage": 87,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-6-01.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-6-01.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 45.57,
+          "y": 55.64,
+          "w": 3.29,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 25.1,
+          "y": 63.09,
+          "w": 3.29,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 20.71,
+          "y": 68.06,
+          "w": 4.86,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-6-02",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-6",
+      "sectionTitle": "場合の数",
+      "themeNumber": 2,
+      "title": "四角形をつくる組み合わせ",
+      "pageType": "drill",
+      "stars": 1,
+      "bookPage": 89,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-6-02.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-6-02.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 32.0,
+          "y": 57.88,
+          "w": 1.49,
+          "h": 1.94
+        },
+        {
+          "id": "m2",
+          "x": 27.06,
+          "y": 67.82,
+          "w": 1.96,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-6-03",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-6",
+      "sectionTitle": "場合の数",
+      "themeNumber": 3,
+      "title": "円周上の点から三角形をつくる",
+      "pageType": "drill",
+      "stars": 1,
+      "bookPage": 91,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-6-03.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-6-03.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 21.8,
+          "y": 65.03,
+          "w": 1.57,
+          "h": 1.94
+        },
+        {
+          "id": "m2",
+          "x": 27.69,
+          "y": 65.03,
+          "w": 1.57,
+          "h": 1.94
+        },
+        {
+          "id": "m3",
+          "x": 33.41,
+          "y": 65.03,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m4",
+          "x": 41.49,
+          "y": 65.03,
+          "w": 1.57,
+          "h": 1.94
+        },
+        {
+          "id": "m5",
+          "x": 47.22,
+          "y": 65.03,
+          "w": 2.04,
+          "h": 1.94
+        },
+        {
+          "id": "m6",
+          "x": 53.1,
+          "y": 65.03,
+          "w": 2.04,
+          "h": 1.94
+        },
+        {
+          "id": "m7",
+          "x": 21.8,
+          "y": 68.24,
+          "w": 1.57,
+          "h": 1.94
+        },
+        {
+          "id": "m8",
+          "x": 27.53,
+          "y": 68.18,
+          "w": 2.04,
+          "h": 2.06
+        },
+        {
+          "id": "m9",
+          "x": 33.41,
+          "y": 68.18,
+          "w": 2.04,
+          "h": 2.06
+        },
+        {
+          "id": "m10",
+          "x": 41.49,
+          "y": 68.24,
+          "w": 1.57,
+          "h": 1.94
+        },
+        {
+          "id": "m11",
+          "x": 47.22,
+          "y": 68.24,
+          "w": 2.04,
+          "h": 1.94
+        },
+        {
+          "id": "m12",
+          "x": 53.1,
+          "y": 68.24,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m13",
+          "x": 21.73,
+          "y": 71.39,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m14",
+          "x": 27.61,
+          "y": 71.39,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m15",
+          "x": 33.41,
+          "y": 71.39,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m16",
+          "x": 41.41,
+          "y": 71.39,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m17",
+          "x": 47.22,
+          "y": 71.39,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m18",
+          "x": 53.1,
+          "y": 71.39,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m19",
+          "x": 21.73,
+          "y": 74.55,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m20",
+          "x": 27.53,
+          "y": 74.61,
+          "w": 2.12,
+          "h": 1.94
+        },
+        {
+          "id": "m21",
+          "x": 33.41,
+          "y": 74.61,
+          "w": 2.04,
+          "h": 1.94
+        },
+        {
+          "id": "m22",
+          "x": 41.33,
+          "y": 74.55,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m23",
+          "x": 47.22,
+          "y": 74.55,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m24",
+          "x": 53.1,
+          "y": 74.61,
+          "w": 2.04,
+          "h": 1.94
+        },
+        {
+          "id": "m25",
+          "x": 22.82,
+          "y": 77.76,
+          "w": 1.96,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-6-04",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-6",
+      "sectionTitle": "場合の数",
+      "themeNumber": 4,
+      "title": "表をかいて求める整数の値",
+      "pageType": "drill",
+      "stars": 1,
+      "bookPage": 93,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-6-04.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-6-04.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 27.06,
+          "y": 50.12,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 41.41,
+          "y": 50.12,
+          "w": 3.37,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 26.75,
+          "y": 53.15,
+          "w": 1.96,
+          "h": 1.94
+        },
+        {
+          "id": "m4",
+          "x": 52.0,
+          "y": 53.15,
+          "w": 1.96,
+          "h": 1.94
+        },
+        {
+          "id": "m5",
+          "x": 66.51,
+          "y": 53.15,
+          "w": 2.04,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-6-05",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-6",
+      "sectionTitle": "場合の数",
+      "themeNumber": 5,
+      "title": "数字を選んである数の倍数をつくる",
+      "pageType": "drill",
+      "stars": 1,
+      "bookPage": 95,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-6-05.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-6-05.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 20.63,
+          "y": 60.36,
+          "w": 2.12,
+          "h": 1.94
+        },
+        {
+          "id": "m2",
+          "x": 29.57,
+          "y": 72.79,
+          "w": 3.29,
+          "h": 1.94
+        },
+        {
+          "id": "m3",
+          "x": 20.86,
+          "y": 77.76,
+          "w": 3.22,
+          "h": 1.94
+        },
+        {
+          "id": "m4",
+          "x": 27.92,
+          "y": 77.76,
+          "w": 2.12,
+          "h": 1.94
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-7-01",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-7",
+      "sectionTitle": "調べと推理・グラフ",
+      "themeNumber": 1,
+      "title": "ま方じんの計算",
+      "pageType": "drill",
+      "stars": 1,
+      "bookPage": 97,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-7-01.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-7-01.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 28.86,
+          "y": 50.85,
+          "w": 3.14,
+          "h": 3.76
+        },
+        {
+          "id": "m2",
+          "x": 24.47,
+          "y": 58.97,
+          "w": 3.45,
+          "h": 1.94
+        },
+        {
+          "id": "m3",
+          "x": 35.76,
+          "y": 58.06,
+          "w": 3.14,
+          "h": 3.76
+        },
+        {
+          "id": "m4",
+          "x": 34.27,
+          "y": 69.15,
+          "w": 2.04,
+          "h": 2.06
+        },
+        {
+          "id": "m5",
+          "x": 35.06,
+          "y": 71.94,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m6",
+          "x": 33.88,
+          "y": 77.39,
+          "w": 3.14,
+          "h": 3.76
+        },
+        {
+          "id": "m7",
+          "x": 29.65,
+          "y": 81.88,
+          "w": 3.14,
+          "h": 3.7
+        },
+        {
+          "id": "m8",
+          "x": 36.0,
+          "y": 81.82,
+          "w": 3.14,
+          "h": 3.76
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-7-02",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-7",
+      "sectionTitle": "調べと推理・グラフ",
+      "themeNumber": 2,
+      "title": "帯の長さは全体に対する割合を表す",
+      "pageType": "drill",
+      "stars": 1,
+      "bookPage": 99,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-7-02.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-7-02.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 20.63,
+          "y": 62.42,
+          "w": 3.45,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 26.67,
+          "y": 67.94,
+          "w": 5.65,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 20.86,
+          "y": 72.97,
+          "w": 1.49,
+          "h": 1.94
+        },
+        {
+          "id": "m4",
+          "x": 25.02,
+          "y": 77.94,
+          "w": 4.78,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-bunsho-7-03",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "bunsho-7",
+      "sectionTitle": "調べと推理・グラフ",
+      "themeNumber": 3,
+      "title": "●難関校の問題にチャレンジ",
+      "pageType": "drill",
+      "stars": 1,
+      "bookPage": 101,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-bunsho-7-03.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-bunsho-7-03.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 28.0,
+          "y": 37.03,
+          "w": 2.04,
+          "h": 1.94
+        },
+        {
+          "id": "m2",
+          "x": 38.59,
+          "y": 37.03,
+          "w": 1.49,
+          "h": 1.94
+        },
+        {
+          "id": "m3",
+          "x": 28.0,
+          "y": 58.42,
+          "w": 2.04,
+          "h": 1.94
+        },
+        {
+          "id": "m4",
+          "x": 39.37,
+          "y": 58.42,
+          "w": 1.49,
+          "h": 1.94
+        },
+        {
+          "id": "m5",
+          "x": 33.02,
+          "y": 83.76,
+          "w": 8.16,
+          "h": 2.24
+        }
+      ]
+    },
+    {
+      "id": "sansu-heimen-1-01",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "heimen-1",
+      "sectionTitle": "面積",
+      "themeNumber": 1,
+      "title": "分割して求める面積",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 105,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-1-01.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-1-01.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 20.71,
+          "y": 52.85,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 29.18,
+          "y": 70.3,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 47.69,
+          "y": 70.3,
+          "w": 2.04,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-heimen-1-02",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "heimen-1",
+      "sectionTitle": "面積",
+      "themeNumber": 2,
+      "title": "三角形を変形して面積を求める",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 107,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-1-02.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-1-02.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 25.96,
+          "y": 65.33,
+          "w": 4.08,
+          "h": 1.94
+        },
+        {
+          "id": "m2",
+          "x": 33.49,
+          "y": 65.27,
+          "w": 4.0,
+          "h": 2.06
+        }
+      ]
+    },
+    {
+      "id": "sansu-heimen-1-03",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "heimen-1",
+      "sectionTitle": "面積",
+      "themeNumber": 3,
+      "title": "直接求められない辺の長さ",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 109,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-1-03.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-1-03.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 24.94,
+          "y": 58.91,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 20.71,
+          "y": 70.79,
+          "w": 1.96,
+          "h": 2.06
+        },
+        {
+          "id": "m3",
+          "x": 26.59,
+          "y": 70.79,
+          "w": 1.96,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-heimen-1-04",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "heimen-1",
+      "sectionTitle": "面積",
+      "themeNumber": 4,
+      "title": "半円やおうぎ形を組み合わせた図形",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 111,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-1-04.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-1-04.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 21.73,
+          "y": 70.18,
+          "w": 1.96,
+          "h": 1.94
+        },
+        {
+          "id": "m2",
+          "x": 27.61,
+          "y": 70.18,
+          "w": 1.96,
+          "h": 1.94
+        },
+        {
+          "id": "m3",
+          "x": 40.47,
+          "y": 70.12,
+          "w": 3.29,
+          "h": 2.0
+        },
+        {
+          "id": "m4",
+          "x": 47.76,
+          "y": 70.12,
+          "w": 3.29,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-heimen-1-05",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "heimen-1",
+      "sectionTitle": "面積",
+      "themeNumber": 5,
+      "title": "円の一部を分割した図形",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 113,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-1-05.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-1-05.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 20.47,
+          "y": 51.64,
+          "w": 6.04,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 37.18,
+          "y": 70.67,
+          "w": 4.86,
+          "h": 3.82
+        }
+      ]
+    },
+    {
+      "id": "sansu-heimen-1-06",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "heimen-1",
+      "sectionTitle": "面積",
+      "themeNumber": 6,
+      "title": "等しい面積の部分を見つける",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 115,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-1-06.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-1-06.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 45.96,
+          "y": 57.15,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 30.59,
+          "y": 59.64,
+          "w": 4.71,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 35.61,
+          "y": 78.67,
+          "w": 4.86,
+          "h": 3.82
+        },
+        {
+          "id": "m4",
+          "x": 59.14,
+          "y": 78.67,
+          "w": 4.86,
+          "h": 3.82
+        }
+      ]
+    },
+    {
+      "id": "sansu-heimen-2-01",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "heimen-2",
+      "sectionTitle": "角の大きさ",
+      "themeNumber": 1,
+      "title": "いくつもの角の和",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 117,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-2-01.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-2-01.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 33.02,
+          "y": 64.67,
+          "w": 1.96,
+          "h": 1.94
+        }
+      ]
+    },
+    {
+      "id": "sansu-heimen-2-02",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "heimen-2",
+      "sectionTitle": "角の大きさ",
+      "themeNumber": 2,
+      "title": "折り返した図形の角の大きさ",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 119,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-2-02.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-2-02.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 25.18,
+          "y": 53.03,
+          "w": 4.86,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 49.02,
+          "y": 53.03,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 25.18,
+          "y": 59.39,
+          "w": 3.45,
+          "h": 2.0
+        },
+        {
+          "id": "m4",
+          "x": 21.1,
+          "y": 70.73,
+          "w": 4.71,
+          "h": 2.0
+        },
+        {
+          "id": "m5",
+          "x": 58.12,
+          "y": 78.0,
+          "w": 2.27,
+          "h": 1.76
+        }
+      ]
+    },
+    {
+      "id": "sansu-heimen-2-03",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "heimen-2",
+      "sectionTitle": "角の大きさ",
+      "themeNumber": 3,
+      "title": "長方形の対角線でできた三角形と角",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 121,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-2-03.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-2-03.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 29.41,
+          "y": 61.45,
+          "w": 3.45,
+          "h": 1.94
+        },
+        {
+          "id": "m2",
+          "x": 37.88,
+          "y": 75.82,
+          "w": 3.45,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-heimen-3-01",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "heimen-3",
+      "sectionTitle": "図形の移動",
+      "themeNumber": 1,
+      "title": "回転移動は面積の等しい部分を考える",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 123,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-3-01.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-3-01.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 30.2,
+          "y": 69.94,
+          "w": 3.45,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 37.41,
+          "y": 73.15,
+          "w": 4.86,
+          "h": 3.82
+        }
+      ]
+    },
+    {
+      "id": "sansu-heimen-3-02",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "heimen-3",
+      "sectionTitle": "図形の移動",
+      "themeNumber": 2,
+      "title": "点の移動は旅人算を利用する",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 125,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-3-02.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-3-02.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 29.02,
+          "y": 61.03,
+          "w": 2.04,
+          "h": 1.94
+        },
+        {
+          "id": "m2",
+          "x": 38.59,
+          "y": 63.52,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 44.39,
+          "y": 63.52,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m4",
+          "x": 43.37,
+          "y": 70.67,
+          "w": 3.45,
+          "h": 2.06
+        },
+        {
+          "id": "m5",
+          "x": 29.02,
+          "y": 75.58,
+          "w": 2.04,
+          "h": 1.94
+        },
+        {
+          "id": "m6",
+          "x": 35.92,
+          "y": 75.58,
+          "w": 2.04,
+          "h": 1.94
+        },
+        {
+          "id": "m7",
+          "x": 41.8,
+          "y": 75.52,
+          "w": 2.04,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-heimen-3-03",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "heimen-3",
+      "sectionTitle": "図形の移動",
+      "themeNumber": 3,
+      "title": "面積の変化をグラフから読みとる",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 127,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-3-03.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-3-03.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 24.31,
+          "y": 61.03,
+          "w": 1.96,
+          "h": 1.94
+        },
+        {
+          "id": "m2",
+          "x": 48.31,
+          "y": 67.88,
+          "w": 3.22,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 55.22,
+          "y": 67.82,
+          "w": 2.04,
+          "h": 2.06
+        },
+        {
+          "id": "m4",
+          "x": 63.53,
+          "y": 70.18,
+          "w": 2.04,
+          "h": 1.94
+        },
+        {
+          "id": "m5",
+          "x": 29.88,
+          "y": 76.97,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m6",
+          "x": 32.16,
+          "y": 74.73,
+          "w": 3.29,
+          "h": 2.0
+        },
+        {
+          "id": "m7",
+          "x": 34.04,
+          "y": 83.82,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m8",
+          "x": 39.92,
+          "y": 83.82,
+          "w": 1.96,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-heimen-3-04",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "heimen-3",
+      "sectionTitle": "図形の移動",
+      "themeNumber": 4,
+      "title": "三角形の平行移動",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 129,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-3-04.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-3-04.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 26.35,
+          "y": 65.39,
+          "w": 3.22,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 33.33,
+          "y": 65.39,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 30.2,
+          "y": 69.09,
+          "w": 3.14,
+          "h": 3.76
+        },
+        {
+          "id": "m4",
+          "x": 26.67,
+          "y": 76.24,
+          "w": 2.04,
+          "h": 1.94
+        },
+        {
+          "id": "m5",
+          "x": 41.88,
+          "y": 76.18,
+          "w": 2.04,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-heimen-4-01",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "heimen-4",
+      "sectionTitle": "面積や辺の比",
+      "themeNumber": 1,
+      "title": "辺の比から四角形の面積を考える",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 131,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-4-01.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-4-01.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 40.55,
+          "y": 64.06,
+          "w": 3.14,
+          "h": 3.82
+        },
+        {
+          "id": "m2",
+          "x": 46.98,
+          "y": 64.06,
+          "w": 3.14,
+          "h": 3.76
+        },
+        {
+          "id": "m3",
+          "x": 37.25,
+          "y": 72.73,
+          "w": 1.49,
+          "h": 1.94
+        }
+      ]
+    },
+    {
+      "id": "sansu-heimen-4-02",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "heimen-4",
+      "sectionTitle": "面積や辺の比",
+      "themeNumber": 2,
+      "title": "相似な三角形をふくむ平行四辺形",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 133,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-4-02.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-4-02.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 54.43,
+          "y": 55.94,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 60.31,
+          "y": 55.94,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 31.92,
+          "y": 60.91,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m4",
+          "x": 37.8,
+          "y": 60.91,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m5",
+          "x": 46.67,
+          "y": 70.36,
+          "w": 3.14,
+          "h": 3.82
+        },
+        {
+          "id": "m6",
+          "x": 20.71,
+          "y": 82.18,
+          "w": 3.37,
+          "h": 2.0
+        },
+        {
+          "id": "m7",
+          "x": 36.31,
+          "y": 82.24,
+          "w": 2.12,
+          "h": 1.94
+        }
+      ]
+    },
+    {
+      "id": "sansu-heimen-4-03",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "heimen-4",
+      "sectionTitle": "面積や辺の比",
+      "themeNumber": 3,
+      "title": "三角形の内部の線分の比",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 135,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-4-03.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-4-03.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 37.33,
+          "y": 60.06,
+          "w": 4.16,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 37.33,
+          "y": 65.88,
+          "w": 1.96,
+          "h": 1.94
+        },
+        {
+          "id": "m3",
+          "x": 43.22,
+          "y": 65.88,
+          "w": 1.96,
+          "h": 1.94
+        },
+        {
+          "id": "m4",
+          "x": 49.18,
+          "y": 65.88,
+          "w": 1.57,
+          "h": 1.94
+        },
+        {
+          "id": "m5",
+          "x": 31.92,
+          "y": 73.33,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m6",
+          "x": 37.8,
+          "y": 73.33,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m7",
+          "x": 32.24,
+          "y": 79.15,
+          "w": 1.49,
+          "h": 1.94
+        },
+        {
+          "id": "m8",
+          "x": 38.12,
+          "y": 79.15,
+          "w": 1.49,
+          "h": 1.94
+        }
+      ]
+    },
+    {
+      "id": "sansu-heimen-4-04",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "heimen-4",
+      "sectionTitle": "面積や辺の比",
+      "themeNumber": 4,
+      "title": "●難関校の問題にチャレンジ",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 137,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-heimen-4-04.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-heimen-4-04.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 34.59,
+          "y": 67.03,
+          "w": 4.86,
+          "h": 3.82
+        },
+        {
+          "id": "m2",
+          "x": 73.41,
+          "y": 81.94,
+          "w": 8.08,
+          "h": 2.24
+        }
+      ]
+    },
+    {
+      "id": "sansu-kukan-1-01",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "kukan-1",
+      "sectionTitle": "立体図形の体積と表面積",
+      "themeNumber": 1,
+      "title": "立方体・直方体の組み合わせ",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 141,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-1-01.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-1-01.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 29.1,
+          "y": 65.76,
+          "w": 2.12,
+          "h": 1.94
+        },
+        {
+          "id": "m2",
+          "x": 34.98,
+          "y": 65.76,
+          "w": 2.12,
+          "h": 1.94
+        },
+        {
+          "id": "m3",
+          "x": 25.41,
+          "y": 83.15,
+          "w": 2.04,
+          "h": 1.94
+        },
+        {
+          "id": "m4",
+          "x": 31.29,
+          "y": 83.09,
+          "w": 1.96,
+          "h": 2.06
+        }
+      ]
+    },
+    {
+      "id": "sansu-kukan-1-02",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "kukan-1",
+      "sectionTitle": "立体図形の体積と表面積",
+      "themeNumber": 2,
+      "title": "立体に穴をあけた場合の表面積",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 143,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-1-02.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-1-02.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 30.35,
+          "y": 60.36,
+          "w": 2.04,
+          "h": 1.94
+        },
+        {
+          "id": "m2",
+          "x": 20.86,
+          "y": 65.33,
+          "w": 3.22,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 32.94,
+          "y": 65.33,
+          "w": 2.04,
+          "h": 1.94
+        },
+        {
+          "id": "m4",
+          "x": 34.12,
+          "y": 74.42,
+          "w": 4.86,
+          "h": 2.0
+        },
+        {
+          "id": "m5",
+          "x": 42.82,
+          "y": 74.42,
+          "w": 4.86,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-kukan-1-03",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "kukan-1",
+      "sectionTitle": "立体図形の体積と表面積",
+      "themeNumber": 3,
+      "title": "円柱の一部分の体積を求める",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 145,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-1-03.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-1-03.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 36.94,
+          "y": 57.88,
+          "w": 2.04,
+          "h": 1.94
+        },
+        {
+          "id": "m2",
+          "x": 36.94,
+          "y": 60.91,
+          "w": 2.04,
+          "h": 1.94
+        },
+        {
+          "id": "m3",
+          "x": 31.45,
+          "y": 68.36,
+          "w": 3.37,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-kukan-2-01",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "kukan-2",
+      "sectionTitle": "容積",
+      "themeNumber": 1,
+      "title": "組み合わせた立体と水の量の関係",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 147,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-2-01.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-2-01.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 29.18,
+          "y": 68.85,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 41.1,
+          "y": 72.06,
+          "w": 4.24,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 38.98,
+          "y": 79.52,
+          "w": 2.04,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-kukan-2-02",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "kukan-2",
+      "sectionTitle": "容積",
+      "themeNumber": 2,
+      "title": "段差のある水そう",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 149,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-2-02.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-2-02.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 34.2,
+          "y": 66.91,
+          "w": 3.29,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 32.94,
+          "y": 71.88,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 31.61,
+          "y": 79.33,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m4",
+          "x": 37.49,
+          "y": 79.33,
+          "w": 3.45,
+          "h": 2.0
+        },
+        {
+          "id": "m5",
+          "x": 45.1,
+          "y": 81.82,
+          "w": 3.45,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-kukan-2-03",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "kukan-2",
+      "sectionTitle": "容積",
+      "themeNumber": 3,
+      "title": "２つの管がある水そう",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 151,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-2-03.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-2-03.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 30.75,
+          "y": 66.06,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 36.78,
+          "y": 66.12,
+          "w": 1.49,
+          "h": 1.94
+        },
+        {
+          "id": "m3",
+          "x": 38.59,
+          "y": 71.03,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m4",
+          "x": 44.63,
+          "y": 71.09,
+          "w": 1.49,
+          "h": 1.94
+        },
+        {
+          "id": "m5",
+          "x": 20.63,
+          "y": 78.48,
+          "w": 3.45,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-kukan-2-04",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "kukan-2",
+      "sectionTitle": "容積",
+      "themeNumber": 4,
+      "title": "しきりのある水そう",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 153,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-2-04.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-2-04.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 42.75,
+          "y": 70.0,
+          "w": 4.86,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 25.1,
+          "y": 77.33,
+          "w": 3.29,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 46.98,
+          "y": 77.33,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m4",
+          "x": 25.02,
+          "y": 80.18,
+          "w": 3.37,
+          "h": 2.06
+        },
+        {
+          "id": "m5",
+          "x": 46.9,
+          "y": 80.24,
+          "w": 2.12,
+          "h": 1.94
+        },
+        {
+          "id": "m6",
+          "x": 46.12,
+          "y": 83.09,
+          "w": 2.04,
+          "h": 2.06
+        },
+        {
+          "id": "m7",
+          "x": 51.92,
+          "y": 83.15,
+          "w": 2.12,
+          "h": 1.94
+        }
+      ]
+    },
+    {
+      "id": "sansu-kukan-3-01",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "kukan-3",
+      "sectionTitle": "立体図形の切断",
+      "themeNumber": 1,
+      "title": "立方体を切断してできる面",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 155,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-3-01.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-3-01.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 46.51,
+          "y": 65.52,
+          "w": 4.31,
+          "h": 1.94
+        },
+        {
+          "id": "m2",
+          "x": 41.65,
+          "y": 70.42,
+          "w": 2.9,
+          "h": 2.06
+        }
+      ]
+    },
+    {
+      "id": "sansu-kukan-3-02",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "kukan-3",
+      "sectionTitle": "立体図形の切断",
+      "themeNumber": 2,
+      "title": "いくつかの方向から見た立体",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 157,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-3-02.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-3-02.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 37.25,
+          "y": 62.97,
+          "w": 3.45,
+          "h": 2.06
+        },
+        {
+          "id": "m2",
+          "x": 44.63,
+          "y": 62.97,
+          "w": 1.96,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-kukan-4-01",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "kukan-4",
+      "sectionTitle": "展開図とその利用",
+      "themeNumber": 1,
+      "title": "組み立てた立体の体積",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 159,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-4-01.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-4-01.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 24.08,
+          "y": 59.52,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 39.37,
+          "y": 59.52,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 27.29,
+          "y": 68.67,
+          "w": 2.04,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-kukan-4-02",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "kukan-4",
+      "sectionTitle": "展開図とその利用",
+      "themeNumber": 2,
+      "title": "立方体を展開図から組み立てる",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 161,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-4-02.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-4-02.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 24.78,
+          "y": 72.73,
+          "w": 2.82,
+          "h": 0.91
+        },
+        {
+          "id": "m2",
+          "x": 31.22,
+          "y": 72.06,
+          "w": 2.67,
+          "h": 2.24
+        },
+        {
+          "id": "m3",
+          "x": 46.12,
+          "y": 72.06,
+          "w": 2.67,
+          "h": 2.24
+        },
+        {
+          "id": "m4",
+          "x": 56.63,
+          "y": 72.73,
+          "w": 2.9,
+          "h": 0.91
+        }
+      ]
+    },
+    {
+      "id": "sansu-kukan-4-03",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "kukan-4",
+      "sectionTitle": "展開図とその利用",
+      "themeNumber": 3,
+      "title": "展開図から求める円すいの表面積",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 163,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-4-03.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-4-03.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 34.67,
+          "y": 61.82,
+          "w": 2.04,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 31.37,
+          "y": 66.85,
+          "w": 3.37,
+          "h": 1.94
+        },
+        {
+          "id": "m3",
+          "x": 20.86,
+          "y": 74.91,
+          "w": 3.29,
+          "h": 1.94
+        },
+        {
+          "id": "m4",
+          "x": 38.75,
+          "y": 74.91,
+          "w": 3.29,
+          "h": 1.94
+        }
+      ]
+    },
+    {
+      "id": "sansu-kukan-4-04",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "kukan-4",
+      "sectionTitle": "展開図とその利用",
+      "themeNumber": 4,
+      "title": "円すいの側面上を通る最短きょり",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 165,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-4-04.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-4-04.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 35.29,
+          "y": 58.97,
+          "w": 3.37,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 38.27,
+          "y": 61.76,
+          "w": 4.86,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 30.75,
+          "y": 69.58,
+          "w": 3.69,
+          "h": 3.76
+        },
+        {
+          "id": "m4",
+          "x": 47.61,
+          "y": 76.67,
+          "w": 3.29,
+          "h": 2.0
+        },
+        {
+          "id": "m5",
+          "x": 54.9,
+          "y": 76.67,
+          "w": 3.29,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-kukan-4-05",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "kukan-4",
+      "sectionTitle": "展開図とその利用",
+      "themeNumber": 5,
+      "title": "●難関校の問題にチャレンジ",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 167,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-4-05.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-4-05.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 20.71,
+          "y": 36.97,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 26.67,
+          "y": 37.03,
+          "w": 3.37,
+          "h": 1.94
+        },
+        {
+          "id": "m3",
+          "x": 33.8,
+          "y": 36.97,
+          "w": 3.45,
+          "h": 2.0
+        },
+        {
+          "id": "m4",
+          "x": 29.33,
+          "y": 53.39,
+          "w": 3.29,
+          "h": 2.0
+        },
+        {
+          "id": "m5",
+          "x": 36.71,
+          "y": 55.76,
+          "w": 3.29,
+          "h": 2.0
+        },
+        {
+          "id": "m6",
+          "x": 43.76,
+          "y": 55.82,
+          "w": 2.12,
+          "h": 1.94
+        },
+        {
+          "id": "m7",
+          "x": 31.92,
+          "y": 83.76,
+          "w": 3.37,
+          "h": 2.12
+        },
+        {
+          "id": "m8",
+          "x": 78.2,
+          "y": 82.0,
+          "w": 3.53,
+          "h": 2.12
+        }
+      ]
+    },
+    {
+      "id": "sansu-kukan-4-06",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "kukan-4",
+      "sectionTitle": "展開図とその利用",
+      "themeNumber": 6,
+      "title": "●おもしろ問題",
+      "pageType": "drill",
+      "stars": 2,
+      "bookPage": 169,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-kukan-4-06.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-kukan-4-06.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 13.49,
+          "y": 84.42,
+          "w": 71.92,
+          "h": 3.94
+        }
+      ]
+    },
+    {
+      "id": "sansu-chumoku-1-01",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "chumoku-1",
+      "sectionTitle": "３つ以上の量の関係",
+      "themeNumber": 1,
+      "title": "３つ以上の量の関係",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 171,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-chumoku-1-01.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-chumoku-1-01.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 41.1,
+          "y": 55.33,
+          "w": 3.45,
+          "h": 2.0
+        },
+        {
+          "id": "m2",
+          "x": 48.39,
+          "y": 55.33,
+          "w": 3.45,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 36.55,
+          "y": 68.97,
+          "w": 9.33,
+          "h": 3.94
+        },
+        {
+          "id": "m4",
+          "x": 48.39,
+          "y": 68.97,
+          "w": 4.78,
+          "h": 3.94
+        }
+      ]
+    },
+    {
+      "id": "sansu-chumoku-2-01",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "chumoku-2",
+      "sectionTitle": "もとにする量と比べられる量",
+      "themeNumber": 1,
+      "title": "もとにする量と比べられる量",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 173,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-chumoku-2-01.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-chumoku-2-01.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 29.18,
+          "y": 63.39,
+          "w": 1.49,
+          "h": 1.94
+        },
+        {
+          "id": "m2",
+          "x": 34.9,
+          "y": 63.39,
+          "w": 5.65,
+          "h": 2.0
+        },
+        {
+          "id": "m3",
+          "x": 20.63,
+          "y": 68.36,
+          "w": 6.35,
+          "h": 2.0
+        },
+        {
+          "id": "m4",
+          "x": 30.82,
+          "y": 68.36,
+          "w": 3.45,
+          "h": 2.0
+        }
+      ]
+    },
+    {
+      "id": "sansu-chumoku-3-01",
+      "bookId": "pokederu-sansu-hayawaza",
+      "sectionId": "chumoku-3",
+      "sectionTitle": "かけ算の筆算",
+      "themeNumber": 1,
+      "title": "かけ算の筆算",
+      "pageType": "drill",
+      "stars": 3,
+      "bookPage": 175,
+      "imagePath": "/refbooks/pokederu-sansu-hayawaza/sansu-chumoku-3-01.webp",
+      "guideImagePath": "/refbooks/pokederu-sansu-hayawaza/guide-sansu-chumoku-3-01.webp",
+      "aspectRatio": 0.7724,
+      "masks": [
+        {
+          "id": "m1",
+          "x": 30.75,
+          "y": 49.52,
+          "w": 1.88,
+          "h": 1.88
+        },
+        {
+          "id": "m2",
+          "x": 72.16,
+          "y": 47.39,
+          "w": 1.96,
+          "h": 1.94
+        },
+        {
+          "id": "m3",
+          "x": 55.06,
+          "y": 50.12,
+          "w": 1.96,
+          "h": 2.0
+        },
+        {
+          "id": "m4",
+          "x": 60.86,
+          "y": 50.12,
+          "w": 2.12,
+          "h": 1.94
+        },
+        {
+          "id": "m5",
+          "x": 30.75,
+          "y": 58.18,
+          "w": 1.88,
+          "h": 1.88
+        },
+        {
+          "id": "m6",
+          "x": 48.71,
+          "y": 58.18,
+          "w": 1.88,
+          "h": 1.88
+        }
+      ]
+    }
+  ]
+}
