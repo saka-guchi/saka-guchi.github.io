@@ -3233,13 +3233,14 @@
   border: none;
   background: transparent;
   color: #475569;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  padding: 6px 8px;
+  padding: 6px 6px;
   border-radius: 8px;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
   white-space: nowrap;
+  flex-shrink: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -3277,6 +3278,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
   margin-bottom: 8px;
 }
 
@@ -3294,6 +3296,8 @@
   border-radius: var(--radius-pill);
   padding: 2px 8px;
   font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* ごほうびカードの統一（指示3: 症例スタディ側・認定試験側の高さを完全同期） */

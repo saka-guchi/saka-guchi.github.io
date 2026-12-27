@@ -172,4 +172,30 @@ describe('知識の処方箋（名作参考書：歴史人物80）UI/UX 結合�
     expect(document.body.style.overflow).toBe('');
   });
 
+  it('知識の処方箋に全6冊のタブが表示され、新規教材（算数・一問一答全科）へ切替・起動できること', () => {
+    render(
+      <MemoryRouter>
+        <HomePage />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('select-refbook-history-80')).toBeInTheDocument();
+    expect(screen.getByTestId('select-refbook-pokederu-shakai-seiji')).toBeInTheDocument();
+    expect(screen.getByTestId('select-refbook-pokederu-shakai-chiri')).toBeInTheDocument();
+    expect(screen.getByTestId('select-refbook-pokederu-kokugo-kanji')).toBeInTheDocument();
+    expect(screen.getByTestId('select-refbook-pokederu-sansu-hayawaza')).toBeInTheDocument();
+    expect(screen.getByTestId('select-refbook-ichimon-itto-all')).toBeInTheDocument();
+
+    // 算数タブを選択 → 科目ラベルが 📐 算数 に切り替わる
+    fireEvent.click(screen.getByTestId('select-refbook-pokederu-sansu-hayawaza'));
+    expect(screen.getByTestId('extra-subject-pill')).toHaveTextContent('📐 算数');
+
+    // 一問一答 全科タブを選択 → 科目ラベルが 📚 全4教科 に切り替わり、ImageMaskStudyModalが開く
+    fireEvent.click(screen.getByTestId('select-refbook-ichimon-itto-all'));
+    expect(screen.getByTestId('extra-subject-pill')).toHaveTextContent('📚 全4教科');
+
+    fireEvent.click(screen.getByTestId('start-extra-book-btn'));
+    expect(screen.getByTestId('image-mask-study-modal')).toBeInTheDocument();
+  });
+
 });

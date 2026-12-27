@@ -17,7 +17,7 @@ import { AnimatedVetPet } from '../components/AnimatedVetPet';
 import { ReferenceBookQuizModal } from '../components/ReferenceBookQuizModal';
 import { ImageMaskStudyModal } from '../components/ImageMaskStudyModal';
 import { REFERENCE_BOOKS } from '../data/extra-history-80';
-import { POKEDERU_SHAKAI_DATA } from '../data/pokederu-shakai-seiji';
+import { getImageMaskBook } from '../data/refbooks-registry';
 import { getRefBookProgress, getRefBookDueCount } from '../utils/reference-book-store';
 import type { Subject, FinalChallengeResult } from '../types';
 import { db } from '../db';
@@ -336,12 +336,14 @@ export const HomePage: React.FC = () => {
     return getRefBookProgress(selectedRefBook.id);
   })();
 
-  const pokederuDueCount = (() => {
+  const selectedRefBookDueCount = (() => {
     void refBookTick;
-    if (selectedRefBook.id !== 'pokederu-shakai-seiji') return 0;
+    if (selectedRefBook.mode !== 'image_mask') return 0;
+    const bookData = getImageMaskBook(selectedRefBook.id);
+    if (!bookData) return 0;
     return getRefBookDueCount(
-      'pokederu-shakai-seiji',
-      POKEDERU_SHAKAI_DATA.cards.map(c => c.id)
+      selectedRefBook.id,
+      bookData.cards.map(c => c.id)
     );
   })();
 
@@ -823,7 +825,7 @@ export const HomePage: React.FC = () => {
                       }}
                       data-testid={`select-refbook-${book.id}`}
                     >
-                      {book.coverEmoji} {book.id === 'history-80' ? '歴史人物80' : 'ポケでる政治・国際'}
+                      {book.coverEmoji} {book.tabLabel}
                     </button>
                   );
                 })}
@@ -833,15 +835,17 @@ export const HomePage: React.FC = () => {
                 <span className={styles.extraBookTitle}>
                   {selectedRefBook.coverEmoji} {selectedRefBook.shortTitle}
                 </span>
-                <span className={styles.extraSubjectPill}>🗾 社会</span>
+                <span className={styles.extraSubjectPill} data-testid="extra-subject-pill">
+                  {selectedRefBook.subjectLabel.replace(/^出題教科：/, '')}
+                </span>
               </div>
               <div className={styles.refBookSubMeta}>
                 <span>
                   マスター: {selectedRefBookProgress.masteredIds.length} / {selectedRefBook.availableQuestionsCount}
                   {selectedRefBook.mode === 'image_mask' ? '枚' : '人'}
                 </span>
-                {selectedRefBook.mode === 'image_mask' && pokederuDueCount > 0 && (
-                  <span className={styles.refBookDueBadge}>🧠 復習待ち {pokederuDueCount}枚</span>
+                {selectedRefBook.mode === 'image_mask' && selectedRefBookDueCount > 0 && (
+                  <span className={styles.refBookDueBadge}>🧠 復習待ち {selectedRefBookDueCount}枚</span>
                 )}
               </div>
 
@@ -2104,7 +2108,7 @@ export const HomePage: React.FC = () => {
 
       {/* 知識の処方箋・名作参考書特訓モーダル */}
       {activeRefBookId && (
-        activeRefBookId === 'pokederu-shakai-seiji' ? (
+        REFERENCE_BOOKS.find(b => b.id === activeRefBookId)?.mode === 'image_mask' ? (
           <ImageMaskStudyModal
             bookId={activeRefBookId}
             onClose={() => setActiveRefBookId(null)}
