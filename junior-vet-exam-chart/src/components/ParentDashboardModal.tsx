@@ -45,6 +45,7 @@ interface ParentDashboardModalProps {
   onClose: () => void;
   onStartWeaknessQuiz?: (skillId: string) => void;
   onInspectQuestion?: (questionId: string) => void;
+  onOpenRefBook?: (bookId: string) => void;
 }
 
 interface DailyCount {
