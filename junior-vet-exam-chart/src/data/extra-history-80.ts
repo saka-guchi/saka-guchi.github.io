@@ -1223,7 +1223,8 @@ export interface ReferenceBookInfo {
   id: string;
   title: string;
   shortTitle: string;
-  subject: 'shakai' | 'rika' | 'sansu' | 'kokugo';
+  tabLabel: string;
+  subject: 'shakai' | 'rika' | 'sansu' | 'kokugo' | 'all';
   subjectLabel: string;
   badgeText: string;
   description: string;
@@ -1240,6 +1241,7 @@ export const REFERENCE_BOOKS: ReferenceBookInfo[] = [
     id: 'history-80',
     title: '中学入試 即答キーワードで覚える歴史人物80',
     shortTitle: '歴史人物80 即答キーワード',
+    tabLabel: '歴史人物80',
     subject: 'shakai',
     subjectLabel: '出題教科：🗾 社会',
     badgeText: '💊 知識の処方箋 第1弾',
@@ -1255,6 +1257,7 @@ export const REFERENCE_BOOKS: ReferenceBookInfo[] = [
     id: 'pokederu-shakai-seiji',
     title: '中学入試 でる順 ポケでる 社会 政治・国際（四訂版）',
     shortTitle: 'ポケでる社会 政治・国際',
+    tabLabel: '政治・国際',
     subject: 'shakai',
     subjectLabel: '出題教科：🗾 社会',
     badgeText: '💊 知識の処方箋 第2弾',
@@ -1267,30 +1270,68 @@ export const REFERENCE_BOOKS: ReferenceBookInfo[] = [
     sessionUnitLabel: '5枚'
   },
   {
-    id: 'science-keywords',
-    title: '中学入試 でる順 理科キーワード重要暗記ブック',
-    shortTitle: '理科キーワード重要暗記',
-    subject: 'rika',
-    subjectLabel: '出題教科：🧪 理科',
-    badgeText: 'じゅんび中 🔜',
-    description: '植物・動物・人体・水溶液・天体などの最重要急所キーワードをサクサク攻略できる特訓ステージ！',
-    coverEmoji: '📗',
-    totalFiguresOrItems: 60,
-    availableQuestionsCount: 0,
-    status: 'coming_soon'
+    id: 'pokederu-shakai-chiri',
+    title: '中学入試 でる順 ポケでる 社会 地理（四訂版）',
+    shortTitle: 'ポケでる社会 地理',
+    tabLabel: '社会 地理',
+    subject: 'shakai',
+    subjectLabel: '出題教科：🗾 社会',
+    badgeText: '💊 知識の処方箋 第3弾',
+    description: '日本の地形・都道府県・農林水産業・工業・貿易・グラフを赤シート風ふせん＆忘却曲線で完全攻略！',
+    coverEmoji: '🗺️',
+    totalFiguresOrItems: 182,
+    availableQuestionsCount: 182,
+    status: 'available',
+    mode: 'image_mask',
+    sessionUnitLabel: '5枚'
   },
   {
-    id: 'math-shortcuts',
-    title: '中学入試 算数 即答ウラ技・公式テクニック',
-    shortTitle: '算数 即答ウラ技テクニック',
+    id: 'pokederu-kokugo-kanji',
+    title: '中学入試 でる順 ポケでる 国語 漢字・熟語（四訂版）',
+    shortTitle: 'ポケでる国語 漢字・熟語',
+    tabLabel: '国語 漢字・熟語',
+    subject: 'kokugo',
+    subjectLabel: '出題教科：📖 国語',
+    badgeText: '💊 知識の処方箋 第4弾',
+    description: '書き取り・読み取り・部首・同音異義語・熟語まで、入試でる順に赤シート風ふせんでスピード暗記！',
+    coverEmoji: '📙',
+    totalFiguresOrItems: 138,
+    availableQuestionsCount: 138,
+    status: 'available',
+    mode: 'image_mask',
+    sessionUnitLabel: '5枚'
+  },
+  {
+    id: 'pokederu-sansu-hayawaza',
+    title: '中学入試 でる順 ポケでる 算数 文章題・図形早ワザ解法テクニック（四訂版）',
+    shortTitle: 'ポケでる算数 早ワザ解法',
+    tabLabel: '算数 早ワザ解法',
     subject: 'sansu',
     subjectLabel: '出題教科：📐 算数',
-    badgeText: 'じゅんび中 🔜',
-    description: '旅人算・食塩水・つるかめ算・立体切断など、計算の手間を省く瞬殺解法テクニックを集中特訓！',
-    coverEmoji: '📘',
-    totalFiguresOrItems: 50,
-    availableQuestionsCount: 0,
-    status: 'coming_soon'
+    badgeText: '💊 知識の処方箋 第5弾',
+    description: '割合・速さ・図形の早ワザ解法をワンタップで確認しながら、練習問題を赤シート風ふせんで特訓！',
+    coverEmoji: '📐',
+    totalFiguresOrItems: 77,
+    availableQuestionsCount: 77,
+    status: 'available',
+    mode: 'image_mask',
+    sessionUnitLabel: '5枚'
+  },
+  {
+    id: 'ichimon-itto-all',
+    title: '中学入試 一問一答 完全版 全科（国語・算数・理科・社会）',
+    shortTitle: '一問一答 完全版 全科',
+    tabLabel: '全科 一問一答',
+    subject: 'all',
+    subjectLabel: '出題教科：📚 全4教科',
+    badgeText: '💊 知識の処方箋 第6弾',
+    description: '社会・理科・算数・国語の4教科を1冊に凝縮！単元えらびで好きな教科を赤シート風ふせんで徹底暗記！',
+    coverEmoji: '📗',
+    totalFiguresOrItems: 216,
+    availableQuestionsCount: 216,
+    status: 'available',
+    mode: 'image_mask',
+    sessionUnitLabel: '5枚'
   }
 ];
 

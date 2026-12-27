@@ -19,6 +19,7 @@ export interface ImageMaskCard {
   stars: 1 | 2 | 3;
   bookPage: number;
   imagePath: string;
+  guideImagePath?: string; // 見開き左ページの解説・早ワザ解法画像（算数等）
   aspectRatio: number;
   masks: ImageMaskBox[];
 }
@@ -27,6 +28,7 @@ export interface ImageMaskSection {
   id: string;
   title: string;
   category: 'main' | 'pinpoint';
+  groupTitle?: string;
   badge: string;
   cardCount: number;
 }

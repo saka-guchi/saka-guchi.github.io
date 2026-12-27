@@ -172,4 +172,49 @@ describe('知識の処方箋（名作参考書：歴史人物80）UI/UX 結合�
     expect(document.body.style.overflow).toBe('');
   });
 
+  it('知識の処方箋に全6冊のタブが表示され、新規教材（算数・一問一答全科）へ切替・起動できること', () => {
+    render(
+      <MemoryRouter>
+        <HomePage />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('select-refbook-history-80')).toBeInTheDocument();
+    expect(screen.getByTestId('select-refbook-pokederu-shakai-seiji')).toBeInTheDocument();
+    expect(screen.getByTestId('select-refbook-pokederu-shakai-chiri')).toBeInTheDocument();
+    expect(screen.getByTestId('select-refbook-pokederu-kokugo-kanji')).toBeInTheDocument();
+    expect(screen.getByTestId('select-refbook-pokederu-sansu-hayawaza')).toBeInTheDocument();
+    expect(screen.getByTestId('select-refbook-ichimon-itto-all')).toBeInTheDocument();
+
+    // 算数タブを選択 → 科目ラベルが 📐 算数 に切り替わる
+    fireEvent.click(screen.getByTestId('select-refbook-pokederu-sansu-hayawaza'));
+    expect(screen.getByTestId('extra-subject-pill')).toHaveTextContent('📐 算数');
+
+    // 一問一答 全科タブを選択 → 科目ラベルが 📚 全4教科 に切り替わり、ImageMaskStudyModalが開く
+    fireEvent.click(screen.getByTestId('select-refbook-ichimon-itto-all'));
+    expect(screen.getByTestId('extra-subject-pill')).toHaveTextContent('📚 全4教科');
+
+    // 別の本（算数）にだけ復習待ちデータを仕込んだ場合、一問一答には混線せず、算数切替時のみ表示される
+    localStorage.setItem(
+      'junior_vet_refbook_srs_pokederu-sansu-hayawaza',
+      JSON.stringify({
+        'sansu-bunsho-1-01': {
+          cardId: 'sansu-bunsho-1-01',
+          stageIndex: 0,
+          nextReviewAt: Date.now() - 60_000,
+          forgetCount: 1,
+          lastReviewedAt: '2026/12/27 12:00:00',
+        },
+      })
+    );
+    fireEvent.click(screen.getByTestId('select-refbook-pokederu-sansu-hayawaza'));
+    expect(screen.getByText(/復習待ち 1枚/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('select-refbook-ichimon-itto-all'));
+    expect(screen.queryByText(/復習待ち/)).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('start-extra-book-btn'));
+    expect(screen.getByTestId('image-mask-study-modal')).toBeInTheDocument();
+  });
+
 });
