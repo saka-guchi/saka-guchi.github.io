@@ -774,12 +774,24 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
 
                 {/* SVGチャート */}
                 <div style={{ width: '100%', height: '140px' }}>
-                  <svg viewBox="0 0 560 140" style={{ width: '100%', height: '100%', overflow: 'visible' }}>
-                    {/* 背景グリッド線と目標ライン (10問) */}
-                    <line x1="20" y1="50" x2="550" y2="50" stroke="#93c5fd" strokeWidth="1.5" strokeDasharray="4 3" />
-                    <text x="5" y="54" fontSize="10" fill="#2563eb" fontWeight="bold">10問</text>
+                  {(() => {
+                    const targetLineY = 110 - Math.min(100, (10 / maxDailyCount) * 100);
+                    return (
+                      <svg viewBox="0 0 560 140" style={{ width: '100%', height: '100%', overflow: 'visible' }}>
+                        {/* 背景グリッド線と目標ライン (10問: 棒グラフと同一スケールで動的算出) */}
+                        <line
+                          x1="20"
+                          y1={targetLineY}
+                          x2="550"
+                          y2={targetLineY}
+                          stroke="#93c5fd"
+                          strokeWidth="1.5"
+                          strokeDasharray="4 3"
+                          data-testid="daily-chart-target-line"
+                        />
+                        <text x="5" y={targetLineY + 4} fontSize="10" fill="#2563eb" fontWeight="bold">10問</text>
 
-                    <line x1="20" y1="110" x2="550" y2="110" stroke="#e2e8f0" strokeWidth="1" />
+                        <line x1="20" y1="110" x2="550" y2="110" stroke="#e2e8f0" strokeWidth="1" />
 
                     {/* 棒グラフ */}
                     {dailyCounts.map((d, idx) => {
@@ -829,6 +841,8 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
                       );
                     })}
                   </svg>
+                    );
+                  })()}
                 </div>
                 <div style={{ fontSize: '11px', color: 'var(--text-subtle)', textAlign: 'right', marginTop: '4px' }}>
                   毎日10問ずつコツコツ進めると、忘却曲線に基づき長期記憶に定着します。
@@ -843,12 +857,13 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   {[
-                    { label: '🧪 理科', count: rikaSkills.length, mastered: rikaMastered, color: '#ec4899', bg: '#fdf2f8' },
-                    { label: '📐 算数', count: sansuSkills.length, mastered: sansuMastered, color: '#3b82f6', bg: '#eff6ff' },
-                    { label: '🗾 社会', count: shakaiSkills.length, mastered: shakaiMastered, color: '#10b981', bg: '#f0fdf4' },
-                    { label: '📖 国語', count: kokugoSkills.length, mastered: kokugoMastered, color: '#e11d48', bg: '#fff1f2' },
+                    { key: 'rika', label: '🧪 理科', count: rikaSkills.length, mastered: rikaMastered, color: '#ec4899', bg: '#fdf2f8' },
+                    { key: 'sansu', label: '📐 算数', count: sansuSkills.length, mastered: sansuMastered, color: '#3b82f6', bg: '#eff6ff' },
+                    { key: 'shakai', label: '🗾 社会', count: shakaiSkills.length, mastered: shakaiMastered, color: '#10b981', bg: '#f0fdf4' },
+                    { key: 'kokugo', label: '📖 国語', count: kokugoSkills.length, mastered: kokugoMastered, color: '#e11d48', bg: '#fff1f2' },
                   ].map(sub => {
-                    const percent = Math.round((sub.mastered / sub.count) * 100);
+                    const exactPercent = sub.count > 0 ? Math.min(100, Math.max(0, (sub.mastered / sub.count) * 100)) : 0;
+                    const percent = Math.round(exactPercent);
                     return (
                       <div key={sub.label} style={{ background: 'var(--surface)', padding: '10px 14px', borderRadius: '10px', border: '1px solid var(--border)' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
@@ -858,7 +873,10 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
                           </span>
                         </div>
                         <div style={{ width: '100%', height: '8px', background: '#e2e8f0', borderRadius: '4px', overflow: 'hidden' }}>
-                          <div style={{ width: `${Math.max(8, percent)}%`, height: '100%', background: sub.color, transition: 'width 0.4s ease' }} />
+                          <div
+                            data-testid={`subject-progress-bar-${sub.key}`}
+                            style={{ width: `${exactPercent}%`, height: '100%', background: sub.color, transition: 'width 0.4s ease' }}
+                          />
                         </div>
                       </div>
                     );
@@ -886,7 +904,8 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
                     const isAvailable = book.status === 'available';
                     const masteredCount = progress.masteredIds.length;
                     const totalCount = book.availableQuestionsCount;
-                    const percent = totalCount > 0 ? Math.round((masteredCount / totalCount) * 100) : 0;
+                    const exactPercent = totalCount > 0 ? Math.min(100, Math.max(0, (masteredCount / totalCount) * 100)) : 0;
+                    const percent = Math.round(exactPercent);
 
                     return (
                       <div
@@ -935,11 +954,12 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
                           </span>
                         </div>
 
-                        {/* プログレスバー */}
+                        {/* プログレスバー（水増し最小幅を撤廃し実割合で正直に描画） */}
                         <div style={{ width: '100%', height: '8px', background: '#e2e8f0', borderRadius: '4px', overflow: 'hidden' }}>
                           <div
+                            data-testid={`prescription-progress-bar-${book.id}`}
                             style={{
-                              width: isAvailable ? `${Math.max(masteredCount > 0 ? 8 : 0, percent)}%` : '0%',
+                              width: isAvailable ? `${exactPercent}%` : '0%',
                               height: '100%',
                               background: 'linear-gradient(90deg, #14b8a6 0%, #0d9488 100%)',
                               transition: 'width 0.4s ease',
@@ -1059,17 +1079,17 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
                   <>
                     <div style={{ width: '100%', height: '175px', overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
                       <svg viewBox="0 0 540 170" style={{ width: '100%', minWidth: '420px', height: '100%', overflow: 'visible' }}>
-                        {/* 100点 (金) */}
+                        {/* 100点 (金): y = 135 - 110 = 25 */}
                         <line x1="30" y1="25" x2="520" y2="25" stroke="#eab308" strokeWidth="1" strokeDasharray="2 3" opacity="0.45" />
                         <text x="6" y="28" fontSize="9" fill="#ca8a04" fontWeight="600">100点</text>
 
-                        {/* 80点 (銅) */}
-                        <line x1="30" y1="49" x2="520" y2="49" stroke="#f59e0b" strokeWidth="1" strokeDasharray="3 3" opacity="0.55" />
-                        <text x="12" y="52" fontSize="9" fill="#b45309" fontWeight="600">80点</text>
+                        {/* 80点 (銅): y = 135 - 88 = 47 */}
+                        <line x1="30" y1="47" x2="520" y2="47" stroke="#f59e0b" strokeWidth="1" strokeDasharray="3 3" opacity="0.55" />
+                        <text x="12" y="50" fontSize="9" fill="#b45309" fontWeight="600">80点</text>
 
-                        {/* 60点 (合格ライン 認定証) */}
-                        <line x1="30" y1="73" x2="520" y2="73" stroke="#22c55e" strokeWidth="1.5" strokeDasharray="4 3" />
-                        <text x="6" y="76" fontSize="10" fill="#15803d" fontWeight="bold">60点</text>
+                        {/* 60点 (合格ライン 認定証): y = 135 - 66 = 69 */}
+                        <line x1="30" y1="69" x2="520" y2="69" stroke="#22c55e" strokeWidth="1.5" strokeDasharray="4 3" />
+                        <text x="6" y="72" fontSize="10" fill="#15803d" fontWeight="bold">60点</text>
 
                         {/* 底辺 0点 */}
                         <line x1="30" y1="135" x2="520" y2="135" stroke="#cbd5e1" strokeWidth="1" />

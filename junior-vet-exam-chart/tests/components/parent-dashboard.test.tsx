@@ -345,4 +345,39 @@ describe('ParentDashboardModal Component & Integration Tests', () => {
       expect(screen.getByText(/まだ「🗾 社会」の受験データがありません/)).toBeInTheDocument();
     });
   });
+
+  it('0%のプログレスバーが伸びず実割合通りに描画され、SVGグラフの基準線も数式と一致すること', async () => {
+    localStorage.setItem(
+      'junior_vet_refbook_pokederu-shakai-seiji',
+      JSON.stringify({
+        bookId: 'pokederu-shakai-seiji',
+        clearedSessionsCount: 0,
+        masteredIds: ['pk-01-01-L'], // 1 / 205 ≒ 0.49%
+        lastStudiedAt: '2026/12/27 11:50:04',
+      })
+    );
+
+    render(<ParentDashboardModal onClose={() => {}} />);
+
+    // 4教科の症例カルテ全快進度（すべて0%なのでバー幅は0%であること）
+    const subjectBars = screen.getAllByTestId(/^subject-progress-bar-/);
+    expect(subjectBars.length).toBe(4);
+    for (const bar of subjectBars) {
+      expect(bar).toHaveStyle({ width: '0%' });
+    }
+
+    // 知識の処方箋: 0/182 (地理) は 0%、1/205 (政治・国際) は 8%に水増しされず約0.49%であること
+    const chiriBar = screen.getByTestId('prescription-progress-bar-pokederu-shakai-chiri');
+    expect(chiriBar).toHaveStyle({ width: '0%' });
+
+    const seijiBar = screen.getByTestId('prescription-progress-bar-pokederu-shakai-seiji');
+    const seijiWidth = parseFloat(seijiBar.style.width);
+    expect(seijiWidth).toBeGreaterThan(0);
+    expect(seijiWidth).toBeLessThan(1);
+
+    // 14日間棒グラフの10問推奨ラインが maxDailyCount(最小15) のスケール (110 - 10/15*100 ≒ 43.33) と一致すること
+    const targetLine = screen.getByTestId('daily-chart-target-line');
+    const targetY = parseFloat(targetLine.getAttribute('y1') || '0');
+    expect(targetY).toBeCloseTo(110 - (10 / 15) * 100, 1);
+  });
 });
