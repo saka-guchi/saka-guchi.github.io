@@ -135,15 +135,15 @@ def detect_pokederu_masks(
     r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
 
     if mode == "kokugo_kanji":
-        # 国語ポケでるの答えはピンクマゼンタ系（オレンジ寄りの花丸番号を色域で完全除外）
+        # 国語ポケでるの答えはピンクマゼンタ（RGB≈234,79,148）で、花番号バッジ（RGB≈232,68,115）とB値で完全分離する
         target = (
             (r >= 175)
             & (g >= 45)
             & (g <= 170)
-            & (b >= 105)
+            & (b >= 128)
             & ((r - g) >= 50)
-            & ((b - g) >= 18)
-            & ((r - b) <= 115)
+            & ((b - g) >= 48)
+            & ((r - b) <= 102)
         )
         # 上下余白・右端の縦帯（でる順）・下部「入試で差がつくポイント」枠を除外
         target[: int(h * 0.14), :] = False
@@ -188,10 +188,17 @@ def detect_pokederu_masks(
             target[:, : int(w * 0.12)] = False
             target[:, int(w * 0.86) :] = False
         elif mode == "chiri_pinpoint":
-            target[: int(h * 0.15), :] = False
+            # 上部のピンク斜線バナー（y < 21.5%）を確実に除外
+            target[: int(h * 0.215), :] = False
             target[int(h * 0.93) :, :] = False
             target[:, : int(w * 0.10)] = False
             target[:, int(w * 0.88) :] = False
+        elif mode == "chiri_pref":
+            # 都道府県の位置と形: 上部ピンク見出し帯＋地方名見出し（y < 27.5%）を除外
+            target[: int(h * 0.275), :] = False
+            target[int(h * 0.87) :, :] = False
+            target[:, : int(w * 0.16)] = False
+            target[:, int(w * 0.84) :] = False
 
     labeled_raw, num_raw = ndimage.label(target)
     if num_raw == 0:
@@ -217,11 +224,8 @@ def detect_pokederu_masks(
         fill_ratio = area / max(1, bw * bh)
         if (bw > 50 or bh > 50) and fill_ratio < 0.14:
             continue
-        # 大きな塗りつぶし装飾・丸数字バッジ（国語）を除外
-        if bw > 70 and bh > 35 and fill_ratio > 0.65:
-            continue
-        if mode == "kokugo_kanji" and bw <= 32 and bh <= 32 and fill_ratio > 0.55 and area > 220:
-            # 花型・丸型の番号バッジを除外
+        # 大きな塗りつぶし装飾を除外
+        if bw > w * 0.09 and bh > h * 0.03 and fill_ratio > 0.65:
             continue
         cleaned[ys, xs] |= comp_mask
 
@@ -235,8 +239,12 @@ def detect_pokederu_masks(
     elif mode == "sansu_drill":
         dy = max(4, int(h * 0.008))
         dx = max(5, int(w * 0.014))
+    elif mode == "chiri_summary":
+        # 表形式の複数行（世界の都市・世界の地形など）が縦に巨大結合しないよう dy を抑制
+        dy = max(3, int(h * 0.0045))
+        dx = max(6, int(w * 0.016))
     else:
-        dy = max(5, int(h * 0.009))
+        dy = max(4, int(h * 0.007))
         dx = max(6, int(w * 0.016))
 
     dilated = ndimage.maximum_filter(cleaned.astype(np.uint8), size=(dy, dx)) > 0
@@ -307,8 +315,8 @@ def detect_ichimon_masks(img: Image.Image) -> List[Dict[str, Any]]:
     if not mask.any():
         return []
 
-    # 同じ解答行内の文字・ルビを1枠に結合（隣接行同士は確実に分離）
-    dy = max(2, int(h * 0.0025))
+    # 同じ解答行内の文字・ルビを1枠に結合（隣接行同士・算数の途中式と次問の結合を抑制）
+    dy = max(1, int(h * 0.0016))
     dx = max(8, int(w * 0.025))
     dilated = ndimage.maximum_filter(mask.astype(np.uint8), size=(dy, dx)) > 0
     labeled, _ = ndimage.label(dilated)
@@ -412,7 +420,7 @@ def build_pokederu_chiri(
                 "groupTitle": "🎯 ピンポイント攻略編",
                 "badge": "ピンポイント",
             })
-        elif current_sec_id and current_cat == "main" and pg < 161 and re.match(r"^[①-⑳❶-❿0-9０-９]", t):
+        elif current_sec_id and current_cat == "main" and pg < 161 and re.match(r"^[①-⑳㉑-㉟㊱-㊿❶-❿0-9０-９]", t):
             clean_t, stars = clean_stars_from_title(t)
             theme_counter += 1
             main_themes.append((current_sec_id, current_sec_title, theme_counter, clean_t, stars, pg))
@@ -453,12 +461,25 @@ def build_pokederu_chiri(
                 save_debug_overlay(img, masks, debug_dir / f"{card_id}.webp")
 
     # ピンポイント攻略編（1ページ＝1カード）
-    for i, (sec_id, sec_title, start_pg) in enumerate(pinpoint_starts):
-        end_pg = pinpoint_starts[i + 1][2] if i + 1 < len(pinpoint_starts) else len(doc)
+    # よくでる数字は p.189 まで、p.190〜195 は「都道府県の位置と形」として独立セクション化
+    sections_meta.append({
+        "id": "pinpoint-pref",
+        "title": "都道府県の位置と形",
+        "category": "pinpoint",
+        "groupTitle": "🎯 ピンポイント攻略編",
+        "badge": "ピンポイント",
+    })
+    pinpoint_ranges = [
+        ("pinpoint-term", "よくでる用語", 162, 174, "chiri_pinpoint"),
+        ("pinpoint-graph", "よくでるグラフ", 174, 186, "chiri_pinpoint"),
+        ("pinpoint-number", "よくでる数字", 186, 190, "chiri_pinpoint"),
+        ("pinpoint-pref", "都道府県の位置と形", 190, 196, "chiri_pref"),
+    ]
+    for sec_id, sec_title, start_pg, end_pg, pmode in pinpoint_ranges:
         idx_in_sec = 0
         for pg in range(start_pg, min(end_pg, len(doc))):
             img = render_pdf_page(doc, pg)
-            masks = detect_pokederu_masks(img, mode="chiri_pinpoint")
+            masks = detect_pokederu_masks(img, mode=pmode)
             if not masks:
                 continue
             idx_in_sec += 1
@@ -645,7 +666,11 @@ def build_pokederu_sansu(
                     themes.append((current_sec_id, current_sec_title, 1, sec_name, 3, pg))
             continue
 
-        # ❶ のう度 などのサブ見出し（次のTOCと同じページならスキップ）は除外し、テーマ実体のみ採用
+        # 単ページコラム「●おもしろ問題」はそのページ自体をスキップ対象に登録（子見出しも除外）
+        if t.startswith("●"):
+            seen_pages.add(pg)
+            continue
+        # ❶ のう度 などのサブ見出しを除外
         if re.match(r"^[❶-❿①-⑳]", t):
             continue
         if current_sec_id and pg not in seen_pages:
@@ -730,7 +755,7 @@ def build_ichimon_all(
         ("rika-mono", "物質・エネルギー", "main", "🧪 理科", "理科①", 92, 130),
         ("rika-ikimono", "生き物・地球", "main", "🧪 理科", "理科②", 132, 170),
         ("sansu", "算数 一問一答", "main", "📐 算数", "算数", 172, 202),
-        ("kokugo", "国語 一問一答", "main", "📖 国語", "国語", 204, 236),
+        ("kokugo", "国語 一問一答", "main", "📖 国語", "国語", 204, 233),
     ]
 
     sections: List[Dict[str, Any]] = []

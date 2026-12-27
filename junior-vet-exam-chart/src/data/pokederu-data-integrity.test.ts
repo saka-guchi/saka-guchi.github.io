@@ -54,11 +54,40 @@ describe('ポケでる・一問一答（全5冊）データ整合性検証', () 
     }
   });
 
-  it('ポケでる算数 早ワザ解法の全カードに左ページ早ワザ解法画像(guideImagePath)が紐付いていること', () => {
+  it('ポケでる算数 早ワザ解法の全カードに左ページ早ワザ解法画像(guideImagePath)が紐付き、章扉・コラムが混入していないこと', () => {
     const sansu = IMAGE_MASK_BOOKS['pokederu-sansu-hayawaza'];
-    expect(sansu.cards.length).toBe(81);
+    expect(sansu.cards.length).toBe(77);
     for (const card of sansu.cards) {
       expect(card.guideImagePath, `guideImagePath未設定: ${card.id}`).toBeTruthy();
+      expect(card.title).not.toContain('おもしろ問題');
+    }
+  });
+
+  it('ポケでる社会 地理に北海道地方(㉑〜㉓)が含まれ、ピンポイント上部見出し帯の誤マスクがないこと', () => {
+    const chiri = IMAGE_MASK_BOOKS['pokederu-shakai-chiri'];
+    expect(chiri.cards.length).toBe(182);
+    const hokkaidoCards = chiri.cards.filter(c => c.title.includes('北海道地方'));
+    expect(hokkaidoCards.length).toBe(6);
+
+    const pinpointCards = chiri.cards.filter(c => c.pageType === 'pinpoint');
+    for (const card of pinpointCards) {
+      for (const m of card.masks) {
+        expect(
+          m.y < 20 && m.w > 50,
+          `ピンポイント上部バナー誤マスク検出: ${card.id} (${m.id})`
+        ).toBe(false);
+      }
+    }
+  });
+
+  it('一問一答 全科に広告ページ(bookPage>=232)が混入せず、右カラム(x>=65%)のみマスクされていること', () => {
+    const ichimon = IMAGE_MASK_BOOKS['ichimon-itto-all'];
+    expect(ichimon.cards.length).toBe(216);
+    for (const card of ichimon.cards) {
+      expect(card.bookPage).toBeLessThanOrEqual(231);
+      for (const m of card.masks) {
+        expect(m.x, `左カラム誤マスク検出: ${card.id} (${m.id})`).toBeGreaterThanOrEqual(65);
+      }
     }
   });
 

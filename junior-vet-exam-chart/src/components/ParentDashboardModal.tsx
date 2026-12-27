@@ -895,7 +895,7 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
                           <span style={{ fontSize: '12px', color: 'var(--text-subtle)' }}>
                             {isAvailable ? (
                               <>
-                                処方完了: <strong>{masteredCount}</strong> / {totalCount} 人 ({percent}%)
+                                処方完了: <strong>{masteredCount}</strong> / {totalCount} {book.mode === 'image_mask' ? '枚' : '人'} ({percent}%)
                                 {progress.clearedSessionsCount > 0 && (
                                   <span style={{ marginLeft: '6px', color: '#0d9488', fontWeight: 'bold' }}>
                                     （完了 {progress.clearedSessionsCount}回）

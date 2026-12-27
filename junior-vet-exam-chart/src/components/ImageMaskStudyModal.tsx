@@ -42,16 +42,18 @@ const PAGE_TYPE_BADGE: Record<ImageMaskCard['pageType'], { label: string; emoji:
 export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate }) => {
   useBodyScrollLock();
 
-  const bookData = useMemo(
-    () => getImageMaskBook(bookId) ?? POKEDERU_SHAKAI_DATA,
-    [bookId]
-  );
+  const resolvedBookData = useMemo(() => getImageMaskBook(bookId), [bookId]);
+  const bookData = resolvedBookData ?? POKEDERU_SHAKAI_DATA;
+  const effectiveBookId = resolvedBookData ? bookId : bookData.bookId;
   const bookInfo = useMemo(
-    () => REFERENCE_BOOKS.find(b => b.id === bookId) || REFERENCE_BOOKS[1],
-    [bookId]
+    () =>
+      REFERENCE_BOOKS.find(b => b.id === effectiveBookId) ??
+      REFERENCE_BOOKS.find(b => b.mode === 'image_mask') ??
+      REFERENCE_BOOKS[0],
+    [effectiveBookId]
   );
 
-  const pausedStorageKey = `jvet:refbook-paused:${bookId}`;
+  const pausedStorageKey = `jvet:refbook-paused:${effectiveBookId}`;
 
   const [initialPaused] = useState<{
     currentIndex: number;
@@ -124,10 +126,11 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
   }, [bookData.sections]);
 
   const currentCard = sessionCards[currentIndex];
-  const progress = getRefBookProgress(bookId);
-  const srsMap = getRefBookSrsMap(bookId);
+  const isShowingGuide = showGuide && Boolean(currentCard?.guideImagePath);
+  const progress = getRefBookProgress(effectiveBookId);
+  const srsMap = getRefBookSrsMap(effectiveBookId);
   const dueCount = getRefBookDueCount(
-    bookId,
+    effectiveBookId,
     bookData.cards.map(c => c.id)
   );
 
@@ -169,7 +172,7 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
   const handleRate = (rating: RefBookSrsRating) => {
     if (!currentCard) return;
 
-    recordRefBookSrsReview(bookId, currentCard.id, rating);
+    recordRefBookSrsReview(effectiveBookId, currentCard.id, rating);
 
     let nextGoodCount = goodCount;
     if (rating === 'good') {
@@ -193,7 +196,7 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
       } catch {
         // ignore
       }
-      recordRefBookSessionClear(bookId);
+      recordRefBookSessionClear(effectiveBookId);
       if (nextGoodCount > 0) {
         awardSessionPoints(nextGoodCount, 'prescription');
       }
@@ -362,7 +365,7 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
 
             {/* ツールバー（早ワザ解法トグル / ぜんぶ隠す / ぜんぶ見る / 拡大） */}
             <div className={styles.toolbar}>
-              {showGuide && currentCard.guideImagePath ? (
+              {isShowingGuide ? (
                 <span className={styles.guideModeBanner} data-testid="guide-mode-banner">
                   💡 早ワザ解法を表示中
                 </span>
@@ -376,7 +379,7 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
                   <button
                     type="button"
                     className={`${styles.toolBtn} ${styles.guideToggleBtn} ${
-                      showGuide ? styles.guideToggleBtnActive : ''
+                      isShowingGuide ? styles.guideToggleBtnActive : ''
                     }`}
                     onClick={() => {
                       sound.playPop();
@@ -384,10 +387,10 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
                     }}
                     data-testid="toggle-guide-btn"
                   >
-                    {showGuide ? '✏️ 練習問題にもどる' : '💡 早ワザ解法を見る'}
+                    {isShowingGuide ? '✏️ 練習問題にもどる' : '💡 早ワザ解法を見る'}
                   </button>
                 )}
-                {!showGuide && (
+                {!isShowingGuide && (
                   <>
                     <button
                       type="button"
@@ -433,19 +436,19 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
                 >
                   <img
                     src={resolveRefBookAssetUrl(
-                      showGuide && currentCard.guideImagePath
+                      isShowingGuide && currentCard.guideImagePath
                         ? currentCard.guideImagePath
                         : currentCard.imagePath
                     )}
                     alt={
-                      showGuide && currentCard.guideImagePath
+                      isShowingGuide
                         ? `${currentCard.title}（早ワザ解法）`
                         : currentCard.title
                     }
                     className={styles.pageImage}
                     draggable={false}
                   />
-                  {!showGuide &&
+                  {!isShowingGuide &&
                     currentCard.masks.map(mask => {
                       const isRevealed = revealedIds.has(mask.id);
                       return (
@@ -512,7 +515,7 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
             </h2>
             <p className={styles.resultMessage}>
               {goodCount === sessionCards.length
-                ? '🌟 パーフェクト！政治・国際のポイントがしっかり頭に入っているよ！'
+                ? `🌟 パーフェクト！${bookInfo.shortTitle}のポイントがしっかり頭に入っているよ！`
                 : goodCount >= 3
                 ? '✨ ナイス特訓！忘却曲線がベストなタイミングで復習を出してくれるよ！'
                 : '🌱 いいチャレンジ！あやしかったカードは10分後にもう一度復習しよう！'}

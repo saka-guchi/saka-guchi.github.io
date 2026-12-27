@@ -100,5 +100,22 @@ describe('ImageMaskStudyModal', () => {
     fireEvent.click(screen.getByTestId('rate-good-btn'));
     expect(screen.getByTestId('toggle-guide-btn')).toHaveTextContent('早ワザ解法を見る');
     expect(screen.getByTestId('mask-box-m1')).toBeInTheDocument();
+
+    // 解法表示中に単元えらびから新規セッションを開始しても自動で練習問題表示に戻る
+    fireEvent.click(screen.getByTestId('toggle-guide-btn'));
+    expect(screen.getByTestId('guide-mode-banner')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('toggle-section-picker-btn'));
+    fireEvent.click(screen.getByTestId('pick-section-all'));
+    expect(screen.getByTestId('toggle-guide-btn')).toHaveTextContent('早ワザ解法を見る');
+    expect(screen.getByTestId('mask-box-m1')).toBeInTheDocument();
+  });
+
+  it('リザルト画面のパーフェクト祝福メッセージに対象書籍名が表示される', () => {
+    render(<ImageMaskStudyModal bookId="pokederu-sansu-hayawaza" onClose={vi.fn()} />);
+    for (let i = 0; i < 5; i++) {
+      fireEvent.click(screen.getByTestId('rate-good-btn'));
+    }
+    expect(screen.getByTestId('imagemask-result-view')).toHaveTextContent('ポケでる算数 早ワザ解法');
+    expect(screen.getByTestId('imagemask-result-view')).not.toHaveTextContent('政治・国際');
   });
 });

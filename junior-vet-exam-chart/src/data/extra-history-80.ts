@@ -1279,8 +1279,8 @@ export const REFERENCE_BOOKS: ReferenceBookInfo[] = [
     badgeText: '💊 知識の処方箋 第3弾',
     description: '日本の地形・都道府県・農林水産業・工業・貿易・グラフを赤シート風ふせん＆忘却曲線で完全攻略！',
     coverEmoji: '🗺️',
-    totalFiguresOrItems: 176,
-    availableQuestionsCount: 176,
+    totalFiguresOrItems: 182,
+    availableQuestionsCount: 182,
     status: 'available',
     mode: 'image_mask',
     sessionUnitLabel: '5枚'
@@ -1311,8 +1311,8 @@ export const REFERENCE_BOOKS: ReferenceBookInfo[] = [
     badgeText: '💊 知識の処方箋 第5弾',
     description: '割合・速さ・図形の早ワザ解法をワンタップで確認しながら、練習問題を赤シート風ふせんで特訓！',
     coverEmoji: '📐',
-    totalFiguresOrItems: 81,
-    availableQuestionsCount: 81,
+    totalFiguresOrItems: 77,
+    availableQuestionsCount: 77,
     status: 'available',
     mode: 'image_mask',
     sessionUnitLabel: '5枚'
@@ -1327,8 +1327,8 @@ export const REFERENCE_BOOKS: ReferenceBookInfo[] = [
     badgeText: '💊 知識の処方箋 第6弾',
     description: '社会・理科・算数・国語の4教科を1冊に凝縮！単元えらびで好きな教科を赤シート風ふせんで徹底暗記！',
     coverEmoji: '📗',
-    totalFiguresOrItems: 217,
-    availableQuestionsCount: 217,
+    totalFiguresOrItems: 216,
+    availableQuestionsCount: 216,
     status: 'available',
     mode: 'image_mask',
     sessionUnitLabel: '5枚'

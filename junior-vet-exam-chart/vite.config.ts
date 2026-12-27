@@ -107,6 +107,12 @@ export default defineConfig({
           if (id.includes('final-challenge-202') || id.includes('final-challenge-pages')) {
             return 'exam-data-yasuda';
           }
+          if (
+            id.includes('pokederu-') ||
+            id.includes('ichimon-itto-all')
+          ) {
+            return 'refbook-data';
+          }
         },
       },
     },

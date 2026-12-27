@@ -194,6 +194,25 @@ describe('知識の処方箋（名作参考書：歴史人物80）UI/UX 結合�
     fireEvent.click(screen.getByTestId('select-refbook-ichimon-itto-all'));
     expect(screen.getByTestId('extra-subject-pill')).toHaveTextContent('📚 全4教科');
 
+    // 別の本（算数）にだけ復習待ちデータを仕込んだ場合、一問一答には混線せず、算数切替時のみ表示される
+    localStorage.setItem(
+      'junior_vet_refbook_srs_pokederu-sansu-hayawaza',
+      JSON.stringify({
+        'sansu-bunsho-1-01': {
+          cardId: 'sansu-bunsho-1-01',
+          stageIndex: 0,
+          nextReviewAt: Date.now() - 60_000,
+          forgetCount: 1,
+          lastReviewedAt: '2026/12/27 12:00:00',
+        },
+      })
+    );
+    fireEvent.click(screen.getByTestId('select-refbook-pokederu-sansu-hayawaza'));
+    expect(screen.getByText(/復習待ち 1枚/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('select-refbook-ichimon-itto-all'));
+    expect(screen.queryByText(/復習待ち/)).not.toBeInTheDocument();
+
     fireEvent.click(screen.getByTestId('start-extra-book-btn'));
     expect(screen.getByTestId('image-mask-study-modal')).toBeInTheDocument();
   });

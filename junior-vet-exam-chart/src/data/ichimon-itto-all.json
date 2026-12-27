@@ -57,7 +57,7 @@
       "category": "main",
       "groupTitle": "📖 国語",
       "badge": "国語",
-      "cardCount": 31
+      "cardCount": 30
     }
   ],
   "cards": [
@@ -8739,9 +8739,9 @@
         {
           "id": "m8",
           "x": 70.12,
-          "y": 63.52,
+          "y": 63.94,
           "w": 12.0,
-          "h": 2.24
+          "h": 1.82
         },
         {
           "id": "m9",
@@ -18302,7 +18302,7 @@
           "x": 70.2,
           "y": 49.7,
           "w": 12.0,
-          "h": 1.7
+          "h": 1.39
         },
         {
           "id": "m13",
@@ -21953,28 +21953,6 @@
           "y": 69.03,
           "w": 7.69,
           "h": 1.7
-        }
-      ]
-    },
-    {
-      "id": "ichimon-kokugo-31",
-      "bookId": "ichimon-itto-all",
-      "sectionId": "kokugo",
-      "sectionTitle": "国語 一問一答",
-      "themeNumber": 31,
-      "title": "国語 第31回",
-      "pageType": "drill",
-      "stars": 2,
-      "bookPage": 234,
-      "imagePath": "/refbooks/ichimon-itto-all/ichimon-kokugo-31.webp",
-      "aspectRatio": 0.7724,
-      "masks": [
-        {
-          "id": "m1",
-          "x": 66.9,
-          "y": 62.12,
-          "w": 17.57,
-          "h": 22.06
         }
       ]
     }
