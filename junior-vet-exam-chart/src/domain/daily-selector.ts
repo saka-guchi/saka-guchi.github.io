@@ -72,11 +72,11 @@ export function selectSmartDailyQuestions(
     .sort((a, b) => b.stat!.lastReviewedAt - a.stat!.lastReviewedAt);
 
   let slot2Added = 0;
-  for (const { q } of slot2Candidates) {
+  for (const { q, stat } of slot2Candidates) {
     if (slot2Added >= maxSlot2 || selected.length >= effectiveTarget) break;
     selected.push(q);
     selectedIds.add(q.id);
-    reasons[q.id] = 'recent_mistake';
+    reasons[q.id] = stat!.examMistakePriority ? 'exam_revenge' : 'recent_mistake';
     slot2Added += 1;
   }
 
@@ -116,8 +116,16 @@ export function selectSmartDailyQuestions(
     }
   }
 
-  // 復習問題ばかり連続しないよう適度にシャッフル（過去問リベンジがある場合は先頭付近に残す）
-  const ordered = shuffleArray(selected);
+  // 過去問リベンジがある場合は先頭付近に配置し、残りをシャッフル。
+  // 復習問題で正解位置を覚えてしまわないよう、複数選択の選択肢も毎回再シャッフルする。
+  const examRevengeList = selected.filter(q => reasons[q.id] === 'exam_revenge');
+  const otherList = selected.filter(q => reasons[q.id] !== 'exam_revenge');
+  const ordered = [...shuffleArray(examRevengeList), ...shuffleArray(otherList)].map(q => {
+    if (q.choices && q.choices.length >= 2 && q.format !== 'ordering') {
+      return { ...q, choices: shuffleArray(q.choices) };
+    }
+    return q;
+  });
   return {
     questions: ordered,
     reasons,

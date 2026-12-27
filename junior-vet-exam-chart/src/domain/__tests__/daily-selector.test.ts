@@ -207,4 +207,36 @@ describe('daily-selector 忘却曲線＆過去問ミス優先出題', () => {
     expect(learnedRes.questions).toHaveLength(5);
     expect(new Set(learnedRes.questions.map(q => q.id)).size).toBe(5);
   });
+
+  it('Important 5: 枠1からあふれた過去問ミスが枠2で拾われた場合もexam_revengeラベルを維持し、過去問リベンジが先頭付近に来る', () => {
+    const pool = Array.from({ length: 12 }, (_, i) => makeQuestion(`ov-${i + 1}`));
+    const statsMap: Record<string, QuestionStat> = {};
+    // 6問の過去問ミス（枠1上限4問を超える）
+    for (let i = 1; i <= 6; i++) {
+      statsMap[`ov-${i}`] = makeStat({
+        questionId: `ov-${i}`,
+        sourceType: 'exam_slot',
+        examMistakePriority: true,
+        recentResults: [false],
+        lastReviewedAt: BASE_TIME - i * 1000,
+        nextReviewAt: BASE_TIME - 1000,
+      });
+    }
+
+    const { questions, reasons } = selectSmartDailyQuestions({
+      pool,
+      statsMap,
+      targetCount: 10,
+      nowMs: BASE_TIME,
+    });
+
+    // 枠2で拾われた過去問ミスも recent_mistake ではなく exam_revenge になっていること
+    for (const q of questions) {
+      if (statsMap[q.id]?.examMistakePriority) {
+        expect(reasons[q.id]).toBe('exam_revenge');
+      }
+    }
+    // 先頭問題が exam_revenge であること
+    expect(reasons[questions[0].id]).toBe('exam_revenge');
+  });
 });

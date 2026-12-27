@@ -444,9 +444,16 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
         }))
       );
     };
+    const handleRetentionStatsUpdate = () => {
+      db.questionStats.toArray().then(stats => {
+        setQuestionStatsList(stats);
+      }).catch(() => {});
+    };
     window.addEventListener('junior-vet-points-updated', handlePointsUpdate);
+    window.addEventListener('memory-retention-updated', handleRetentionStatsUpdate);
     return () => {
       window.removeEventListener('junior-vet-points-updated', handlePointsUpdate);
+      window.removeEventListener('memory-retention-updated', handleRetentionStatsUpdate);
     };
   }, []);
 

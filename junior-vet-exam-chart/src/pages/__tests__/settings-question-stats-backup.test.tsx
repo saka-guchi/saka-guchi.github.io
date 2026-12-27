@@ -110,6 +110,64 @@ describe('SettingsPage questionStats バックアップ・復元・リセット'
     });
   });
 
+  it('Important 1: 既存questionStatsが1件以上ある状態でも旧バックアップJSON復元時にforceRebuildで再構築される', async () => {
+    await db.questionStats.put({
+      questionId: 'already-existing-q',
+      subject: 'rika',
+      skillIds: [],
+      sourceType: 'curriculum',
+      attemptsCount: 1,
+      correctCount: 1,
+      recentResults: [true],
+      consecutiveCorrect: 1,
+      directRecallCount: 1,
+      stabilityDays: 1,
+      lastReviewedAt: Date.now(),
+      nextReviewAt: Date.now() + 10000,
+      forgetCount: 0,
+      examMistakePriority: false,
+    });
+    localStorage.setItem(BACKFILL_FLAG_KEY, '1');
+
+    render(
+      <MemoryRouter>
+        <SettingsPage />
+      </MemoryRouter>
+    );
+
+    const legacyPayload = {
+      app: 'junior-vet-exam-chart',
+      attempts: [
+        {
+          questionId: 'legacy-q-from-backup',
+          skillIds: ['skill-rika-gas-co2'],
+          timestamp: Date.now() - 5000,
+          response: 'choice',
+          isCorrect: true,
+          responseTimeMs: 5000,
+          recallDelayMs: 0,
+          choicesRevealed: false,
+          hintCount: 0,
+          masteryBefore: 0,
+          masteryAfter: 0,
+        },
+      ],
+      masteries: [],
+    };
+
+    const file = new File([JSON.stringify(legacyPayload)], 'legacy2.json', {
+      type: 'application/json',
+    });
+    fireEvent.change(screen.getByTestId('import-history-input'), {
+      target: { files: [file] },
+    });
+
+    await waitFor(async () => {
+      const rebuilt = await db.questionStats.get('legacy-q-from-backup');
+      expect(rebuilt?.attemptsCount).toBe(1);
+    });
+  });
+
   it('学習履歴リセットでquestionStats・バックフィルフラグ・定着度タイムスタンプがすべて削除される', async () => {
     await db.questionStats.put({
       questionId: 'q-to-reset',

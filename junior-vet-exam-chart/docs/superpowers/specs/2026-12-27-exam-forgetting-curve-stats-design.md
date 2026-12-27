@@ -100,8 +100,9 @@ export interface QuestionStat {
 #### (1) 記憶定着率 $R(t)$ の算出
 最終解答からの経過日数 $t = \max\left(0,\ \frac{\text{nowMs} - \text{lastReviewedAt}}{86{,}400{,}000}\right)$、安定度 $S = \max(0.1,\ \text{stabilityDays})$ として：
 
-$$R(t) = \text{round}\left(100 \times e^{-t / S}\right)$$
+$$R(t) = \text{round}\left(B \times e^{-t / S}\right)$$
 
+- 基準値 $B$: 直近解答が正解かつ過去問ミス未克服でない場合は `100`、直近が不正解または `examMistakePriority === true` の場合は `30`（誤答直後に「100% バッチリ定着」と誤表示されるのを防ぐ）。
 - 値域は `0〜100` の整数にクランプする。
 - 未学習（`QuestionStat` が存在しない）場合は `0`。
 
@@ -109,22 +110,22 @@ $$R(t) = \text{round}\left(100 \times e^{-t / S}\right)$$
 安定度ステージ目安: `STABILITY_STEPS_DAYS = [1, 3, 7, 16, 35, 60]`
 
 1. **直接想起で正解（`isCorrect && directRecall`）**:
-   - 現在の `stabilityDays` より大きい最小のステージ値へ昇格（上限 `60` 日）。
-   - ただし `forgetCount >= 2` の場合は、増分を `0.7` 倍に抑制（`prev + (target - prev) * 0.7`）。
+   - 現在の `stabilityDays` より大きい最小のステージ値 `nextStep` へ昇格（上限 `60` 日）。
+   - ただし `forgetCount >= 2` の場合は、増分を `0.7` 倍に抑制（`prev + (nextStep - prev) * 0.7`）し、`prev >= nextStep * 0.85` まで近づいたら `nextStep` へスナップ昇格させる（有限回の連続正解で確実に次段階へ進めるようにする）。
    - `examMistakePriority` を `false` に解除。
 2. **選択肢を見て正解（`isCorrect && !directRecall`）**:
    - 初回（`attemptsCount === 0`）は `1` 日。
    - 2回目以降は `Math.min(prev * 1.2, 16)`（選択肢依存の「分かったつもり」では長期記憶上限を16日に抑える）。
    - `examMistakePriority` を `false` に解除。
 3. **不正解（`!isCorrect`）**:
-   - `stabilityDays = 0.5`（12時間）へリセット。
+   - `stabilityDays = 0.5`（12時間）へリセット、`nextReviewAt = nowMs`（即時復習対象）。
    - `forgetCount += 1`、`consecutiveCorrect = 0`。
    - 獣医師チャレンジ本番（`isExamMode === true`）での不正解なら `examMistakePriority = true` を設定。
 4. **次回復習推奨時刻（`nextReviewAt`）**:
-   - 記憶定着率が **70%** に下がる時刻を算出：
+   - 正解時は記憶定着率が **70%** に下がる時刻を算出：
      $$\text{intervalDays} = S \times (-\ln(0.7)) \approx 0.3567 \times S$$
      $$\text{nextReviewAt} = \text{nowMs} + \text{round}(\text{intervalDays} \times 86{,}400{,}000)$$
-   - 目安: $S=1$日 → 約8.5時間後、$S=3$日 → 約1日後、$S=7$日 → 約2.5日後、$S=16$日 → 約5.7日後、$S=35$日 → 約12.5日後、$S=60$日 → 約21日後。
+   - 不正解時は `nowMs`（即時復習対象）。
 
 #### (3) 単元（スキル）忘却メーターの算出（`memory-retention.ts` 統合）
 - 単元 `skillId` に紐づく学習済み `QuestionStat` の現在の $R(t)$ 平均値（0件の場合は `0`）を `statRetention` とする。

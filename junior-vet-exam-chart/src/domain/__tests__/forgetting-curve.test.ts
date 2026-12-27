@@ -207,6 +207,77 @@ describe('forgetting-curve 指数減衰忘却曲線', () => {
     expect(stat.recentResults).toEqual([false, false, true]);
   });
 
+  it('Critical 1: 不正解直後はR(t)が100%にならず30%以下かつnextReviewAtが即時(nowMs)になる', () => {
+    const wrong = updateQuestionStat(null, {
+      questionId: 'q-wrong-now',
+      subject: 'rika',
+      skillIds: ['skill-rika-gas-co2'],
+      sourceType: 'curriculum',
+      isCorrect: false,
+      directRecall: false,
+      nowMs: BASE_TIME,
+    });
+    expect(calculateRetention(wrong, BASE_TIME)).toBeLessThanOrEqual(30);
+    expect(wrong.nextReviewAt).toBe(BASE_TIME);
+  });
+
+  it('Critical 2: forgetCount >= 2 でも有限回(3回以内)の連続直接想起正解で次段階(1日→3日)へ確実に昇格する', () => {
+    let stat = updateQuestionStat(null, {
+      questionId: 'q-zeno',
+      subject: 'sansu',
+      skillIds: [],
+      sourceType: 'curriculum',
+      isCorrect: false,
+      directRecall: false,
+      nowMs: BASE_TIME,
+    });
+    stat = updateQuestionStat(stat, {
+      questionId: 'q-zeno',
+      subject: 'sansu',
+      skillIds: [],
+      sourceType: 'curriculum',
+      isCorrect: false,
+      directRecall: false,
+      nowMs: BASE_TIME + 1000,
+    });
+    expect(stat.forgetCount).toBe(2);
+
+    // 2回連続直接想起正解で 0.5 -> 0.85 -> 1.0 に確実に到達
+    stat = updateQuestionStat(stat, {
+      questionId: 'q-zeno',
+      subject: 'sansu',
+      skillIds: [],
+      sourceType: 'curriculum',
+      isCorrect: true,
+      directRecall: true,
+      nowMs: BASE_TIME + DAY_MS,
+    });
+    stat = updateQuestionStat(stat, {
+      questionId: 'q-zeno',
+      subject: 'sansu',
+      skillIds: [],
+      sourceType: 'curriculum',
+      isCorrect: true,
+      directRecall: true,
+      nowMs: BASE_TIME + 2 * DAY_MS,
+    });
+    expect(stat.stabilityDays).toBeGreaterThanOrEqual(1);
+
+    // さらに最大3回連続直接想起正解で 3日ステージへ確実に昇格
+    for (let i = 0; i < 3; i++) {
+      stat = updateQuestionStat(stat, {
+        questionId: 'q-zeno',
+        subject: 'sansu',
+        skillIds: [],
+        sourceType: 'curriculum',
+        isCorrect: true,
+        directRecall: true,
+        nowMs: BASE_TIME + (3 + i) * DAY_MS,
+      });
+    }
+    expect(stat.stabilityDays).toBeGreaterThanOrEqual(3);
+  });
+
   it('getRetentionStatusMeta: 定着度に応じた児童向けポジティブラベルを返す', () => {
     expect(getRetentionStatusMeta(80).label).toBe('✨ バッチリ定着');
     expect(getRetentionStatusMeta(60).label).toBe('🌱 そろそろ復習チャンス！');

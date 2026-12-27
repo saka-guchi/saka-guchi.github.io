@@ -102,4 +102,35 @@ describe('QuestionStatsPanel 保護者カルテ問題別正答率＆弱点ラン
     expect(screen.getAllByTestId(/^qstats-row-/)).toHaveLength(1);
     expect(screen.getByText('計算のきまり')).toBeInTheDocument();
   });
+
+  it('Important 2: ALL_CURRICULUM_QUESTIONSに存在しないIDでは「この問題を特訓」ボタンを表示しない', () => {
+    const onInspectQuestion = vi.fn();
+    render(
+      <QuestionStatsPanel
+        stats={[
+          {
+            questionId: 'non-existent-legacy-id',
+            subject: 'rika',
+            skillIds: [],
+            sourceType: 'curriculum',
+            label: '未登録問題',
+            attemptsCount: 1,
+            correctCount: 0,
+            recentResults: [false],
+            consecutiveCorrect: 0,
+            directRecallCount: 0,
+            stabilityDays: 0.5,
+            lastReviewedAt: BASE_TIME,
+            nextReviewAt: BASE_TIME,
+            forgetCount: 1,
+            examMistakePriority: false,
+          },
+        ]}
+        onInspectQuestion={onInspectQuestion}
+        nowMs={BASE_TIME}
+      />
+    );
+
+    expect(screen.queryByTestId('qstats-inspect-non-existent-legacy-id')).toBeNull();
+  });
 });

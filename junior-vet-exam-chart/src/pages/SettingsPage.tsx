@@ -141,7 +141,7 @@ export const SettingsPage: React.FC = () => {
         localStorage.setItem(BACKFILL_FLAG_KEY, '1');
       } else {
         localStorage.removeItem(BACKFILL_FLAG_KEY);
-        await backfillQuestionStatsIfNeeded();
+        await backfillQuestionStatsIfNeeded({ forceRebuild: true });
       }
       await refreshQuestionStatsCache();
 

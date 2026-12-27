@@ -191,11 +191,15 @@ export async function recordRefBookQuestionStat(params: {
 }
 
 /**
- * 既存の attempts / finalChallengeResults から questionStats を1度だけ自動構築する（冪等）
+ * 既存の attempts / finalChallengeResults から questionStats を自動構築する（通常時は冪等、forceRebuild指定時は再構築）
  */
-export async function backfillQuestionStatsIfNeeded(): Promise<number> {
+export async function backfillQuestionStatsIfNeeded(options?: {
+  forceRebuild?: boolean;
+}): Promise<number> {
+  const forceRebuild = Boolean(options?.forceRebuild);
   try {
     if (
+      !forceRebuild &&
       typeof window !== 'undefined' &&
       window.localStorage &&
       localStorage.getItem(BACKFILL_FLAG_KEY) === '1'
@@ -211,20 +215,34 @@ export async function backfillQuestionStatsIfNeeded(): Promise<number> {
     ]);
 
     const workMap = new Map<string, QuestionStat>();
-    for (const s of existingStats) {
-      workMap.set(s.questionId, s);
-    }
-
-    // 既に統計が存在する場合は二重計上を防ぐため既存優先でキャッシュ同期のみ
-    if (existingStats.length > 0) {
-      if (typeof window !== 'undefined' && window.localStorage) {
-        localStorage.setItem(BACKFILL_FLAG_KEY, '1');
-      }
-      statsCache.clear();
+    if (forceRebuild) {
+      // forceRebuild 時は refbook のみ保持し、curriculum / exam_slot を履歴から完全再構築する
+      const nonRefbookIds: string[] = [];
       for (const s of existingStats) {
-        statsCache.set(s.questionId, s);
+        if (s.sourceType === 'refbook') {
+          workMap.set(s.questionId, s);
+        } else {
+          nonRefbookIds.push(s.questionId);
+        }
       }
-      return 0;
+      if (nonRefbookIds.length > 0) {
+        await db.questionStats.bulkDelete(nonRefbookIds);
+      }
+    } else {
+      for (const s of existingStats) {
+        workMap.set(s.questionId, s);
+      }
+      // 既に統計が存在する場合は二重計上を防ぐため既存優先でキャッシュ同期のみ
+      if (existingStats.length > 0) {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          localStorage.setItem(BACKFILL_FLAG_KEY, '1');
+        }
+        statsCache.clear();
+        for (const s of existingStats) {
+          statsCache.set(s.questionId, s);
+        }
+        return 0;
+      }
     }
 
     type ReplayEvent =

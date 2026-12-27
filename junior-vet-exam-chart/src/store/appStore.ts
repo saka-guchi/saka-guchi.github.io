@@ -5,7 +5,6 @@ import { ALL_CURRICULUM_QUESTIONS } from '../data/curriculum';
 import { ALL_PROGRESS_SKILLS } from '../data/all-skills';
 import { THEME_ENHANCEMENTS, resolveSkillId } from '../data/vet-curriculum-enhancement';
 import { promoteSkillStage } from '../utils/mastery-helper';
-import { boostMemoryRetention } from '../utils/memory-retention';
 import { selectSmartDailyQuestions } from '../domain/daily-selector';
 import { getQuestionStatsMapCache, recordQuestionStat } from '../utils/question-stats-store';
 
@@ -287,10 +286,6 @@ export const useAppStore = create<AppState>((set, get) => ({
       }
 
       if (isCorrect) {
-        if (targetSkillId) {
-          boostMemoryRetention(targetSkillId, directRecall ? 30 : 20);
-        }
-
         if (state.currentFocusSkillId && !promotedSkillInfo) {
           const skill = ALL_PROGRESS_SKILLS.find(s => s.id === state.currentFocusSkillId);
           const skillTitle = skill?.title || currentQ?.skillTitle || '重点単元';

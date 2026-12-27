@@ -207,7 +207,7 @@ export const QuestionStatsPanel: React.FC<QuestionStatsPanelProps> = ({
             const retMeta = getRetentionStatusMeta(retention);
             const subMeta = SUBJECT_META[stat.subject] || SUBJECT_META.rika;
             const refBookId = stat.sourceType === 'refbook' ? extractRefBookId(stat.questionId) : null;
-            const canInspect = stat.sourceType !== 'refbook' && (curriculumIdSet.has(stat.questionId) || Boolean(onInspectQuestion));
+            const canInspect = stat.sourceType !== 'refbook' && curriculumIdSet.has(stat.questionId);
 
             return (
               <div

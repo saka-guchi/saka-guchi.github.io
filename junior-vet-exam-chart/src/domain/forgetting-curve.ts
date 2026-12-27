@@ -53,13 +53,24 @@ export function calculateDecayedValue(
 
 /**
  * 現在の推定記憶定着率 R(t)（0〜100%）を算出する
+ * 直近が不正解または過去問本番ミス未克服の場合は基準値を 30% とし、
+ * 誤答直後に「100%（バッチリ定着）」と表示されるのを防ぐ
  */
 export function calculateRetention(
-  stat: Pick<QuestionStat, 'stabilityDays' | 'lastReviewedAt'> | null | undefined,
+  stat:
+    | (Pick<QuestionStat, 'stabilityDays' | 'lastReviewedAt'> &
+        Partial<Pick<QuestionStat, 'recentResults' | 'examMistakePriority'>>)
+    | null
+    | undefined,
   nowMs: number = Date.now()
 ): number {
   if (!stat) return 0;
-  return calculateDecayedValue(100, stat.lastReviewedAt, stat.stabilityDays, nowMs);
+  const lastWasWrong =
+    Array.isArray(stat.recentResults) &&
+    stat.recentResults.length > 0 &&
+    stat.recentResults[stat.recentResults.length - 1] === false;
+  const baseValue = lastWasWrong || stat.examMistakePriority ? 30 : 100;
+  return calculateDecayedValue(baseValue, stat.lastReviewedAt, stat.stabilityDays, nowMs);
 }
 
 /**
@@ -124,7 +135,12 @@ export function updateQuestionStat(
           STABILITY_STEPS_DAYS.find(step => step > prevStability + 1e-6) ??
           STABILITY_STEPS_DAYS[STABILITY_STEPS_DAYS.length - 1];
         if (prevForgetCount >= 2 && nextStep > prevStability) {
-          stabilityDays = prevStability + (nextStep - prevStability) * 0.7;
+          // 漸近して次段階へ進めなくなるのを防ぐため、85%以上まで近づいたら次段階へスナップ昇格する
+          if (prevStability >= nextStep * 0.85) {
+            stabilityDays = nextStep;
+          } else {
+            stabilityDays = prevStability + (nextStep - prevStability) * 0.7;
+          }
         } else {
           stabilityDays = nextStep;
         }
@@ -140,7 +156,10 @@ export function updateQuestionStat(
     }
   }
 
-  const nextReviewAt = calculateNextReviewAt(nowMs, stabilityDays);
+  // 不正解直後は即時復習対象（nowMs）、正解時は R(t)=70% 到達時刻
+  const nextReviewAt = input.isCorrect
+    ? calculateNextReviewAt(nowMs, stabilityDays)
+    : nowMs;
 
   return {
     questionId: input.questionId,
