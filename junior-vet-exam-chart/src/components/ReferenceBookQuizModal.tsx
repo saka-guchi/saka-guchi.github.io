@@ -102,7 +102,7 @@ export const ReferenceBookQuizModal: React.FC<Props> = ({ bookId, onClose, onUpd
       bookId,
       itemId: currentFigure.id,
       subject: 'shakai',
-      label: `${currentFigure.era} ${currentFigure.name}`,
+      label: `${currentFigure.period} ${currentFigure.name}`,
       isCorrect,
       directRecall: isCorrect && !showKeywordHint,
     }).catch(() => {});
