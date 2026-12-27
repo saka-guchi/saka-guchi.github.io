@@ -67,4 +67,38 @@ describe('ImageMaskStudyModal', () => {
     fireEvent.click(screen.getByTestId('pick-section-pinpoint-graph'));
     expect(screen.getByTestId('current-card-title').textContent).toContain('グラフ');
   });
+
+  it('一問一答 全科で4教科の単元グループが表示され、理科セクションへ切り替えできる', () => {
+    render(<ImageMaskStudyModal bookId="ichimon-itto-all" onClose={vi.fn()} />);
+
+    expect(screen.queryByTestId('toggle-guide-btn')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('toggle-section-picker-btn'));
+    expect(screen.getByText('🗾 社会')).toBeInTheDocument();
+    expect(screen.getByText('🧪 理科')).toBeInTheDocument();
+    expect(screen.getByText('📐 算数')).toBeInTheDocument();
+    expect(screen.getByText('📖 国語')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('pick-section-rika-mono'));
+    expect(screen.getByTestId('current-card-title').textContent).toContain('理科①');
+  });
+
+  it('ポケでる算数で早ワザ解法トグルが動作し、次のカード遷移時に自動リセットされる', () => {
+    render(<ImageMaskStudyModal bookId="pokederu-sansu-hayawaza" onClose={vi.fn()} />);
+
+    const guideBtn = screen.getByTestId('toggle-guide-btn');
+    expect(guideBtn).toHaveTextContent('早ワザ解法を見る');
+    expect(screen.getByTestId('mask-box-m1')).toBeInTheDocument();
+
+    // 解法表示へ切り替え（マスクが消え、解法画像へ切り替わる）
+    fireEvent.click(guideBtn);
+    expect(guideBtn).toHaveTextContent('練習問題にもどる');
+    expect(screen.queryByTestId('mask-box-m1')).not.toBeInTheDocument();
+    expect(screen.getByTestId('guide-mode-banner')).toBeInTheDocument();
+
+    // 評価して次のカードへ進むと自動で練習問題表示に戻る
+    fireEvent.click(screen.getByTestId('rate-good-btn'));
+    expect(screen.getByTestId('toggle-guide-btn')).toHaveTextContent('早ワザ解法を見る');
+    expect(screen.getByTestId('mask-box-m1')).toBeInTheDocument();
+  });
 });

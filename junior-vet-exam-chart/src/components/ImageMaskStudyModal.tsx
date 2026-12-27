@@ -4,8 +4,10 @@ import { PauseConfirmModal } from './PauseConfirmModal';
 import {
   POKEDERU_SHAKAI_DATA,
   ImageMaskCard,
+  ImageMaskSection,
   resolveRefBookAssetUrl,
 } from '../data/pokederu-shakai-seiji';
+import { getImageMaskBook } from '../data/refbooks-registry';
 import { REFERENCE_BOOKS } from '../data/extra-history-80';
 import {
   getRefBookProgress,
@@ -40,7 +42,10 @@ const PAGE_TYPE_BADGE: Record<ImageMaskCard['pageType'], { label: string; emoji:
 export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate }) => {
   useBodyScrollLock();
 
-  const bookData = POKEDERU_SHAKAI_DATA;
+  const bookData = useMemo(
+    () => getImageMaskBook(bookId) ?? POKEDERU_SHAKAI_DATA,
+    [bookId]
+  );
   const bookInfo = useMemo(
     () => REFERENCE_BOOKS.find(b => b.id === bookId) || REFERENCE_BOOKS[1],
     [bookId]
@@ -94,9 +99,29 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
   const [currentIndex, setCurrentIndex] = useState(initialPaused?.currentIndex ?? 0);
   const [goodCount, setGoodCount] = useState(initialPaused?.goodCount ?? 0);
   const [revealedIds, setRevealedIds] = useState<Set<string>>(() => new Set());
+  const [showGuide, setShowGuide] = useState(false);
   const [zoomScale, setZoomScale] = useState<number>(1);
   const [isFinished, setIsFinished] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
+
+  const sectionGroups = useMemo(() => {
+    const groups: { title: string; isPinpoint: boolean; sections: ImageMaskSection[] }[] = [];
+    const mainCount = bookData.sections.filter(s => s.category === 'main').length;
+    for (const sec of bookData.sections) {
+      const title =
+        sec.groupTitle ??
+        (sec.category === 'main'
+          ? `📘 重要ポイント攻略編（全${mainCount}単元）`
+          : '🎯 ピンポイント攻略編・クロスワード');
+      let group = groups.find(g => g.title === title);
+      if (!group) {
+        group = { title, isPinpoint: sec.category === 'pinpoint', sections: [] };
+        groups.push(group);
+      }
+      group.sections.push(sec);
+    }
+    return groups;
+  }, [bookData.sections]);
 
   const currentCard = sessionCards[currentIndex];
   const progress = getRefBookProgress(bookId);
@@ -160,6 +185,7 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
     if (currentIndex + 1 < sessionCards.length) {
       setCurrentIndex(i => i + 1);
       setRevealedIds(new Set());
+      setShowGuide(false);
       setZoomScale(1);
     } else {
       try {
@@ -190,6 +216,7 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
     setCurrentIndex(0);
     setGoodCount(0);
     setRevealedIds(new Set());
+    setShowGuide(false);
     setZoomScale(1);
     setIsFinished(false);
     setSessionKey(k => k + 1);
@@ -259,12 +286,11 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
               </button>
             </div>
 
-            <div className={styles.sectionGroup}>
-              <h5 className={styles.sectionGroupTitle}>📘 重要ポイント攻略編（全7単元）</h5>
-              <div className={styles.sectionGrid}>
-                {bookData.sections
-                  .filter(s => s.category === 'main')
-                  .map(sec => {
+            {sectionGroups.map(group => (
+              <div key={group.title} className={styles.sectionGroup}>
+                <h5 className={styles.sectionGroupTitle}>{group.title}</h5>
+                <div className={styles.sectionGrid}>
+                  {group.sections.map(sec => {
                     const secCards = bookData.cards.filter(c => c.sectionId === sec.id);
                     const masteredInSec = secCards.filter(c =>
                       progress.masteredIds.includes(c.id)
@@ -280,7 +306,13 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
                         data-testid={`pick-section-${sec.id}`}
                       >
                         <div className={styles.sectionCardTop}>
-                          <span className={styles.sectionBadge}>{sec.badge}</span>
+                          <span
+                            className={
+                              group.isPinpoint ? styles.sectionBadgePinpoint : styles.sectionBadge
+                            }
+                          >
+                            {sec.badge}
+                          </span>
                           <span className={styles.sectionProgress}>
                             {masteredInSec}/{sec.cardCount}枚
                           </span>
@@ -289,41 +321,9 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
                       </button>
                     );
                   })}
+                </div>
               </div>
-            </div>
-
-            <div className={styles.sectionGroup}>
-              <h5 className={styles.sectionGroupTitle}>🎯 ピンポイント攻略編・クロスワード</h5>
-              <div className={styles.sectionGrid}>
-                {bookData.sections
-                  .filter(s => s.category === 'pinpoint')
-                  .map(sec => {
-                    const secCards = bookData.cards.filter(c => c.sectionId === sec.id);
-                    const masteredInSec = secCards.filter(c =>
-                      progress.masteredIds.includes(c.id)
-                    ).length;
-                    return (
-                      <button
-                        key={sec.id}
-                        type="button"
-                        className={`${styles.sectionCardBtn} ${
-                          selectedSectionId === sec.id ? styles.sectionBtnActive : ''
-                        }`}
-                        onClick={() => startNewSession(sec.id)}
-                        data-testid={`pick-section-${sec.id}`}
-                      >
-                        <div className={styles.sectionCardTop}>
-                          <span className={styles.sectionBadgePinpoint}>{sec.badge}</span>
-                          <span className={styles.sectionProgress}>
-                            {masteredInSec}/{sec.cardCount}枚
-                          </span>
-                        </div>
-                        <div className={styles.sectionCardTitle}>{sec.title}</div>
-                      </button>
-                    );
-                  })}
-              </div>
-            </div>
+            ))}
           </div>
         ) : !isFinished && currentCard ? (
           <div className={styles.body}>
@@ -360,28 +360,53 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
               </div>
             </div>
 
-            {/* ツールバー（ぜんぶ隠す / ぜんぶ見る / 拡大） */}
+            {/* ツールバー（早ワザ解法トグル / ぜんぶ隠す / ぜんぶ見る / 拡大） */}
             <div className={styles.toolbar}>
-              <span className={styles.maskCounter} data-testid="mask-counter">
-                🟥 かくし中: <strong>{hiddenMasksCount}</strong> / {totalMasks} か所
-              </span>
+              {showGuide && currentCard.guideImagePath ? (
+                <span className={styles.guideModeBanner} data-testid="guide-mode-banner">
+                  💡 早ワザ解法を表示中
+                </span>
+              ) : (
+                <span className={styles.maskCounter} data-testid="mask-counter">
+                  🟥 かくし中: <strong>{hiddenMasksCount}</strong> / {totalMasks} か所
+                </span>
+              )}
               <div className={styles.toolbarActions}>
-                <button
-                  type="button"
-                  className={styles.toolBtn}
-                  onClick={handleHideAll}
-                  data-testid="hide-all-masks-btn"
-                >
-                  🙈 ぜんぶ隠す
-                </button>
-                <button
-                  type="button"
-                  className={styles.toolBtn}
-                  onClick={handleRevealAll}
-                  data-testid="reveal-all-masks-btn"
-                >
-                  👀 ぜんぶ見る
-                </button>
+                {currentCard.guideImagePath && (
+                  <button
+                    type="button"
+                    className={`${styles.toolBtn} ${styles.guideToggleBtn} ${
+                      showGuide ? styles.guideToggleBtnActive : ''
+                    }`}
+                    onClick={() => {
+                      sound.playPop();
+                      setShowGuide(v => !v);
+                    }}
+                    data-testid="toggle-guide-btn"
+                  >
+                    {showGuide ? '✏️ 練習問題にもどる' : '💡 早ワザ解法を見る'}
+                  </button>
+                )}
+                {!showGuide && (
+                  <>
+                    <button
+                      type="button"
+                      className={styles.toolBtn}
+                      onClick={handleHideAll}
+                      data-testid="hide-all-masks-btn"
+                    >
+                      🙈 ぜんぶ隠す
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.toolBtn}
+                      onClick={handleRevealAll}
+                      data-testid="reveal-all-masks-btn"
+                    >
+                      👀 ぜんぶ見る
+                    </button>
+                  </>
+                )}
                 <button
                   type="button"
                   className={styles.toolBtn}
@@ -407,31 +432,40 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
                   style={{ aspectRatio: `${currentCard.aspectRatio}` }}
                 >
                   <img
-                    src={resolveRefBookAssetUrl(currentCard.imagePath)}
-                    alt={currentCard.title}
+                    src={resolveRefBookAssetUrl(
+                      showGuide && currentCard.guideImagePath
+                        ? currentCard.guideImagePath
+                        : currentCard.imagePath
+                    )}
+                    alt={
+                      showGuide && currentCard.guideImagePath
+                        ? `${currentCard.title}（早ワザ解法）`
+                        : currentCard.title
+                    }
                     className={styles.pageImage}
                     draggable={false}
                   />
-                  {currentCard.masks.map(mask => {
-                    const isRevealed = revealedIds.has(mask.id);
-                    return (
-                      <button
-                        key={mask.id}
-                        type="button"
-                        className={`${styles.maskBox} ${isRevealed ? styles.maskRevealed : ''}`}
-                        style={{
-                          left: `${mask.x}%`,
-                          top: `${mask.y}%`,
-                          width: `${mask.w}%`,
-                          height: `${mask.h}%`,
-                        }}
-                        onClick={() => toggleMask(mask.id)}
-                        aria-label={isRevealed ? '答えをもう一度隠す' : 'タップして答えを見る'}
-                        aria-pressed={isRevealed}
-                        data-testid={`mask-box-${mask.id}`}
-                      />
-                    );
-                  })}
+                  {!showGuide &&
+                    currentCard.masks.map(mask => {
+                      const isRevealed = revealedIds.has(mask.id);
+                      return (
+                        <button
+                          key={mask.id}
+                          type="button"
+                          className={`${styles.maskBox} ${isRevealed ? styles.maskRevealed : ''}`}
+                          style={{
+                            left: `${mask.x}%`,
+                            top: `${mask.y}%`,
+                            width: `${mask.w}%`,
+                            height: `${mask.h}%`,
+                          }}
+                          onClick={() => toggleMask(mask.id)}
+                          aria-label={isRevealed ? '答えをもう一度隠す' : 'タップして答えを見る'}
+                          aria-pressed={isRevealed}
+                          data-testid={`mask-box-${mask.id}`}
+                        />
+                      );
+                    })}
                 </div>
               </div>
             </div>

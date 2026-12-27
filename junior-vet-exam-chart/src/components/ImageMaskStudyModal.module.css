@@ -214,6 +214,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-wrap: wrap;
 }
 
 .toolBtn {
@@ -225,10 +226,44 @@
   padding: 5px 10px;
   border-radius: 8px;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .toolBtn:hover {
   background: #e2e8f0;
+}
+
+.guideToggleBtn {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+.guideToggleBtn:hover {
+  background: #fde68a;
+}
+
+.guideToggleBtnActive {
+  background: #2563eb;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.guideToggleBtnActive:hover {
+  background: #1d4ed8;
+}
+
+.guideModeBanner {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #92400e;
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+  padding: 3px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .viewerScrollArea {
