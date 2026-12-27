@@ -32,6 +32,7 @@ export const StudyPage: React.FC = () => {
   const {
     settings,
     currentSessionQuestions,
+    currentSessionReasons,
     currentIndex,
     recallPhase,
     hintLevel,
@@ -293,6 +294,41 @@ export const StudyPage: React.FC = () => {
                   <span>✅ 模範解答原本を見る</span>
                 </button>
               )}
+            </div>
+          )}
+
+          {currentQ && currentSessionReasons[currentQ.id] && currentSessionReasons[currentQ.id] !== 'new_balanced' && (
+            <div style={{ marginBottom: '10px' }} data-testid="study-reason-badge">
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '4px 12px',
+                  borderRadius: '999px',
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  background:
+                    currentSessionReasons[currentQ.id] === 'exam_revenge'
+                      ? '#fef3c7'
+                      : currentSessionReasons[currentQ.id] === 'review_due'
+                        ? '#ecfdf5'
+                        : '#fff7ed',
+                  color:
+                    currentSessionReasons[currentQ.id] === 'exam_revenge'
+                      ? '#b45309'
+                      : currentSessionReasons[currentQ.id] === 'review_due'
+                        ? '#047857'
+                        : '#c2410c',
+                  border: '1px solid currentColor',
+                }}
+              >
+                {currentSessionReasons[currentQ.id] === 'exam_revenge'
+                  ? '🏆 過去問リベンジ！'
+                  : currentSessionReasons[currentQ.id] === 'review_due'
+                    ? '🔁 復習チャンス！'
+                    : '🔥 もういちどチャレンジ！'}
+              </span>
             </div>
           )}
 

@@ -212,6 +212,32 @@ export interface ReviewSchedule {
   forgetCount: number;
 }
 
+export type QuestionSourceType = 'curriculum' | 'exam_slot' | 'refbook';
+
+export type DailyQuestionReason =
+  | 'exam_revenge'
+  | 'review_due'
+  | 'recent_mistake'
+  | 'new_balanced';
+
+export interface QuestionStat {
+  questionId: string;           // 主キー（Canonical ID）
+  subject: Subject;             // 'rika' | 'sansu' | 'shakai' | 'kokugo'
+  skillIds: string[];           // 紐づく単元ID
+  sourceType: QuestionSourceType;
+  label?: string;               // 保護者カルテ表示用の短縮タイトル/出典
+  attemptsCount: number;        // 累計解答回数
+  correctCount: number;         // 累計正解回数
+  recentResults: boolean[];     // 直近最大5回の正誤（末尾が最新）
+  consecutiveCorrect: number;   // 現在の連続正解数
+  directRecallCount: number;    // 選択肢前の直接想起での正解回数
+  stabilityDays: number;        // 記憶の安定度 S（日数）
+  lastReviewedAt: number;       // 最終解答時刻（Unix ms）
+  nextReviewAt: number;         // 次回復習推奨時刻（Unix ms: R(t)=70%到達時刻）
+  forgetCount: number;          // 不正解（忘却）累計回数
+  examMistakePriority: boolean; // 獣医師チャレンジ本番での誤答フラグ（再正解でfalse）
+}
+
 export type ErrorType =
   | 'knowledge_gap'
   | 'term_confusion'

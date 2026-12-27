@@ -11,6 +11,7 @@ import {
 import { getSubjectJaName } from '../utils/source-helper';
 import { EXAM_SLOT_SKILL_MAP } from './exam-slot-skill-map';
 import { THEME_ENHANCEMENTS } from './vet-curriculum-enhancement';
+import { toPastExamQuestionId } from '../domain/question-id';
 
 /**
  * Fisher-Yates アルゴリズムによる安全な配列シャッフル
@@ -115,13 +116,16 @@ export function convertSlotToSampleQuestion(
     reasoning: `過去問の実戦類題を繰り返し解いて、入試本番で確実に得点できる力を養いましょう！`,
   };
 
+  const mappedSkillId = EXAM_SLOT_SKILL_MAP[slot.id];
+
   return {
-    id: `past-exam-${year}-${subject}-${slot.id}`,
+    id: toPastExamQuestionId(year, subject, slot.id),
     subject,
     format,
     prompt: slot.stage2Prompt || slot.label,
     category: section.title,
     skillTitle: section.title,
+    skillId: mappedSkillId,
     source: sourceLabel,
     originalScan: {
       year,

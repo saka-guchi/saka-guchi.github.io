@@ -1,12 +1,12 @@
 import { create } from 'zustand';
-import type { Settings, Subject } from '../types';
+import type { DailyQuestionReason, Settings, Subject } from '../types';
 import { SAMPLE_QUESTIONS, type SampleQuestion } from '../data/sample-data';
 import { ALL_CURRICULUM_QUESTIONS } from '../data/curriculum';
 import { ALL_PROGRESS_SKILLS } from '../data/all-skills';
 import { THEME_ENHANCEMENTS, resolveSkillId } from '../data/vet-curriculum-enhancement';
 import { promoteSkillStage } from '../utils/mastery-helper';
-import { boostMemoryRetention } from '../utils/memory-retention';
-import { selectBalancedDailyExamQuestions } from '../data/past-exam-questions';
+import { selectSmartDailyQuestions } from '../domain/daily-selector';
+import { getQuestionStatsMapCache, recordQuestionStat } from '../utils/question-stats-store';
 
 export interface SessionAnswerRecord {
   question: SampleQuestion;
@@ -31,6 +31,7 @@ interface AppState {
 
   // 現在の学習セッション
   currentSessionQuestions: SampleQuestion[];
+  currentSessionReasons: Record<string, DailyQuestionReason>;
   currentIndex: number;
   recallPhase: boolean; // 思い出すフェーズ中か
   hintLevel: 0 | 1 | 2;
@@ -90,6 +91,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
 
   currentSessionQuestions: [],
+  currentSessionReasons: {},
   currentIndex: 0,
   recallPhase: true,
   hintLevel: 0,
@@ -115,12 +117,18 @@ export const useAppStore = create<AppState>((set, get) => ({
       }
     }
     const count = get().settings.dailyQuestionCount;
-    const questions = selectBalancedDailyExamQuestions(pool, count);
+    const statsMap = getQuestionStatsMapCache();
+    const { questions, reasons } = selectSmartDailyQuestions({
+      pool,
+      statsMap,
+      targetCount: count,
+    });
 
     set({
       currentFocusSkillId: null,
       promotedSkillInfo: null,
       currentSessionQuestions: questions,
+      currentSessionReasons: reasons,
       currentIndex: 0,
       recallPhase: true,
       hintLevel: 0,
@@ -186,6 +194,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       currentFocusSkillId: skillId,
       promotedSkillInfo: null,
       currentSessionQuestions: focusQuestions,
+      currentSessionReasons: {},
       currentIndex: 0,
       recallPhase: true,
       hintLevel: 0,
@@ -206,6 +215,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       currentFocusSkillId: question.skillId || null,
       promotedSkillInfo: null,
       currentSessionQuestions: [question],
+      currentSessionReasons: {},
       currentIndex: 0,
       recallPhase: false, // 保護者等の確認時は最初から選択肢を表示してスムーズに確認可能
       hintLevel: 0,
@@ -256,12 +266,26 @@ export const useAppStore = create<AppState>((set, get) => ({
       newResults[state.currentIndex] = newRecord;
 
       let promotedSkillInfo = state.promotedSkillInfo;
-      if (isCorrect) {
-        const targetSkillId = state.currentFocusSkillId || currentQ?.skillId;
-        if (targetSkillId) {
-          boostMemoryRetention(targetSkillId, directRecall ? 30 : 20);
-        }
+      const targetSkillId = state.currentFocusSkillId || currentQ?.skillId;
 
+      if (currentQ) {
+        // 問題単位の正答率・忘却曲線を記録（非同期でIndexedDB＋キャッシュへ即時反映）
+        const skillIds = targetSkillId ? [targetSkillId] : [];
+        recordQuestionStat({
+          questionId: currentQ.id,
+          subject: currentQ.subject,
+          skillIds,
+          sourceType: currentQ.id.startsWith('past-exam-') ? 'exam_slot' : 'curriculum',
+          label: currentQ.source
+            ? `${currentQ.source} ${currentQ.category || ''}`.trim()
+            : currentQ.skillTitle || currentQ.category,
+          isCorrect,
+          directRecall,
+          isExamMode: false,
+        }).catch(() => {});
+      }
+
+      if (isCorrect) {
         if (state.currentFocusSkillId && !promotedSkillInfo) {
           const skill = ALL_PROGRESS_SKILLS.find(s => s.id === state.currentFocusSkillId);
           const skillTitle = skill?.title || currentQ?.skillTitle || '重点単元';
@@ -326,6 +350,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   resetSession: () => {
     set({
       currentSessionQuestions: [],
+      currentSessionReasons: {},
       currentIndex: 0,
       recallPhase: true,
       hintLevel: 0,

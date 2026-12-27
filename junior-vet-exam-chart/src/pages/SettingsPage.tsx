@@ -6,6 +6,11 @@ import { APP_VERSION, BUILD_TIMESTAMP, clearCacheAndReload } from '../version';
 import { checkForAppUpdate, applyAppUpdate, type UpdateCheckResult } from '../utils/version-checker';
 import { clearAllMentalCareData } from '../utils/mental-care';
 import { getDaysUntilExam } from '../utils/countdown-helper';
+import {
+  BACKFILL_FLAG_KEY,
+  backfillQuestionStatsIfNeeded,
+  refreshQuestionStatsCache,
+} from '../utils/question-stats-store';
 import styles from './SettingsPage.module.css';
 
 export const SettingsPage: React.FC = () => {
@@ -34,6 +39,7 @@ export const SettingsPage: React.FC = () => {
       const reviewSchedules = await db.reviewSchedules.toArray();
       const dailySessions = await db.dailySessions.toArray();
       const finalChallengeResults = await db.finalChallengeResults.toArray();
+      const questionStats = await db.questionStats.toArray();
 
       // localStorage内の記憶定着メーター・動物スタンプ・設定もバックアップ
       const localData: Record<string, string> = {};
@@ -54,6 +60,7 @@ export const SettingsPage: React.FC = () => {
         reviewSchedules,
         dailySessions,
         finalChallengeResults,
+        questionStats,
         localData,
       };
 
@@ -128,6 +135,16 @@ export const SettingsPage: React.FC = () => {
         }
       }
 
+      // 問題別統計・忘却曲線（questionStats）の復元（旧バックアップJSON互換あり）
+      if (Array.isArray(data.questionStats) && data.questionStats.length > 0) {
+        await db.questionStats.bulkPut(data.questionStats);
+        localStorage.setItem(BACKFILL_FLAG_KEY, '1');
+      } else {
+        localStorage.removeItem(BACKFILL_FLAG_KEY);
+        await backfillQuestionStatsIfNeeded({ forceRebuild: true });
+      }
+      await refreshQuestionStatsCache();
+
       setBackupStatus(
         `🎉 復元が完了しました！（解答記録: ${restoredAttempts}件, 習得度: ${restoredMasteries}テーマ）`
       );
@@ -160,16 +177,24 @@ export const SettingsPage: React.FC = () => {
       await db.reviewSchedules.clear();
       await db.dailySessions.clear();
       await db.finalChallengeResults.clear();
+      await db.questionStats.clear();
 
-      // localStorage内のカルテ記憶メーター・動物スタンプもリセット
+      // localStorage内のカルテ記憶メーター・タイムスタンプ・バックフィルフラグ・動物スタンプもリセット
       const keysToRemove: string[] = [];
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
-        if (k && (k.startsWith('junior_vet_memory_retention_') || k === 'junior_vet_earned_stamps' || k.startsWith('junior_vet_points'))) {
+        if (
+          k &&
+          (k.startsWith('junior_vet_memory_retention_') ||
+            k === BACKFILL_FLAG_KEY ||
+            k === 'junior_vet_earned_stamps' ||
+            k.startsWith('junior_vet_points'))
+        ) {
           keysToRemove.push(k);
         }
       }
       keysToRemove.forEach(k => localStorage.removeItem(k));
+      await refreshQuestionStatsCache();
 
       setResetStep(0);
       setBackupStatus('⚠️ 学習履歴・カルテ進度をすべて初期化しました。');
