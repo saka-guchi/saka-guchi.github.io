@@ -48,6 +48,67 @@ def save_resized_webp(img: Image.Image, out_path: Path) -> Tuple[int, int]:
     return new_w, new_h
 
 
+def crop_white_margins(
+    img: Image.Image,
+    masks: List[Dict[str, Any]],
+) -> Tuple[Image.Image, List[Dict[str, Any]]]:
+    """
+    PDFの印刷用外周白余白（US Letter余白等）を自動トリミングし、
+    検出済みマスク座標をトリミング後の相対座標(%)へ正確に射影変換する。
+    """
+    arr = np.array(img.convert("RGB"))
+    h, w, _ = arr.shape
+    nonwhite = (arr < 245).any(axis=2)
+    ys, xs = np.where(nonwhite)
+    if len(xs) == 0 or len(ys) == 0:
+        return img, masks
+
+    x1, x2 = int(xs.min()), int(xs.max()) + 1
+    y1, y2 = int(ys.min()), int(ys.max()) + 1
+
+    # 端の文字や枠線が欠けないよう最小限の安全マージン（約1.5%）を残す
+    pad_x = max(6, int((x2 - x1) * 0.015))
+    pad_y = max(6, int((y2 - y1) * 0.012))
+    cx1 = max(0, x1 - pad_x)
+    cy1 = max(0, y1 - pad_y)
+    cx2 = min(w, x2 + pad_x)
+    cy2 = min(h, y2 + pad_y)
+
+    # 全マスク領域を確実に包含する
+    for m in masks:
+        mx1 = int(m["x"] / 100.0 * w)
+        my1 = int(m["y"] / 100.0 * h)
+        mx2 = int(np.ceil((m["x"] + m["w"]) / 100.0 * w))
+        my2 = int(np.ceil((m["y"] + m["h"]) / 100.0 * h))
+        cx1 = min(cx1, max(0, mx1))
+        cy1 = min(cy1, max(0, my1))
+        cx2 = max(cx2, min(w, mx2))
+        cy2 = max(cy2, min(h, my2))
+
+    cw = max(1, cx2 - cx1)
+    ch = max(1, cy2 - cy1)
+    cropped = img.crop((cx1, cy1, cx2, cy2))
+
+    new_masks: List[Dict[str, Any]] = []
+    for m in masks:
+        ox1 = m["x"] / 100.0 * w
+        oy1 = m["y"] / 100.0 * h
+        ow = m["w"] / 100.0 * w
+        oh = m["h"] / 100.0 * h
+        nx = max(0.0, (ox1 - cx1) / cw * 100.0)
+        ny = max(0.0, (oy1 - cy1) / ch * 100.0)
+        nw = min(100.0 - nx, ow / cw * 100.0)
+        nh = min(100.0 - ny, oh / ch * 100.0)
+        new_masks.append({
+            "id": m["id"],
+            "x": round(nx, 2),
+            "y": round(ny, 2),
+            "w": round(nw, 2),
+            "h": round(nh, 2),
+        })
+    return cropped, new_masks
+
+
 def save_debug_overlay(img: Image.Image, masks: List[Dict[str, Any]], out_path: Path) -> None:
     overlay = img.convert("RGBA")
     draw = ImageDraw.Draw(overlay, "RGBA")
@@ -439,6 +500,7 @@ def build_pokederu_chiri(
             masks = detect_pokederu_masks(img, mode=pmode)
             if not masks:
                 continue
+            img, masks = crop_white_margins(img, masks)
             card_id = f"chiri-{sec_id}-{theme_num:02d}-{suffix}"
             out_webp = out_img_dir / f"{card_id}.webp"
             nw, nh = save_resized_webp(img, out_webp)
@@ -482,6 +544,7 @@ def build_pokederu_chiri(
             masks = detect_pokederu_masks(img, mode=pmode)
             if not masks:
                 continue
+            img, masks = crop_white_margins(img, masks)
             idx_in_sec += 1
             card_id = f"chiri-{sec_id}-{idx_in_sec:02d}"
             out_webp = out_img_dir / f"{card_id}.webp"
@@ -560,6 +623,7 @@ def build_pokederu_kokugo(
             masks = detect_pokederu_masks(img, mode="kokugo_kanji", reading_order="vertical")
             if not masks:
                 continue
+            img, masks = crop_white_margins(img, masks)
             idx_in_sec += 1
             card_id = f"kokugo-{sec_id}-{idx_in_sec:02d}"
             out_webp = out_img_dir / f"{card_id}.webp"
@@ -689,8 +753,10 @@ def build_pokederu_sansu(
         masks = detect_pokederu_masks(right_img, mode="sansu_drill")
         if not masks:
             continue
+        right_img, masks = crop_white_margins(right_img, masks)
 
         left_img = render_pdf_page(doc, left_pg)
+        left_img, _ = crop_white_margins(left_img, [])
         card_id = f"sansu-{sec_id}-{t_num:02d}"
         guide_id = f"guide-{card_id}"
 
@@ -768,6 +834,7 @@ def build_ichimon_all(
             masks = detect_ichimon_masks(img)
             if not masks:
                 continue
+            img, masks = crop_white_margins(img, masks)
             idx_in_sec += 1
             card_id = f"ichimon-{sec_id}-{idx_in_sec:02d}"
             out_webp = out_img_dir / f"{card_id}.webp"
