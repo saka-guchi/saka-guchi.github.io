@@ -4,6 +4,7 @@ import React, { useState, useMemo } from 'react';
 import styles from './ReferenceBookQuizModal.module.css';
 import { REFERENCE_BOOKS, HISTORY_80_FIGURES, HistoryFigureData } from '../data/extra-history-80';
 import { getRefBookProgress, saveRefBookAnswer, recordRefBookSessionClear } from '../utils/reference-book-store';
+import { recordRefBookQuestionStat } from '../utils/question-stats-store';
 import { sound } from '../utils/sound-effects';
 import { awardSessionPoints } from '../utils/points-manager';
 import { useBodyScrollLock } from '../utils/use-body-scroll-lock';
@@ -97,6 +98,14 @@ export const ReferenceBookQuizModal: React.FC<Props> = ({ bookId, onClose, onUpd
     }
 
     saveRefBookAnswer(bookId, currentFigure.id, isCorrect);
+    recordRefBookQuestionStat({
+      bookId,
+      itemId: currentFigure.id,
+      subject: 'shakai',
+      label: `${currentFigure.era} ${currentFigure.name}`,
+      isCorrect,
+      directRecall: isCorrect && !showKeywordHint,
+    }).catch(() => {});
     if (onUpdate) onUpdate();
   };
 

@@ -10,6 +10,7 @@ import { SchoolAdvicePage } from './pages/SchoolAdvicePage';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppUpdateBanner } from './components/AppUpdateBanner';
 import { ensureBuiltinPackLoaded } from './db';
+import { backfillQuestionStatsIfNeeded, refreshQuestionStatsCache } from './utils/question-stats-store';
 
 export const App: React.FC = () => {
   useEffect(() => {
@@ -18,6 +19,9 @@ export const App: React.FC = () => {
     } catch (e) {
       console.warn('ensureBuiltinPackLoaded warning:', e);
     }
+    backfillQuestionStatsIfNeeded()
+      .then(() => refreshQuestionStatsCache())
+      .catch(() => {});
   }, []);
 
   return (
