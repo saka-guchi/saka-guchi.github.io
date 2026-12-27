@@ -1,5 +1,5 @@
 import Dexie, { type EntityTable } from 'dexie';
-import type { Attempt, Mastery, ReviewSchedule, DailySession, DiagnosticSession, FinalChallengeResult } from '../types';
+import type { Attempt, Mastery, ReviewSchedule, DailySession, DiagnosticSession, FinalChallengeResult, QuestionStat } from '../types';
 
 export interface StoredPack {
   examId: string;
@@ -26,6 +26,7 @@ class ExamChartDatabase extends Dexie {
   diagnosticSessions!: EntityTable<DiagnosticSession, 'examId'>;
   finalChallengeResults!: EntityTable<FinalChallengeResult, 'id'>;
   contentPacks!: EntityTable<StoredPack, 'examId'>;
+  questionStats!: EntityTable<QuestionStat, 'questionId'>;
 
   constructor() {
     super('JuniorVetExamChartDB');
@@ -37,6 +38,16 @@ class ExamChartDatabase extends Dexie {
       diagnosticSessions: 'examId, completed',
       finalChallengeResults: '++id, examId, stage, timestamp, passed',
       contentPacks: 'examId, importedAt'
+    });
+    this.version(2).stores({
+      attempts: '++id, questionId, timestamp, isCorrect',
+      masteries: 'skillId, stage, score, lastUpdated',
+      reviewSchedules: 'skillId, nextReviewAt, stageIndex',
+      dailySessions: 'date, completed',
+      diagnosticSessions: 'examId, completed',
+      finalChallengeResults: '++id, examId, stage, timestamp, passed',
+      contentPacks: 'examId, importedAt',
+      questionStats: 'questionId, subject, *skillIds, nextReviewAt, examMistakePriority, lastReviewedAt'
     });
   }
 }

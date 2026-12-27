@@ -1,40 +1,75 @@
 import { THEME_ENHANCEMENTS } from '../data/vet-curriculum-enhancement';
+import { calculateDecayedValue } from '../domain/forgetting-curve';
+import { getSkillStatRetention } from './question-stats-store';
 
 const STORAGE_PREFIX = 'junior_vet_memory_retention_';
+const TS_STORAGE_PREFIX = 'junior_vet_memory_retention_ts_';
+const BOOST_STABILITY_DAYS = 3; // 暗記カード等の一時ブーストは S=3日 で緩やかに減衰
+
+/**
+ * localStorage に保存された手動ブースト値の時間減衰済み定着率を返す
+ */
+function getDecayedLocalBoostRetention(skillId: string, nowMs: number): number {
+  try {
+    const saved = localStorage.getItem(`${STORAGE_PREFIX}${skillId}`);
+    if (saved === null) return 0;
+    const baseVal = parseInt(saved, 10);
+    if (isNaN(baseVal) || baseVal <= 0) return 0;
+
+    const clampedBase = Math.min(100, Math.max(0, baseVal));
+    const tsKey = `${TS_STORAGE_PREFIX}${skillId}`;
+    const savedTs = localStorage.getItem(tsKey);
+
+    if (savedTs === null) {
+      // 既存データ（タイムスタンプ未保存）は初回読み込み時に現在時刻を補完して急落を防ぐ
+      localStorage.setItem(tsKey, String(nowMs));
+      return clampedBase;
+    }
+
+    const parsedTs = parseInt(savedTs, 10);
+    if (isNaN(parsedTs)) {
+      localStorage.setItem(tsKey, String(nowMs));
+      return clampedBase;
+    }
+
+    return calculateDecayedValue(clampedBase, parsedTs, BOOST_STABILITY_DAYS, nowMs);
+  } catch {
+    return 0;
+  }
+}
 
 /**
  * スキルごとの記憶定着メーター値（0〜100%）を取得する
- * 未学習時は0%からスタートし、問題を解いたり暗記カードで復習するごとに上昇する
+ * 合成方式: Math.max(問題統計の平均 R(t), 減衰済み暗記カードブースト)
  */
-export function getMemoryRetention(skillId: string): number {
-  try {
-    const saved = localStorage.getItem(`${STORAGE_PREFIX}${skillId}`);
-    if (saved !== null) {
-      const val = parseInt(saved, 10);
-      if (!isNaN(val)) return Math.min(100, Math.max(0, val));
-    }
-  } catch {
-    // ignore
-  }
-
-  // 未学習の初期状態は0%
-  return 0;
+export function getMemoryRetention(skillId: string, nowMs: number = Date.now()): number {
+  const statRetention = getSkillStatRetention(skillId, nowMs);
+  const boostRetention = getDecayedLocalBoostRetention(skillId, nowMs);
+  return Math.min(100, Math.max(0, Math.max(statRetention, boostRetention)));
 }
 
 /**
  * 暗記カードや問題正解時に記憶定着メーターを上昇させる
  * @param skillId スキルID
  * @param boostAmount 上昇幅（デフォルト: +20%）
+ * @param nowMs 現在時刻（テスト用オプション）
  * @returns 更新後の定着率 (0〜100%)
  */
-export function boostMemoryRetention(skillId: string, boostAmount: number = 20): number {
-  const current = getMemoryRetention(skillId);
+export function boostMemoryRetention(
+  skillId: string,
+  boostAmount: number = 20,
+  nowMs: number = Date.now()
+): number {
+  const current = getMemoryRetention(skillId, nowMs);
   const next = Math.min(100, current + boostAmount);
 
   try {
     localStorage.setItem(`${STORAGE_PREFIX}${skillId}`, String(next));
+    localStorage.setItem(`${TS_STORAGE_PREFIX}${skillId}`, String(nowMs));
     // 他のコンポーネント（HomePageなど）へ変更を即時通知
-    window.dispatchEvent(new CustomEvent('memory-retention-updated', { detail: { skillId, retention: next } }));
+    window.dispatchEvent(
+      new CustomEvent('memory-retention-updated', { detail: { skillId, retention: next } })
+    );
   } catch {
     // ignore
   }
@@ -45,10 +80,10 @@ export function boostMemoryRetention(skillId: string, boostAmount: number = 20):
 /**
  * 全スキルの記憶定着率マップを一括取得
  */
-export function getAllMemoryRetentions(): Record<string, number> {
+export function getAllMemoryRetentions(nowMs: number = Date.now()): Record<string, number> {
   const map: Record<string, number> = {};
   for (const skillId of Object.keys(THEME_ENHANCEMENTS)) {
-    map[skillId] = getMemoryRetention(skillId);
+    map[skillId] = getMemoryRetention(skillId, nowMs);
   }
   return map;
 }
