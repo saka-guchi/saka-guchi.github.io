@@ -5,6 +5,7 @@ import {
   type ChallengeSection,
   type ChallengeSlot,
 } from '../../data/final-challenge-data';
+import { getExamMeta } from '../../data/final-challenge-meta';
 import {
   STAGE1_PAGE_CONTENTS,
   STAGE1_PAGE_CONTENTS_BY_SUBJECT,
@@ -114,14 +115,25 @@ export const ExamReviewPage: React.FC<ExamReviewPageProps> = ({
     setActivePage(1);
   };
 
+  const mondaiTotalPages = useMemo(() => {
+    if (controlledTotalPages && controlledTotalPages > 0) return controlledTotalPages;
+    const subData = FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT[year]?.[subject];
+    return subData?.totalPages || 7;
+  }, [year, subject, controlledTotalPages]);
+
   const activeTotalPages = useMemo(() => {
     if (scanType === 'kaito') {
       return getExamScanPageCount('kaito', year, subject);
     }
-    if (controlledTotalPages && controlledTotalPages > 0) return controlledTotalPages;
-    const subData = FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT[year]?.[subject];
-    return subData?.totalPages || 7;
-  }, [scanType, year, subject, controlledTotalPages]);
+    return mondaiTotalPages;
+  }, [scanType, year, subject, mondaiTotalPages]);
+
+  const reviewExamDisplayTitle = useMemo(() => {
+    const meta = getExamMeta(year);
+    return meta.schoolId === 'kantogakuin'
+      ? `${meta.shortSchoolName} ${meta.displayLabel}`
+      : `${year}年度`;
+  }, [year]);
 
   const resolvePageImageUrl = (pageNumber: number): string | null => {
     if (scanType === 'kaito') {
@@ -258,10 +270,13 @@ export const ExamReviewPage: React.FC<ExamReviewPageProps> = ({
     prevFinalizedRef.current = isFinalized;
   }, [isFinalized]);
 
-  // 設問ヘッダータップ時に左の問題ページを移動する（スマホ画面では問題アコーディオンも自動展開）
+  // 設問ヘッダータップ時に左の問題ページを移動する（模範解答表示中なら問題用紙に切り替え、スマホ画面では問題アコーディオンも自動展開）
   const handleJumpToSlotPage = (pageNumber: number) => {
     sound.playPop();
-    const targetPage = Math.max(1, Math.min(activeTotalPages, pageNumber || 1));
+    if (scanType !== 'mondai') {
+      setScanType('mondai');
+    }
+    const targetPage = Math.max(1, Math.min(mondaiTotalPages, pageNumber || 1));
     setActivePage(targetPage);
     if (isNarrowScreen) {
       setIsMobileProblemOpen(true);
@@ -311,7 +326,7 @@ export const ExamReviewPage: React.FC<ExamReviewPageProps> = ({
           <span aria-hidden="true">←</span> ホームにもどる
         </button>
         <h1 className={styles.examTitle}>
-          {year}年度 {subjectLabel} の見直し
+          {reviewExamDisplayTitle} {subjectLabel} の見直し
         </h1>
         <div className={styles.headerSpacer} aria-hidden="true" />
       </header>

@@ -313,6 +313,10 @@
   padding: 0 2px;
 }
 
+:global([data-theme="night"]) .highlight {
+  background: linear-gradient(transparent 60%, rgba(251, 191, 36, 0.35) 60%);
+}
+
 .itemChecked .highlight {
   background: none;
 }

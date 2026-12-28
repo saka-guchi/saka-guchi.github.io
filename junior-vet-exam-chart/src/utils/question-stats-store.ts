@@ -341,6 +341,19 @@ export function getSkillStatRetention(
 }
 
 /**
+ * 単元（スキル）に紐づく問題統計の最新解答タイムスタンプを返す（未解答は 0）
+ */
+export function getSkillLatestAttemptAt(skillId: string): number {
+  let latest = 0;
+  for (const stat of statsCache.values()) {
+    if (stat.skillIds.includes(skillId) && stat.lastReviewedAt > latest) {
+      latest = stat.lastReviewedAt;
+    }
+  }
+  return latest;
+}
+
+/**
  * 復習ベストタイミング（過去問本番ミスまたは復習期限到来済み）の問題件数を返す
  */
 export function getDueReviewCount(nowMs: number = Date.now()): number {

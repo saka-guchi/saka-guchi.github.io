@@ -101,6 +101,7 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
 
   const [currentIndex, setCurrentIndex] = useState(initialPaused?.currentIndex ?? 0);
   const [goodCount, setGoodCount] = useState(initialPaused?.goodCount ?? 0);
+  const [cardRatings, setCardRatings] = useState<Record<string, RefBookSrsRating>>({});
   const [revealedIds, setRevealedIds] = useState<Set<string>>(() => new Set());
   const [showGuide, setShowGuide] = useState(false);
   const [zoomScale, setZoomScale] = useState<number>(1);
@@ -193,14 +194,24 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
       directRecall: rating === 'good',
     }).catch(() => {});
 
+    // 前のカードに戻って再評価した場合の二重加算を防ぐためカードID単位で集計
+    const prevRating = cardRatings[currentCard.id];
+    const nextRatings = { ...cardRatings, [currentCard.id]: rating };
+    setCardRatings(nextRatings);
+
     let nextGoodCount = goodCount;
     if (rating === 'good') {
       sound.playChime();
-      nextGoodCount += 1;
-      setGoodCount(nextGoodCount);
+      if (prevRating !== 'good') {
+        nextGoodCount = Math.min(sessionCards.length, goodCount + 1);
+      }
     } else {
       sound.playStamp();
+      if (prevRating === 'good') {
+        nextGoodCount = Math.max(0, goodCount - 1);
+      }
     }
+    setGoodCount(nextGoodCount);
 
     if (onUpdate) onUpdate();
 
@@ -237,6 +248,7 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
     setShowSectionPicker(false);
     setCurrentIndex(0);
     setGoodCount(0);
+    setCardRatings({});
     setRevealedIds(new Set());
     setShowGuide(false);
     setZoomScale(1);

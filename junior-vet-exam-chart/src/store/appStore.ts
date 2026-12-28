@@ -7,6 +7,16 @@ import { THEME_ENHANCEMENTS, resolveSkillId } from '../data/vet-curriculum-enhan
 import { promoteSkillStage } from '../utils/mastery-helper';
 import { selectSmartDailyQuestions } from '../domain/daily-selector';
 import { getQuestionStatsMapCache, recordQuestionStat } from '../utils/question-stats-store';
+import { sound } from '../utils/sound-effects';
+
+export function applyFontSizeSetting(fontSize?: Settings['fontSize']): void {
+  if (typeof document === 'undefined') return;
+  if (!fontSize || fontSize === 'standard') {
+    document.documentElement.removeAttribute('data-font-size');
+  } else {
+    document.documentElement.setAttribute('data-font-size', fontSize);
+  }
+}
 
 export interface SessionAnswerRecord {
   question: SampleQuestion;
@@ -78,23 +88,43 @@ const defaultSettings: Settings = {
   targetExamDate: '2027-02-01',
 };
 
+const initialSettings: Settings = {
+  ...defaultSettings,
+  ...(() => {
+    try {
+      const saved = localStorage.getItem('vet_exam_settings');
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  })(),
+  soundEnabled: sound.isEnabled(),
+};
+
+applyFontSizeSetting(initialSettings.fontSize);
+
 export const useAppStore = create<AppState>((set, get) => ({
-  settings: {
-    ...defaultSettings,
-    ...(() => {
-      try {
-        const saved = localStorage.getItem('vet_exam_settings');
-        return saved ? JSON.parse(saved) : {};
-      } catch {
-        return {};
-      }
-    })(),
-  },
+  settings: initialSettings,
 
   updateSettings: (newSettings) => {
     set(state => {
       const merged = { ...state.settings, ...newSettings };
-      localStorage.setItem('vet_exam_settings', JSON.stringify(merged));
+      try {
+        localStorage.setItem('vet_exam_settings', JSON.stringify(merged));
+      } catch {
+        // ignore
+      }
+      if (newSettings.fontSize !== undefined) {
+        applyFontSizeSetting(merged.fontSize);
+      }
+      if (newSettings.soundEnabled !== undefined) {
+        sound.setEnabled(newSettings.soundEnabled);
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(
+            new CustomEvent('sound-setting-updated', { detail: { enabled: newSettings.soundEnabled } })
+          );
+        }
+      }
       return { settings: merged };
     });
   },
@@ -232,7 +262,8 @@ export const useAppStore = create<AppState>((set, get) => ({
     if (!question) return;
 
     set({
-      currentFocusSkillId: question.skillId || null,
+      // 1問だけの確認セッションでは単元昇格（promoteSkillStage）を発火させない
+      currentFocusSkillId: null,
       promotedSkillInfo: null,
       currentSessionQuestions: [question],
       currentSessionReasons: {},

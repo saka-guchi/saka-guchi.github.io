@@ -1,9 +1,10 @@
 import { THEME_ENHANCEMENTS } from '../data/vet-curriculum-enhancement';
 import { calculateDecayedValue } from '../domain/forgetting-curve';
-import { getSkillStatRetention } from './question-stats-store';
+import { getSkillLatestAttemptAt, getSkillStatRetention } from './question-stats-store';
 
 const STORAGE_PREFIX = 'junior_vet_memory_retention_';
 const TS_STORAGE_PREFIX = 'junior_vet_memory_retention_ts_';
+const MISSED_TS_STORAGE_PREFIX = 'junior_vet_memory_missed_ts_';
 const BOOST_STABILITY_DAYS = 3; // 暗記カード等の一時ブーストは S=3日 で緩やかに減衰
 
 /**
@@ -41,10 +42,27 @@ function getDecayedLocalBoostRetention(skillId: string, nowMs: number): number {
 /**
  * スキルごとの記憶定着メーター値（0〜100%）を取得する
  * 合成方式: Math.max(問題統計の平均 R(t), 減衰済み暗記カードブースト)
+ * ただし、直近の問題演習より新しい「暗記カードでまだあやしい」記録がある場合は
+ * 復習優先度を正しく反映するため上限を制限する
  */
 export function getMemoryRetention(skillId: string, nowMs: number = Date.now()): number {
   const statRetention = getSkillStatRetention(skillId, nowMs);
   const boostRetention = getDecayedLocalBoostRetention(skillId, nowMs);
+
+  try {
+    const missedTsRaw = localStorage.getItem(`${MISSED_TS_STORAGE_PREFIX}${skillId}`);
+    if (missedTsRaw) {
+      const missedTs = parseInt(missedTsRaw, 10);
+      const latestAttemptAt = getSkillLatestAttemptAt(skillId);
+      if (!isNaN(missedTs) && missedTs >= latestAttemptAt) {
+        const capped = Math.min(statRetention > 0 ? statRetention : boostRetention, Math.max(10, boostRetention));
+        return Math.min(100, Math.max(0, capped));
+      }
+    }
+  } catch {
+    // ignore
+  }
+
   return Math.min(100, Math.max(0, Math.max(statRetention, boostRetention)));
 }
 
@@ -66,6 +84,7 @@ export function boostMemoryRetention(
   const next = Math.min(effectiveCap, current + boostAmount);
 
   try {
+    localStorage.removeItem(`${MISSED_TS_STORAGE_PREFIX}${skillId}`);
     localStorage.setItem(`${STORAGE_PREFIX}${skillId}`, String(next));
     localStorage.setItem(`${TS_STORAGE_PREFIX}${skillId}`, String(nowMs));
     // 他のコンポーネント（HomePageなど）へ変更を即時通知
@@ -88,6 +107,7 @@ export function recordFlashcardMissed(skillId: string, nowMs: number = Date.now(
   try {
     localStorage.setItem(`${STORAGE_PREFIX}${skillId}`, String(next));
     localStorage.setItem(`${TS_STORAGE_PREFIX}${skillId}`, String(nowMs));
+    localStorage.setItem(`${MISSED_TS_STORAGE_PREFIX}${skillId}`, String(nowMs));
     window.dispatchEvent(
       new CustomEvent('memory-retention-updated', { detail: { skillId, retention: next } })
     );

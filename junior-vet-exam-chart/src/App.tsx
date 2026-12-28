@@ -6,6 +6,7 @@ import { SettingsPage } from './pages/SettingsPage';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppUpdateBanner } from './components/AppUpdateBanner';
 import { ensureBuiltinPackLoaded } from './db';
+import { applyFontSizeSetting, useAppStore } from './store/appStore';
 import { backfillQuestionStatsIfNeeded, refreshQuestionStatsCache } from './utils/question-stats-store';
 
 // 初回ロード軽量化のため、重いページ（過去問本番・こころの相談室・志望校アドバイス・結果画面）を遅延読み込み
@@ -44,6 +45,8 @@ export const App: React.FC = () => {
     backfillQuestionStatsIfNeeded()
       .then(() => refreshQuestionStatsCache())
       .catch(() => {});
+    // 設定済みの文字サイズをルート要素へ反映
+    applyFontSizeSetting(useAppStore.getState().settings.fontSize);
     // iOS Safari 等のストレージ自動削除（ITP等）対策として永続化ストレージを安全にリクエスト
     if (typeof navigator !== 'undefined' && navigator.storage && typeof navigator.storage.persist === 'function') {
       navigator.storage.persist().catch(() => {});

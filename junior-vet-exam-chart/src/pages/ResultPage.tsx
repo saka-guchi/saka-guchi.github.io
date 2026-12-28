@@ -162,6 +162,7 @@ export const ResultPage: React.FC = () => {
     correctCount,
     directRecallCount,
     sessionResults,
+    currentFocusSkillId,
     promotedSkillInfo,
     startRetryMistakesSession,
     resetSession,
@@ -176,7 +177,7 @@ export const ResultPage: React.FC = () => {
     hasAwardedRef.current = true;
 
     // 元気のもと付与（症例スタディ or 本日の診察）
-    const isFocus = !!promotedSkillInfo;
+    const isFocus = Boolean(currentFocusSkillId || promotedSkillInfo);
     // 0問正解でも最後まで解き切った努力を認め、最低1個の参加賞を付与
     let awardAmount = correctCount > 0 ? correctCount : (currentSessionQuestions.length > 0 ? 1 : 0);
     if (promotedSkillInfo?.isMastered) {

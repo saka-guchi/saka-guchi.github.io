@@ -75,13 +75,13 @@ export function generateParentGuidance(
         ],
         careActions: [
           {
-            id: 'care-1',
+            id: 'storm-care-1',
             title: '温かい食事と早めの就寝環境を整える',
             desc: '睡眠不足は気持ちを不安定にする大きな要因です。何より睡眠時間を確保してあげてください。',
             detail: '睡眠不足は気持ちを不安定にする大きな要因です。何より睡眠時間を確保してあげてください。',
           },
           {
-            id: 'care-2',
+            id: 'storm-care-2',
             title: '「味方だよ」と短い言葉やハグで伝える',
             desc: '結果がどうあれ、あなたの存在をまるごと肯定していることを伝えます。',
             detail: '結果がどうあれ、あなたの存在をまるごと肯定していることを伝えます。',
@@ -124,13 +124,13 @@ export function generateParentGuidance(
         ],
         careActions: [
           {
-            id: 'care-1',
+            id: 'rainy-care-1',
             title: '間違えた問題ではなく「解き直し」を褒める',
             desc: '間違いは宝物。解き直しに向き合った勇気を讃えてあげてください。',
             detail: '間違いは宝物。解き直しに向き合った勇気を讃えてあげてください。',
           },
           {
-            id: 'care-2',
+            id: 'rainy-care-2',
             title: '好きなおやつを用意して、勉強以外の雑談をする',
             desc: '受験の話から完全に離れる時間を意図的に作ります。',
             detail: '受験の話から完全に離れる時間を意図的に作ります。',
@@ -170,7 +170,7 @@ export function generateParentGuidance(
         ],
         careActions: [
           {
-            id: 'care-1',
+            id: 'cloudy-care-1',
             title: '親からあれこれ口出しせず、少し待ってみる',
             desc: '自分で立て直す力を信じて、少し距離を置いて見守ります。',
             detail: '自分で立て直す力を信じて、少し距離を置いて見守ります。',
@@ -203,7 +203,7 @@ export function generateParentGuidance(
         ],
         careActions: [
           {
-            id: 'care-1',
+            id: 'sunny-care-1',
             title: '健康的なリズムを一緒にキープする',
             desc: '睡眠と食事の基本生活リズムを大切に整えましょう。',
             detail: '睡眠と食事の基本生活リズムを大切に整えましょう。',

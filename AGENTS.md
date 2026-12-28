@@ -388,6 +388,20 @@
   - 子どもが通常使わない大型モーダル（`ParentDashboardModal` 等）は `React.lazy` で遅延読み込みし、起動時バンドル肥大化を抑えること。
   - `navigator.storage.persist()` の安全なリクエストと最終バックアップ日時の可視化により、iOS Safari ITP 等のストレージ自動削除リスクに備えること。
 
+### 59 v1.51.0 包括監査（Tier 1）から得られたプライバシー・UI結合・データ保全の再発防止原則
+- **保護者PINロック中の別タブ経由情報漏洩防止**:
+  - `ParentDashboardModal` で「💚 こころ」タブをPINロックしている間は、「💬 コミュニケーション」タブへ渡す `guidance` も汎用（`generateParentGuidance(null, undefined)`）へ制限し、タブ見出しの警戒サイン（`🔴`）も `isPinUnlocked` 成立時のみ表示すること。
+  - 親のケア行動チェックリストは天気ごとに固有ID（`storm-care-1`, `rainy-care-1` 等）を割り当て、`junior_vet_parent_action_checklist:<JST YYYY-MM-DD>` で日次リセットすること。
+- **夜空モード（`[data-theme="night"]`）での直書きライト背景禁止**:
+  - CSSモジュール内で `color: var(--text-main)` を参照する要素に `background: white` や `#F8FAFC` を直書きすると、夜空モード時に白×白で文字が消失する。必ず `var(--surface)` / `var(--surface-subtle)` / `var(--error-weak)` / `var(--warning-weak)` を使用すること。
+- **設定UIの完全結合とバックアップ復元ホワイトリストの対称性**:
+  - 設定画面の `fontSize`（`data-font-size` ルート属性＋CSSトークン倍率）と `soundEnabled`（`sound.setEnabled` およびホーム画面🔔/🔕）は単一経路（`appStore.updateSettings`）で完全同期すること。
+  - バックアップ復元時は、エクスポートと同一のホワイトリスト判定（`isBackupTargetLocalStorageKey`）を用いて既存の学習系キーをクリアしてから復元し、ホワイトリスト外（`jvet:meta:parent_pin`, `jvet:private:*` 等）の上書きを完全に遮断すること。`questionStats: []` 復元時も `db.questionStats.clear()` を必ず実行すること。
+- **試験解答中の自動保存・回答後の正解提示・状態整合性**:
+  - 過去問本番（`FinalChallengePage`）は採点中だけでなく解答中（`answering`）にもデバウンス自動保存および `beforeunload` ガードを備え、誤操作による全解答消失を防ぐこと。
+  - `numeric_answer` / `ordering` / `matching` は回答後に正解・正誤箇所を明示し、`ScratchPadCanvas` の全消去後「↩ もどす」は `canUndoClear` で押下可能にすること。
+  - 暗記カード「🤔 まだあやしい」は問題演習統計の最終解答時刻より新しい場合に定着率上限へ反映し、`ImageMaskStudyModal` の「↩ 前のカードへ」ではカードID単位の評価Mapで二重加算を防ぐこと。単問確認（`startSingleQuestionSession`）では `currentFocusSkillId: null` として1問誤昇格を防ぐこと。
+
 
 
 

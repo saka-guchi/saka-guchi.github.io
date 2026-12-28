@@ -41,6 +41,7 @@ export const ScratchPadCanvas: React.FC<ScratchPadCanvasProps> = ({
   const [width, setWidth] = useState<number>(3);
   const [height, setHeight] = useState<number>(initialHeight);
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
+  const [canUndoClear, setCanUndoClear] = useState<boolean>(false);
   const [strokes, setStrokes] = useState<Stroke[]>(() => initialStrokes ? [...initialStrokes] : []);
   const currentStrokeRef = useRef<Stroke | null>(null);
   const clearedStrokesRef = useRef<Stroke[] | null>(null);
@@ -157,6 +158,8 @@ export const ScratchPadCanvas: React.FC<ScratchPadCanvasProps> = ({
       width: tool === 'eraser' ? 18 : width,
       isEraser: tool === 'eraser',
     };
+    clearedStrokesRef.current = null;
+    setCanUndoClear(false);
     currentStrokeRef.current = newStroke;
 
     const ctx = canvas.getContext('2d');
@@ -238,6 +241,7 @@ export const ScratchPadCanvas: React.FC<ScratchPadCanvasProps> = ({
       if (clearedStrokesRef.current && clearedStrokesRef.current.length > 0) {
         const restored = clearedStrokesRef.current;
         clearedStrokesRef.current = null;
+        setCanUndoClear(false);
         setStrokes(restored);
         onStrokesChange?.(restored);
         const canvas = canvasRef.current;
@@ -249,6 +253,7 @@ export const ScratchPadCanvas: React.FC<ScratchPadCanvasProps> = ({
       return;
     }
     clearedStrokesRef.current = null;
+    setCanUndoClear(false);
     const updated = strokes.slice(0, -1);
     setStrokes(updated);
     onStrokesChange?.(updated);
@@ -262,6 +267,7 @@ export const ScratchPadCanvas: React.FC<ScratchPadCanvasProps> = ({
   const handleClear = () => {
     if (strokes.length > 0) {
       clearedStrokesRef.current = strokes;
+      setCanUndoClear(true);
     }
     setStrokes([]);
     onStrokesChange?.([]);
@@ -353,8 +359,8 @@ export const ScratchPadCanvas: React.FC<ScratchPadCanvasProps> = ({
             type="button"
             className={styles.toolBtn}
             onClick={handleUndo}
-            disabled={strokes.length === 0}
-            title="1つ戻す"
+            disabled={strokes.length === 0 && !canUndoClear}
+            title={canUndoClear ? '全消去を取り消す' : '1つ戻す'}
             data-testid="scratch-undo-btn"
           >
             <span>↩ もどす</span>
