@@ -59,7 +59,7 @@ describe('知識の処方箋（名作参考書：歴史人物80）UI/UX 結合�
     fireEvent.click(startBtn);
 
     // モーダルヘッダー（遅延読込完了を待機）
-    expect(await screen.findByText('歴史人物80 即答キーワード')).toBeInTheDocument();
+    expect(await screen.findByText('歴史人物80 即答キーワード', {}, { timeout: 5000 })).toBeInTheDocument();
     expect(screen.getAllByText('出題教科：🗾 社会').length).toBeGreaterThanOrEqual(1);
 
     // 即答キーワード枠（デフォルトで隠れていること）

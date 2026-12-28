@@ -710,6 +710,30 @@ export const AnswerAreaView: React.FC<AnswerAreaViewProps> = ({
           })}
         </div>
 
+        {answered && Array.isArray(question.correctAnswer) && (
+          <div
+            data-testid="ordering-correct-answer"
+            style={{
+              marginTop: '12px',
+              padding: '10px 14px',
+              borderRadius: '10px',
+              background: 'var(--success-weak, #ecfdf5)',
+              border: '1.5px solid var(--success-border, #10b981)',
+              color: 'var(--text)',
+              fontSize: '13px',
+              lineHeight: 1.6,
+            }}
+          >
+            <strong style={{ color: 'var(--success-text, #047857)' }}>✅ 正しい順番:</strong>
+            <ol style={{ margin: '6px 0 0 20px', padding: 0 }}>
+              {(question.correctAnswer as string[]).map((cid) => {
+                const found = question.data?.items?.find((it: any) => it.id === cid);
+                return <li key={cid}>{found ? found.text : cid}</li>;
+              })}
+            </ol>
+          </div>
+        )}
+
         {isStandalone && !answered && (
           <button
             className={styles.choiceBtn}
@@ -985,6 +1009,37 @@ export const AnswerAreaView: React.FC<AnswerAreaViewProps> = ({
           </div>
         </div>
 
+        {answered && question.correctAnswer && typeof question.correctAnswer === 'object' && (
+          <div
+            data-testid="matching-correct-answer"
+            style={{
+              marginTop: '12px',
+              padding: '10px 14px',
+              borderRadius: '10px',
+              background: 'var(--success-weak, #ecfdf5)',
+              border: '1.5px solid var(--success-border, #10b981)',
+              color: 'var(--text)',
+              fontSize: '13px',
+              lineHeight: 1.6,
+            }}
+          >
+            <strong style={{ color: 'var(--success-text, #047857)' }}>✅ 正しい組み合わせ:</strong>
+            <ul style={{ margin: '6px 0 0 18px', padding: 0 }}>
+              {(question.data?.leftItems || []).map((leftItem: any) => {
+                const correctRightId = (question.correctAnswer as Record<string, string>)[leftItem.id];
+                const rightItem = question.data?.rightItems?.find((r: any) => r.id === correctRightId);
+                const isPairCorrect = matches[leftItem.id] === correctRightId;
+                return (
+                  <li key={leftItem.id} style={{ color: isPairCorrect ? 'inherit' : 'var(--error-text, #b91c1c)', fontWeight: isPairCorrect ? 500 : 700 }}>
+                    {isPairCorrect ? '⭕ ' : '❌ '}
+                    {leftItem.text} ⇄ {rightItem ? rightItem.text : correctRightId}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+
         {/* 確定ボタン: 単体テスト時(isStandalone)のみ内部表示し、StudyPageでは下部操作エリアの主ボタンを使用 */}
         {isStandalone && !answered && (
           <button
@@ -1050,6 +1105,33 @@ export const AnswerAreaView: React.FC<AnswerAreaViewProps> = ({
             </button>
           ))}
         </div>
+
+        {answered && (
+          <div
+            data-testid="numeric-correct-answer"
+            style={{
+              marginTop: '10px',
+              padding: '10px 14px',
+              borderRadius: '10px',
+              background:
+                String(userAnswer ?? numericInput).trim() === String(question.correctAnswer).trim()
+                  ? 'var(--success-weak, #ecfdf5)'
+                  : 'var(--error-weak, #fef2f2)',
+              border:
+                String(userAnswer ?? numericInput).trim() === String(question.correctAnswer).trim()
+                  ? '1.5px solid var(--success-border, #10b981)'
+                  : '1.5px solid var(--error, #ef4444)',
+              color: 'var(--text)',
+              fontSize: '14px',
+              fontWeight: 700,
+              textAlign: 'center',
+            }}
+          >
+            {String(userAnswer ?? numericInput).trim() === String(question.correctAnswer).trim()
+              ? `⭕ 正解！（${question.correctAnswer}）`
+              : `❌ 正解は「${question.correctAnswer}」だよ！`}
+          </div>
+        )}
 
         {isStandalone && !answered && (
           <button

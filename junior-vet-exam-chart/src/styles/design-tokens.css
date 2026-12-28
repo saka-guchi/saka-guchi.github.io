@@ -292,6 +292,23 @@
   --shadow-modal: 0 16px 40px rgba(0, 0, 0, 0.6);
 }
 
+/* 文字の大きさ設定（設定画面と連動） */
+:root[data-font-size="large"] {
+  font-size: 112.5%;
+  --font-size-caption: 14px;
+  --font-size-body: 16px;
+  --font-size-subheading: 18px;
+  --font-size-heading: 22px;
+}
+
+:root[data-font-size="larger"] {
+  font-size: 125%;
+  --font-size-caption: 15px;
+  --font-size-body: 18px;
+  --font-size-subheading: 20px;
+  --font-size-heading: 24px;
+}
+
 /* 視覚的配慮: アニメーション軽減モード */
 @media (prefers-reduced-motion: reduce) {
   :root {

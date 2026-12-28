@@ -288,7 +288,7 @@ describe('こころの相談室・メンタルケア学習機能 総合結合テ
     expect(screen.getByTestId('ng-words-card')).toBeInTheDocument();
 
     // 家庭ケアアクションのチェックリストをクリックして完了状態にすること
-    const careItem = screen.getByTestId('parent-action-item-care-1');
+    const careItem = screen.getByTestId('parent-action-item-rainy-care-1');
     expect(careItem).toBeInTheDocument();
     fireEvent.click(careItem);
 

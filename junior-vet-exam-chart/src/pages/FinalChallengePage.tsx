@@ -299,6 +299,44 @@ export const FinalChallengePage: React.FC = () => {
     });
   }, [viewModeState, isFinalized, answers, rubricChecks, markedZeroSlots, isTimeUpSubmitted, currentYear, currentSubject]);
 
+  // 解答中（answering）の自動保存＆誤リロード離脱ガード（30〜50分試験の成果消失を防止）
+  useEffect(() => {
+    if (viewModeState !== 'answering') return;
+    if (Object.keys(answers).length === 0) return;
+    const timer = window.setTimeout(() => {
+      savePausedAnswering({
+        version: 1,
+        year: currentYear,
+        subject: currentSubject,
+        answers,
+        currentPage,
+        remainingSeconds: subjectTimes[currentSubject] ?? 0,
+        timestamp: Date.now(),
+      });
+    }, 500);
+    return () => window.clearTimeout(timer);
+  }, [viewModeState, answers, currentPage, currentYear, currentSubject, subjectTimes]);
+
+  useEffect(() => {
+    if (viewModeState !== 'answering') return;
+    if (Object.keys(answers).length === 0) return;
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      savePausedAnswering({
+        version: 1,
+        year: currentYear,
+        subject: currentSubject,
+        answers,
+        currentPage,
+        remainingSeconds: subjectTimes[currentSubject] ?? 0,
+        timestamp: Date.now(),
+      });
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [viewModeState, answers, currentPage, currentYear, currentSubject, subjectTimes]);
+
   // 見直しページ中の「戻る」はホームへ（履歴を置換）
   useEffect(() => {
     if (viewModeState !== 'reviewing') return;

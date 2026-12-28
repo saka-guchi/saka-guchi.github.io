@@ -339,7 +339,12 @@ export const HomePage: React.FC = () => {
   const handleToggleSound = () => {
     const next = sound.toggle();
     setSoundEnabled(next);
+    updateSettings({ soundEnabled: next });
   };
+
+  useEffect(() => {
+    setSoundEnabled(settings.soundEnabled);
+  }, [settings.soundEnabled]);
 
   const isAllSubjectsSelected = selectedStudySubjects.length === ALL_STUDY_SUBJECTS.length;
 
@@ -388,8 +393,10 @@ export const HomePage: React.FC = () => {
     return getRefBookDueCount(selectedRefBook.id);
   })();
 
+  const dailyQuestionCount = settings.dailyQuestionCount || 10;
+
   const getStartButtonLabel = () => {
-    return `${isDailyPaused ? '⏳' : '▶'} 本日の診察をはじめる（10問）`;
+    return `${isDailyPaused ? '⏳' : '▶'} 本日の診察をはじめる（${dailyQuestionCount}問）`;
   };
 
   const handleStartToday = () => {
@@ -729,7 +736,7 @@ export const HomePage: React.FC = () => {
                 className={styles.startBtn}
                 onClick={handleStartToday}
                 data-testid="start-study-btn"
-                title="📋 今日の10問内訳: 🔄 復習 3 / ✏️ やり直し 2 / 🌱 新知識 2 / ⭐ 応用 3"
+                title={`📋 今日の${dailyQuestionCount}問（復習・やり直し・新知識・応用をバランスよく出題）`}
               >
                 {getStartButtonLabel()}
               </button>

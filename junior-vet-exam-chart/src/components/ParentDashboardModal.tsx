@@ -175,10 +175,22 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
   const [lockoutStatus, setLockoutStatus] = useState(() => getParentPinLockoutStatus());
   const holdTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  // 親のアクションチェックリスト
+  // 本日日付 (JST)
+  const todayStr = useMemo(() => {
+    return new Intl.DateTimeFormat('ja-JP', {
+      timeZone: 'Asia/Tokyo',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(new Date()).replace(/\//g, '-');
+  }, []);
+
+  const parentChecklistKey = `junior_vet_parent_action_checklist:${todayStr}`;
+
+  // 親のアクションチェックリスト（JST日次リセット）
   const [parentChecklist, setParentChecklist] = useState<Record<string, boolean>>(() => {
     try {
-      const saved = localStorage.getItem('junior_vet_parent_action_checklist');
+      const saved = localStorage.getItem(parentChecklistKey);
       return saved ? JSON.parse(saved) : {};
     } catch {
       return {};
@@ -221,16 +233,6 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
     return () => clearInterval(timer);
   }, []);
 
-  // 本日日付 (JST)
-  const todayStr = useMemo(() => {
-    return new Intl.DateTimeFormat('ja-JP', {
-      timeZone: 'Asia/Tokyo',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-    }).format(new Date()).replace(/\//g, '-');
-  }, []);
-
   // 今日の共有お天気とリクエスト（本日データがなければ最新の記録を参照）
   const sortedWeatherDates = useMemo(() => Object.keys(sharedWeatherMap).sort(), [sharedWeatherMap]);
   const todaySharedWeather = sharedWeatherMap[todayStr] || (
@@ -240,20 +242,23 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
   const sortedRequestDates = useMemo(() => Object.keys(sharedRequests).sort(), [sharedRequests]);
   const latestRequest = sortedRequestDates.length > 0 ? sharedRequests[sortedRequestDates[sortedRequestDates.length - 1]] : undefined;
 
-  // ガイダンス生成
+  // ガイダンス生成（保護者PINロック中はこころの状態を推知されないよう汎用ガイダンスのみ返す）
   const guidance = useMemo(() => {
+    if (!isPinUnlocked) {
+      return generateParentGuidance(null, undefined);
+    }
     return generateParentGuidance(
       todaySharedWeather?.weather || null,
       latestRequest?.request
     );
-  }, [todaySharedWeather, latestRequest]);
+  }, [isPinUnlocked, todaySharedWeather, latestRequest]);
 
   // 親のケアアクション トグル
   const handleToggleParentAction = (actionId: string) => {
     sound.playAnimalHappy();
     const next = { ...parentChecklist, [actionId]: !parentChecklist[actionId] };
     setParentChecklist(next);
-    localStorage.setItem('junior_vet_parent_action_checklist', JSON.stringify(next));
+    localStorage.setItem(parentChecklistKey, JSON.stringify(next));
 
     if (next[actionId]) {
       fireConfetti({ count: 20 });
@@ -661,7 +666,7 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
               { id: 'charts', label: '📈 成績カルテ', badge: 0 },
               { id: 'qstats', label: '📊 問題別正答率', badge: 0 },
               { id: 'advice', label: '💬 コミュニケーション', badge: 0 },
-              { id: 'mental', label: `💚 こころ${careSignal?.active ? ' 🔴' : ''}`, badge: careSignal?.active ? 1 : 0 },
+              { id: 'mental', label: `💚 こころ${isPinUnlocked && careSignal?.active ? ' 🔴' : ''}`, badge: isPinUnlocked && careSignal?.active ? 1 : 0 },
               {
                 id: 'reports',
                 label: `🛠️ 修正依頼${unresolvedCount > 0 ? ` (${unresolvedCount})` : ''}`,

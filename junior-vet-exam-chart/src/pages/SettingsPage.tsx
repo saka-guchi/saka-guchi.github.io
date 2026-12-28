@@ -13,6 +13,23 @@ import {
 } from '../utils/question-stats-store';
 import styles from './SettingsPage.module.css';
 
+/**
+ * バックアップ・復元対象となる学習系 localStorage キーのホワイトリスト判定
+ * ※こころの記録（jvet:private:* / jvet:shared:* / jvet:meta:* / 旧junior_vet_mental_*）は
+ *   プライバシー保護・PIN改ざん防止のため対象外
+ */
+export function isBackupTargetLocalStorageKey(key: string): boolean {
+  if (!key || key.startsWith('junior_vet_mental_')) return false;
+  return (
+    key.startsWith('junior_vet_') ||
+    key === 'vet_exam_settings' ||
+    key.startsWith('jvet:school-advice-checks:') ||
+    key.startsWith('jvet:final-challenge-') ||
+    key === 'jvet:daily-session-paused' ||
+    key.startsWith('jvet:refbook-paused:')
+  );
+}
+
 export const SettingsPage: React.FC = () => {
   const navigate = useNavigate();
   const { settings, updateSettings } = useAppStore();
@@ -50,15 +67,7 @@ export const SettingsPage: React.FC = () => {
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
         if (!key) continue;
-        if (key.startsWith('junior_vet_mental_')) continue;
-        const isTargetKey =
-          key.startsWith('junior_vet_') ||
-          key === 'vet_exam_settings' ||
-          key.startsWith('jvet:school-advice-checks:') ||
-          key.startsWith('jvet:final-challenge-') ||
-          key === 'jvet:daily-session-paused' ||
-          key.startsWith('jvet:refbook-paused:');
-        if (isTargetKey) {
+        if (isBackupTargetLocalStorageKey(key)) {
           const val = localStorage.getItem(key);
           if (val !== null) localData[key] = val;
         }
@@ -167,17 +176,29 @@ export const SettingsPage: React.FC = () => {
               await db.finalChallengeResults.bulkPut(data.finalChallengeResults);
             }
           }
-          if (Array.isArray(data.questionStats) && data.questionStats.length > 0) {
+          if (Array.isArray(data.questionStats)) {
             await db.questionStats.clear();
-            await db.questionStats.bulkPut(data.questionStats);
+            if (data.questionStats.length > 0) {
+              await db.questionStats.bulkPut(data.questionStats);
+            }
           }
         }
       );
 
       // localStorage（記憶定着メーター・動物シール・設定・学習系jvet:*）の復元
+      // 既存学習キーのゴミ残留を防ぎつつ、ホワイトリスト外（PIN・private等）の上書きを遮断
       if (data.localData && typeof data.localData === 'object') {
+        const keysToRemove: string[] = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const existingKey = localStorage.key(i);
+          if (existingKey && isBackupTargetLocalStorageKey(existingKey)) {
+            keysToRemove.push(existingKey);
+          }
+        }
+        keysToRemove.forEach(k => localStorage.removeItem(k));
+
         for (const [key, val] of Object.entries(data.localData)) {
-          if (typeof val === 'string') {
+          if (typeof val === 'string' && isBackupTargetLocalStorageKey(key)) {
             localStorage.setItem(key, val);
             if (key === 'vet_exam_settings') {
               try {

@@ -99,7 +99,7 @@
   padding: 6px 12px;
   border-radius: 8px;
   border: 1px solid var(--border-subtle, #CBD5E1);
-  background: white;
+  background: var(--surface, #ffffff);
   color: var(--text-main, #334155);
   font-size: 13px;
   font-weight: 600;
@@ -126,7 +126,7 @@
 
 /* カード共通 */
 .card {
-  background: white;
+  background: var(--surface, #ffffff);
   border-radius: 16px;
   padding: 20px;
   border: 1px solid var(--border-subtle, #E2E8F0);
@@ -135,7 +135,7 @@
 
 /* 1. お天気チェックイン */
 .checkinCard {
-  background: linear-gradient(180deg, #F0FDFA 0%, #FFFFFF 100%);
+  background: var(--surface, #ffffff);
   border: 2px solid #CCFBF1;
 }
 
@@ -160,7 +160,7 @@
 }
 
 .mikeSpeech {
-  background: white;
+  background: var(--surface, #ffffff);
   border: 1px solid #99F6E4;
   border-radius: 14px;
   padding: 10px 14px;
@@ -188,7 +188,7 @@
   padding: 12px 6px;
   border-radius: 12px;
   border: 2px solid var(--border-subtle, #E2E8F0);
-  background: white;
+  background: var(--surface, #ffffff);
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -223,7 +223,7 @@
   justify-content: space-between;
   padding: 10px 14px;
   border-radius: 10px;
-  background: #F8FAFC;
+  background: var(--surface-subtle, #F8FAFC);
   border: 1px solid #E2E8F0;
   margin-bottom: 14px;
 }
@@ -293,7 +293,7 @@
   width: 18px;
   left: 3px;
   bottom: 3px;
-  background-color: white;
+  background-color: var(--surface, #ffffff);
   transition: 0.2s;
   border-radius: 50%;
 }
@@ -342,7 +342,7 @@ input:checked + .slider:before {
 
 /* 警戒サイン / セーフティネットバナー */
 .crisisBanner {
-  background: #FFF1F2;
+  background: var(--error-weak, #FFF1F2);
   border: 2px solid #FECDD3;
   border-radius: 14px;
   padding: 16px;
@@ -373,7 +373,7 @@ input:checked + .slider:before {
 }
 
 .crisisContactItem {
-  background: white;
+  background: var(--surface, #ffffff);
   border-radius: 8px;
   padding: 8px 12px;
   display: flex;
@@ -416,7 +416,7 @@ input:checked + .slider:before {
 }
 
 .recommendCard {
-  background: white;
+  background: var(--surface, #ffffff);
   border-radius: 14px;
   padding: 14px 16px;
   border: 1px solid #CCFBF1;
@@ -492,7 +492,7 @@ input:checked + .slider:before {
 }
 
 .tabBtn {
-  background: white;
+  background: var(--surface, #ffffff);
   border: 2px solid var(--border-subtle, #E2E8F0);
   border-radius: 12px;
   padding: 12px 10px;
@@ -560,7 +560,7 @@ input:checked + .slider:before {
 
 /* モヤモヤ仕分け */
 .sortInputSection {
-  background: #F8FAFC;
+  background: var(--surface-subtle, #F8FAFC);
   border: 1px solid #E2E8F0;
   border-radius: 14px;
   padding: 16px;
@@ -674,7 +674,7 @@ input:checked + .slider:before {
 }
 
 .boxCardItem {
-  background: white;
+  background: var(--surface, #ffffff);
   border-radius: 10px;
   padding: 10px;
   border: 1px solid #E2E8F0;
@@ -726,7 +726,7 @@ input:checked + .slider:before {
   padding: 5px 10px;
   border-radius: 20px;
   border: 1px solid var(--border-subtle, #CBD5E1);
-  background: white;
+  background: var(--surface, #ffffff);
   color: #475569;
   font-size: 12px;
   font-weight: 600;
@@ -748,7 +748,7 @@ input:checked + .slider:before {
 }
 
 .copingCard {
-  background: white;
+  background: var(--surface, #ffffff);
   border-radius: 14px;
   padding: 16px;
   border: 1px solid #E2E8F0;
@@ -834,7 +834,7 @@ input:checked + .slider:before {
 }
 
 .timerModalCard {
-  background: white;
+  background: var(--surface, #ffffff);
   border-radius: 20px;
   max-width: 440px;
   width: 100%;
@@ -855,7 +855,7 @@ input:checked + .slider:before {
 
 .timerStepsList {
   width: 100%;
-  background: #F8FAFC;
+  background: var(--surface-subtle, #F8FAFC);
   border-radius: 12px;
   padding: 12px 16px;
   font-size: 13px;
@@ -874,7 +874,7 @@ input:checked + .slider:before {
   padding: 10px 6px;
   border-radius: 10px;
   border: 1px solid #CBD5E1;
-  background: white;
+  background: var(--surface, #ffffff);
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
@@ -897,7 +897,7 @@ input:checked + .slider:before {
 }
 
 .topicCard {
-  background: white;
+  background: var(--surface, #ffffff);
   border-radius: 14px;
   padding: 14px;
   border: 1px solid #E2E8F0;
@@ -943,7 +943,7 @@ input:checked + .slider:before {
 }
 
 .dialogSection {
-  background: white;
+  background: var(--surface, #ffffff);
   border-radius: 16px;
   padding: 20px;
   border: 1px solid #CCFBF1;
@@ -979,7 +979,7 @@ input:checked + .slider:before {
   padding: 12px 14px;
   border-radius: 10px;
   border: 1.5px solid #E2E8F0;
-  background: white;
+  background: var(--surface, #ffffff);
   font-size: 14px;
   font-weight: 600;
   color: #334155;
@@ -1001,7 +1001,7 @@ input:checked + .slider:before {
 }
 
 .mentorSpeechBox {
-  background: #FFFBEB;
+  background: var(--warning-weak, #FFFBEB);
   border: 1px solid #FDE68A;
   border-radius: 12px;
   padding: 12px 16px;
@@ -1024,7 +1024,7 @@ input:checked + .slider:before {
 }
 
 .careCard {
-  background: white;
+  background: var(--surface, #ffffff);
   border-radius: 12px;
   padding: 14px;
   border: 1px solid #E2E8F0;
@@ -1149,7 +1149,7 @@ input:checked + .slider:before {
   gap: 6px;
   transition: all 0.15s ease;
   border: 2px solid var(--border-subtle, #E2E8F0);
-  background: #F8FAFC;
+  background: var(--surface-subtle, #F8FAFC);
   color: var(--text-subtle, #64748B);
 }
 
@@ -1227,7 +1227,7 @@ input:checked + .slider:before {
   padding: 3px 6px;
   border-radius: 6px;
   border: 1px solid #CBD5E1;
-  background: #F8FAFC;
+  background: var(--surface-subtle, #F8FAFC);
   color: #475569;
   cursor: pointer;
   transition: all 0.15s ease;

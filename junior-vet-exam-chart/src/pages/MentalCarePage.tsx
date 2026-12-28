@@ -488,7 +488,11 @@ export const MentalCarePage: React.FC = () => {
     }
     if (isChildLockEnabled()) {
       if (isChildUnlocked()) {
-        await disableChildLock(pinInput);
+        const ok = await disableChildLock(pinInput);
+        if (!ok) {
+          setPinError('番号がちがうよ');
+          return;
+        }
       } else {
         const ok = await unlockChild(pinInput);
         if (!ok) {
