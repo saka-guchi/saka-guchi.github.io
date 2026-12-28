@@ -6,7 +6,7 @@
  * 1. 診察トレーニング (daily_consultation)
  * 2. 知識の処方箋 (prescription)
  * 3. 症例スタディ (case_study)
- * 4. 獣医師チャレンジ (vet_challenge) ※ 旧名称「合格ドクター認定試験」「獣医師認定試験」「本日の診察」は廃止
+ * 4. 獣医師チャレンジ (vet_challenge) ※ 旧名称「合格ドクター認定試験」「獣医師認定試験」は廃止
  */
 
 export const APP_TERMS = {
@@ -38,6 +38,5 @@ export const APP_TERMS = {
 export const DEPRECATED_TERMS = [
   '合格ドクター認定試験',
   '獣医師認定試験',
-  '本日の診察',
 ] as const;
 

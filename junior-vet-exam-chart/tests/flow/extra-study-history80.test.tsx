@@ -28,8 +28,8 @@ describe('知識の処方箋（名作参考書：歴史人物80）UI/UX 結合�
     expect(extraCard).toBeInTheDocument();
     expect(screen.getByText('💊 知識の処方箋')).toBeInTheDocument();
     expect(screen.getByText('いろんな参考書の知識を吸収しよう')).toBeInTheDocument();
-    expect(screen.getByText('🗾 社会')).toBeInTheDocument();
-    expect(screen.getByText('📕 歴史人物80')).toBeInTheDocument();
+    expect(screen.getByText('🗾 歴史人物80')).toBeInTheDocument();
+    expect(screen.getByTestId('extra-book-detail-pill')).toHaveTextContent('歴史人物80 即答キーワード');
 
     const startExtraBtn = screen.getByTestId('start-extra-book-btn');
     expect(startExtraBtn).toBeInTheDocument();
@@ -59,8 +59,8 @@ describe('知識の処方箋（名作参考書：歴史人物80）UI/UX 結合�
     fireEvent.click(startBtn);
 
     // モーダルヘッダー（遅延読込完了を待機）
-    expect(await screen.findByText('歴史人物80 即答キーワード', {}, { timeout: 5000 })).toBeInTheDocument();
-    expect(screen.getAllByText('出題教科：🗾 社会').length).toBeGreaterThanOrEqual(1);
+    expect(await screen.findByText('出題教科：🗾 社会', {}, { timeout: 5000 })).toBeInTheDocument();
+    expect(screen.getAllByText('歴史人物80 即答キーワード').length).toBeGreaterThanOrEqual(1);
 
     // 即答キーワード枠（デフォルトで隠れていること）
     expect(screen.getByText('即答キーワード')).toBeInTheDocument();
@@ -188,13 +188,24 @@ describe('知識の処方箋（名作参考書：歴史人物80）UI/UX 結合�
     expect(screen.getByTestId('select-refbook-pokederu-sansu-hayawaza')).toBeInTheDocument();
     expect(screen.getByTestId('select-refbook-ichimon-itto-all')).toBeInTheDocument();
 
-    // 算数タブを選択 → 科目ラベルが 📐 算数 に切り替わる
-    fireEvent.click(screen.getByTestId('select-refbook-pokederu-sansu-hayawaza'));
-    expect(screen.getByTestId('extra-subject-pill')).toHaveTextContent('📐 算数');
+    // 算数タブを選択 → タブ先頭アイコンが科目アイコン📐で、詳細名ピルが「ポケでる算数 早ワザ解法」に切り替わる
+    const sansuTab = screen.getByTestId('select-refbook-pokederu-sansu-hayawaza');
+    expect(sansuTab).toHaveTextContent('📐 算数 早ワザ解法');
+    fireEvent.click(sansuTab);
+    expect(screen.getByTestId('extra-book-detail-pill')).toHaveTextContent('ポケでる算数 早ワザ解法');
+    expect(screen.queryByTestId('extra-subject-pill')).not.toBeInTheDocument();
 
-    // 一問一答 全科タブを選択 → 科目ラベルが 📚 全4教科 に切り替わり、ImageMaskStudyModalが開く
-    fireEvent.click(screen.getByTestId('select-refbook-ichimon-itto-all'));
-    expect(screen.getByTestId('extra-subject-pill')).toHaveTextContent('📚 全4教科');
+    // 処方数切替（3枚/5枚/10枚）がボタン表記に連動する
+    fireEvent.click(screen.getByTestId('refbook-count-10'));
+    expect(screen.getByTestId('start-extra-book-btn')).toHaveTextContent('▶ 本日の処方箋をつくる（10枚）');
+    fireEvent.click(screen.getByTestId('refbook-count-5'));
+    expect(screen.getByTestId('start-extra-book-btn')).toHaveTextContent('▶ 本日の処方箋をつくる（5枚）');
+
+    // 一問一答 全科タブを選択 → タブ先頭アイコンが📚で、詳細名ピルが「一問一答 完全版 全科」に切り替わる
+    const allTab = screen.getByTestId('select-refbook-ichimon-itto-all');
+    expect(allTab).toHaveTextContent('📚 全科 一問一答');
+    fireEvent.click(allTab);
+    expect(screen.getByTestId('extra-book-detail-pill')).toHaveTextContent('一問一答 完全版 全科');
 
     // 別の本（算数）にだけ復習待ちデータを仕込んだ場合、一問一答には混線せず、算数切替時のみ表示される
     localStorage.setItem(

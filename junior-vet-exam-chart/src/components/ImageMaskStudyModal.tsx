@@ -27,6 +27,7 @@ import { useBodyScrollLock } from '../utils/use-body-scroll-lock';
 
 interface Props {
   bookId: string;
+  sessionSize?: number;
   onClose: () => void;
   onUpdate?: () => void;
 }
@@ -40,7 +41,7 @@ const PAGE_TYPE_BADGE: Record<ImageMaskCard['pageType'], { label: string; emoji:
   crossword: { label: 'クロスワード', emoji: '🧩' },
 };
 
-export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate }) => {
+export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, sessionSize = DEFAULT_SESSION_SIZE, onClose, onUpdate }) => {
   useBodyScrollLock();
 
   const resolvedBookData = useMemo(() => getImageMaskBook(bookId), [bookId]);
@@ -90,14 +91,15 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
       if (restored.length > 0) return restored;
     }
 
+    const targetCount = Math.max(1, sessionSize || DEFAULT_SESSION_SIZE);
     if (selectedSectionId) {
       const sectionCards = bookData.cards.filter(c => c.sectionId === selectedSectionId);
-      // 単元指定時は「おすすめ復習」ではなく、その単元内を優先順で最大5枚（または全枚数が少なければ全部）
-      return pickRefBookSessionCards(bookId, sectionCards, DEFAULT_SESSION_SIZE);
+      // 単元指定時は「おすすめ復習」ではなく、その単元内を優先順で指定枚数（または全枚数が少なければ全部）
+      return pickRefBookSessionCards(bookId, sectionCards, targetCount);
     }
 
-    return pickRefBookSessionCards(bookId, bookData.cards, DEFAULT_SESSION_SIZE);
-  }, [bookId, bookData.cards, sessionKey, selectedSectionId, initialPaused]);
+    return pickRefBookSessionCards(bookId, bookData.cards, targetCount);
+  }, [bookId, bookData.cards, sessionSize, sessionKey, selectedSectionId, initialPaused]);
 
   const [currentIndex, setCurrentIndex] = useState(initialPaused?.currentIndex ?? 0);
   const [goodCount, setGoodCount] = useState(initialPaused?.goodCount ?? 0);
