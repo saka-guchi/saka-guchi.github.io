@@ -48,7 +48,7 @@ import { PointsNotebookModal } from '../components/PointsNotebookModal';
 import { HomeTopMentorSection } from '../components/home/HomeTopMentorSection';
 import { HomeInfoModals } from '../components/home/HomeInfoModals';
 import { hasInProgressExam } from '../utils/final-challenge-storage';
-import { getDailyQuote, getRandomQuote, type InspirationalQuote, type QuoteCategory } from '../data/quotes';
+import { getDailyQuote, getRandomQuote, type InspirationalQuote } from '../data/quotes';
 import {
   getDailyPickupAdvice,
   getRandomAdvice,
@@ -86,7 +86,6 @@ export const HomePage: React.FC = () => {
   const [selectedExamSchool, setSelectedExamSchool] = useState<ExamSchoolId>('yasuda');
   const [selectedExamYear, setSelectedExamYear] = useState<ExamYear>(2026);
   const [showAllExamYears, setShowAllExamYears] = useState(false);
-  const [quoteCategoryFilter, setQuoteCategoryFilter] = useState<QuoteCategory | 'all'>('all');
   const [currentQuote, setCurrentQuote] = useState<InspirationalQuote>(() => getDailyQuote());
 
   // 志望校アドバイス用ステート（JST決定論的日替わりで初期化）
@@ -119,15 +118,9 @@ export const HomePage: React.FC = () => {
     return () => window.removeEventListener('school-advice-updated', handleAdviceUpdate);
   }, []);
 
-  const handleNextQuote = (targetCategory: QuoteCategory | 'all' = quoteCategoryFilter) => {
+  const handleNextQuote = () => {
     sound.playPop();
-    setCurrentQuote(prev => getRandomQuote(prev.id, targetCategory));
-  };
-
-  const handleSelectQuoteCategory = (cat: QuoteCategory | 'all') => {
-    sound.playPop();
-    setQuoteCategoryFilter(cat);
-    setCurrentQuote(prev => getRandomQuote(cat === quoteCategoryFilter ? prev.id : undefined, cat));
+    setCurrentQuote(prev => getRandomQuote(prev.id, 'all'));
   };
 
   useEffect(() => {
@@ -612,9 +605,7 @@ export const HomePage: React.FC = () => {
         {/* 最上段 2カラムグリッド（左: ナース猫ミケちゃん / 右: 志望校アドバイス） */}
         <HomeTopMentorSection
           currentQuote={currentQuote}
-          quoteCategoryFilter={quoteCategoryFilter}
           onNextQuote={() => handleNextQuote()}
-          onSelectQuoteCategory={handleSelectQuoteCategory}
           currentAdvice={currentAdvice}
           adviceSchoolFilter={adviceSchoolFilter}
           adviceStats={adviceStats}

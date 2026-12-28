@@ -1,14 +1,12 @@
 import React from 'react';
-import type { InspirationalQuote, QuoteCategory } from '../../data/quotes';
+import type { InspirationalQuote } from '../../data/quotes';
 import type { HighlightAdviceItem } from '../../utils/school-advice';
 import type { SchoolId } from '../../data/school-advice-data';
 import styles from '../../pages/HomePage.module.css';
 
 export interface HomeTopMentorSectionProps {
   currentQuote: InspirationalQuote;
-  quoteCategoryFilter: QuoteCategory | 'all';
   onNextQuote: () => void;
-  onSelectQuoteCategory: (cat: QuoteCategory | 'all') => void;
   currentAdvice: HighlightAdviceItem;
   adviceSchoolFilter: SchoolId | 'all';
   adviceStats: {
@@ -29,9 +27,7 @@ export interface HomeTopMentorSectionProps {
  */
 export const HomeTopMentorSection: React.FC<HomeTopMentorSectionProps> = ({
   currentQuote,
-  quoteCategoryFilter,
   onNextQuote,
-  onSelectQuoteCategory,
   currentAdvice,
   adviceSchoolFilter,
   adviceStats,
@@ -48,7 +44,7 @@ export const HomeTopMentorSection: React.FC<HomeTopMentorSectionProps> = ({
             <div
               className={styles.mentorAvatar}
               onClick={onNextQuote}
-              title="クリックすると別の名言が聞けるよ！🐾"
+              title="クリックするとほかのエールが聞けるよ！🐾"
               role="button"
               tabIndex={0}
               onKeyDown={e => {
@@ -57,45 +53,25 @@ export const HomeTopMentorSection: React.FC<HomeTopMentorSectionProps> = ({
                   onNextQuote();
                 }
               }}
-              aria-label="ナース猫のミケちゃん（クリックで別の名言）"
+              aria-label="ナース猫からのエール（クリックでほかのエール）"
             >
               🐱
             </div>
             <div className={styles.mentorTitleInfo}>
-              <h2 style={{ margin: 0, fontSize: 'inherit', fontWeight: 800, display: 'inline' }}>ナース猫のミケちゃん:</h2>
+              <h2 style={{ margin: 0, fontSize: 'inherit', fontWeight: 800, display: 'inline' }}>ナース猫からのエール</h2>
               <span className={styles.quoteBadge}>{currentQuote.categoryLabel}</span>
             </div>
           </div>
 
           <div className={styles.quoteControls}>
-            <div className={styles.quoteCategoryPills} role="group" aria-label="名言テーマの選択">
-              {(
-                [
-                  { key: 'all', label: '🌟 すべて' },
-                  { key: 'grit', label: '🔥 喝！気合' },
-                  { key: 'empower', label: '🌸 心のお守り' },
-                  { key: 'exam_figure', label: '📚 入試でよく出る' },
-                ] as const
-              ).map(cat => (
-                <button
-                  key={cat.key}
-                  type="button"
-                  className={`${styles.quoteFilterPill} ${quoteCategoryFilter === cat.key ? styles.quoteFilterPillActive : ''}`}
-                  onClick={() => onSelectQuoteCategory(cat.key)}
-                  aria-pressed={quoteCategoryFilter === cat.key}
-                >
-                  {cat.label}
-                </button>
-              ))}
-            </div>
             <button
               type="button"
               className={styles.nextQuoteBtn}
               onClick={onNextQuote}
-              title="別の名言を聞く"
-              aria-label="別の名言を聞く"
+              title="ほかのエールを聞く"
+              aria-label="ほかのエールを聞く"
             >
-              <span>🔄 別の名言</span>
+              <span>🔄 ほかのエール</span>
             </button>
           </div>
         </div>
@@ -110,7 +86,6 @@ export const HomeTopMentorSection: React.FC<HomeTopMentorSectionProps> = ({
         </div>
 
         <div className={styles.quoteExplanation}>
-          <span className={styles.explanationTag}>🐾 ミケちゃんの言葉</span>
           <div className={styles.explanationText}>
             「{currentQuote.kidsExplanation}」
           </div>
