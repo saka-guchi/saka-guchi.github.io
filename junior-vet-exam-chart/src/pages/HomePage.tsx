@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, Suspense, lazy } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAppStore } from '../store/appStore';
 import { ANIMAL_STAMPS } from '../data/animal-stamps';
@@ -21,21 +21,25 @@ import { sound } from '../utils/sound-effects';
 import { fireConfetti } from '../utils/confetti';
 import { getDaysUntilExam } from '../utils/countdown-helper';
 import { AnimatedVetPet } from '../components/AnimatedVetPet';
-import { ReferenceBookQuizModal } from '../components/ReferenceBookQuizModal';
-import { ImageMaskStudyModal } from '../components/ImageMaskStudyModal';
 import { REFERENCE_BOOKS } from '../data/extra-history-80';
-import { getImageMaskBook } from '../data/refbooks-registry';
 import { getRefBookProgress, getRefBookDueCount } from '../utils/reference-book-store';
 import type { Subject, FinalChallengeResult } from '../types';
 import { db } from '../db';
 import {
   SUPPORTED_EXAM_YEARS,
-  FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT,
   EXAM_SCHOOLS,
   getExamMeta,
   type ExamYear,
   type ExamSchoolId,
-} from '../data/final-challenge-data';
+} from '../data/final-challenge-meta';
+
+// 参考書モーダル（5冊分の大型JSON約715KBを含む）は起動時にのみ遅延読み込み
+const ReferenceBookQuizModal = lazy(() =>
+  import('../components/ReferenceBookQuizModal').then(m => ({ default: m.ReferenceBookQuizModal }))
+);
+const ImageMaskStudyModal = lazy(() =>
+  import('../components/ImageMaskStudyModal').then(m => ({ default: m.ImageMaskStudyModal }))
+);
 import { getAllExamScoreSummaries } from '../utils/exam-scores';
 import { getPointsSummary, type PointsSummary } from '../utils/points-manager';
 import { PointsNotebookModal } from '../components/PointsNotebookModal';
@@ -377,12 +381,7 @@ export const HomePage: React.FC = () => {
   const selectedRefBookDueCount = (() => {
     void refBookTick;
     if (selectedRefBook.mode !== 'image_mask') return 0;
-    const bookData = getImageMaskBook(selectedRefBook.id);
-    if (!bookData) return 0;
-    return getRefBookDueCount(
-      selectedRefBook.id,
-      bookData.cards.map(c => c.id)
-    );
+    return getRefBookDueCount(selectedRefBook.id);
   })();
 
   const getStartButtonLabel = () => {
@@ -1503,7 +1502,6 @@ export const HomePage: React.FC = () => {
             {/* 年度・回次ごと、科目ごとの1行入り口ボタンリスト */}
             <div className={styles.compactExamList} data-testid="compact-exam-list">
               {(EXAM_SCHOOLS.find(s => s.id === selectedExamSchool)?.years || SUPPORTED_EXAM_YEARS).map(yr => {
-                const yrData = FINAL_CHALLENGE_DATA_BY_YEAR_AND_SUBJECT[yr] || {};
                 const examMeta = getExamMeta(yr);
                 const allFourSubjects: { id: Subject; label: string; icon: string }[] = [
                   { id: 'rika', label: '理科', icon: '🧪' },
@@ -1526,8 +1524,7 @@ export const HomePage: React.FC = () => {
                     <div className={styles.compactSubjectBtns}>
                       {subjectsToRender.map(subItem => {
                         const sub = subItem.id;
-                        const subData = yrData[sub];
-                        const hasData = subData && subData.sections && subData.sections.length > 0;
+                        const hasData = examMeta.availableSubjects.includes(sub);
 
                         if (!hasData) {
                           // 指示4: データがない科目は薄いグレーで「—(出題なし)」枠を出して位置を保つ
@@ -1573,13 +1570,13 @@ export const HomePage: React.FC = () => {
                               navigate(`/final-challenge?year=${yr}&subject=${sub}`);
                             }}
                             data-testid={`start-exam-btn-${yr}-${sub}`}
-                            title={`${examMeta.schoolName} ${examMeta.displayLabel} ${subData.subjectLabel}（過去最高得点: ${scoreText}）を受験`}
+                            title={`${examMeta.schoolName} ${examMeta.displayLabel} ${subItem.label}（過去最高得点: ${scoreText}）を受験`}
                           >
                             <span className={styles.compactBtnIcon}>
-                              {isExamInProgress ? '⏳' : isPerfect ? '👑' : subData.icon}
+                              {isExamInProgress ? '⏳' : isPerfect ? '👑' : subItem.icon}
                             </span>
                             <span className={styles.compactBtnName}>
-                              {subData.subjectLabel}
+                              {subItem.label}
                             </span>
                             <span className={`${styles.compactBtnScore} ${isPerfect ? styles.compactBtnScorePerfect : ''}`}>
                               ({scoreText})
@@ -2224,21 +2221,23 @@ export const HomePage: React.FC = () => {
         <PointsNotebookModal onClose={() => setShowPointsNotebookModal(false)} />
       )}
 
-      {/* 知識の処方箋・名作参考書特訓モーダル */}
+      {/* 知識の処方箋・名作参考書特訓モーダル（遅延読み込み） */}
       {activeRefBookId && (
-        REFERENCE_BOOKS.find(b => b.id === activeRefBookId)?.mode === 'image_mask' ? (
-          <ImageMaskStudyModal
-            bookId={activeRefBookId}
-            onClose={() => setActiveRefBookId(null)}
-            onUpdate={() => setRefBookTick(t => t + 1)}
-          />
-        ) : (
-          <ReferenceBookQuizModal
-            bookId={activeRefBookId}
-            onClose={() => setActiveRefBookId(null)}
-            onUpdate={() => setRefBookTick(t => t + 1)}
-          />
-        )
+        <Suspense fallback={null}>
+          {REFERENCE_BOOKS.find(b => b.id === activeRefBookId)?.mode === 'image_mask' ? (
+            <ImageMaskStudyModal
+              bookId={activeRefBookId}
+              onClose={() => setActiveRefBookId(null)}
+              onUpdate={() => setRefBookTick(t => t + 1)}
+            />
+          ) : (
+            <ReferenceBookQuizModal
+              bookId={activeRefBookId}
+              onClose={() => setActiveRefBookId(null)}
+              onUpdate={() => setRefBookTick(t => t + 1)}
+            />
+          )}
+        </Suspense>
       )}
     </div>
   );

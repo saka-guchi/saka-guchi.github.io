@@ -58,8 +58,8 @@ describe('知識の処方箋（名作参考書：歴史人物80）UI/UX 結合�
     const startBtn = screen.getByTestId('start-extra-book-btn');
     fireEvent.click(startBtn);
 
-    // モーダルヘッダー
-    expect(screen.getByText('歴史人物80 即答キーワード')).toBeInTheDocument();
+    // モーダルヘッダー（遅延読込完了を待機）
+    expect(await screen.findByText('歴史人物80 即答キーワード')).toBeInTheDocument();
     expect(screen.getAllByText('出題教科：🗾 社会').length).toBeGreaterThanOrEqual(1);
 
     // 即答キーワード枠（デフォルトで隠れていること）
@@ -98,8 +98,8 @@ describe('知識の処方箋（名作参考書：歴史人物80）UI/UX 結合�
 
     fireEvent.click(screen.getByTestId('start-extra-book-btn'));
 
-    // 「ア」のボタンをクリック
-    const choiceA = screen.getByText('ア').closest('button')!;
+    // 「ア」のボタンをクリック（遅延読込完了を待機）
+    const choiceA = (await screen.findByText('ア')).closest('button')!;
     fireEvent.click(choiceA);
 
     // 解答後のフィードバックと解説が表示される
@@ -122,7 +122,7 @@ describe('知識の処方箋（名作参考書：歴史人物80）UI/UX 結合�
     });
   });
 
-  it('データおよび出題時において正解位置が「ア」固定ではなくランダムに分散していること（再発防止テスト）', () => {
+  it('データおよび出題時において正解位置が「ア」固定ではなくランダムに分散していること（再発防止テスト）', async () => {
     // 1. データ自体の検証: 全問の correctAnswer の位置がア〜エ（インデックス0〜3）にバランスよく分散していること
     const positionCounts = [0, 0, 0, 0];
     HISTORY_80_FIGURES.forEach(fig => {
@@ -146,13 +146,14 @@ describe('知識の処方箋（名作参考書：歴史人物80）UI/UX 結合�
 
     fireEvent.click(screen.getByTestId('start-extra-book-btn'));
 
-    // 1問目での正解ボタンが存在すること
+    // 1問目での正解ボタンが存在すること（遅延読込完了を待機）
+    await screen.findByText('ア');
     const choiceButtons = screen.getAllByRole('button').filter(b => 
       b.querySelector('span') && ['ア', 'イ', 'ウ', 'エ'].includes(b.querySelector('span')!.textContent || '')
     );
     expect(choiceButtons.length).toBe(4);
   });
-  it('知識の処方箋モーダル起動時に body スクロールが hidden になり、二重スクロールバー／背面スクロール漏れを防止すること', () => {
+  it('知識の処方箋モーダル起動時に body スクロールが hidden になり、二重スクロールバー／背面スクロール漏れを防止すること', async () => {
     document.body.style.overflow = '';
     render(
       <MemoryRouter>
@@ -162,17 +163,18 @@ describe('知識の処方箋（名作参考書：歴史人物80）UI/UX 結合�
 
     expect(document.body.style.overflow).toBe('');
 
-    // 知識の処方箋モーダルを開く
+    // 知識の処方箋モーダルを開く（遅延読込完了を待機）
     fireEvent.click(screen.getByTestId('start-extra-book-btn'));
+    const backBtn = await screen.findByTestId('refbook-back-btn');
     expect(document.body.style.overflow).toBe('hidden');
 
     // 中断確認でホームに戻る
-    fireEvent.click(screen.getByTestId('refbook-back-btn'));
+    fireEvent.click(backBtn);
     fireEvent.click(screen.getByText('💾 ここまでの記録を残してホームへ'));
     expect(document.body.style.overflow).toBe('');
   });
 
-  it('知識の処方箋に全6冊のタブが表示され、新規教材（算数・一問一答全科）へ切替・起動できること', () => {
+  it('知識の処方箋に全6冊のタブが表示され、新規教材（算数・一問一答全科）へ切替・起動できること', async () => {
     render(
       <MemoryRouter>
         <HomePage />
@@ -214,7 +216,7 @@ describe('知識の処方箋（名作参考書：歴史人物80）UI/UX 結合�
     expect(screen.queryByText(/復習待ち/)).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId('start-extra-book-btn'));
-    expect(screen.getByTestId('image-mask-study-modal')).toBeInTheDocument();
+    expect(await screen.findByTestId('image-mask-study-modal')).toBeInTheDocument();
   });
 
 });

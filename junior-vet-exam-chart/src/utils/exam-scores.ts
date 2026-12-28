@@ -1,5 +1,5 @@
 import type { Subject, FinalChallengeResult } from '../types';
-import { SUPPORTED_EXAM_YEARS, type ExamYear } from '../data/final-challenge-data';
+import { SUPPORTED_EXAM_YEARS, type ExamYear } from '../data/final-challenge-meta';
 
 export type ExamBadgeTier = 'gold' | 'silver' | 'bronze' | 'certificate' | null;
 

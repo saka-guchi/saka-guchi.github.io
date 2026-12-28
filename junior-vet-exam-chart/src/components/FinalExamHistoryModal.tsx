@@ -2,7 +2,7 @@ import { useBodyScrollLock } from '../utils/use-body-scroll-lock';
 import React, { useState, useEffect } from 'react';
 import { db } from '../db';
 import type { FinalChallengeResult } from '../types';
-import { formatExamIdLabel } from '../data/final-challenge-data';
+import { formatExamIdLabel } from '../data/final-challenge-meta';
 import { DoctorCertificateModal } from './DoctorCertificateModal';
 import { sound } from '../utils/sound-effects';
 
