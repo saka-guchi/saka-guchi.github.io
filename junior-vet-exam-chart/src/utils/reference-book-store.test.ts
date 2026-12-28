@@ -6,6 +6,11 @@ import {
   pickRefBookSessionCards,
   getRefBookDueCount,
   getSrsStageLabel,
+  getRefBookMaskSrsMap,
+  getCardMaskSrsMap,
+  getMaskLearningStatus,
+  recordRefBookMaskSrsBatch,
+  recordRefBookCardAutoReview,
 } from './reference-book-store';
 import { REVIEW_INTERVALS_MS } from '../domain/review';
 
@@ -74,5 +79,135 @@ describe('reference-book-store 忘却曲線（SRS）管理', () => {
     expect(Object.keys(getRefBookSrsMap(BOOK_ID))).toEqual(['pk-01-01-L']);
     expect(getSrsStageLabel(0)).toBe('10分後');
     expect(getSrsStageLabel(5)).toBe('35日後');
+  });
+});
+
+describe('reference-book-store マスク単位SRS管理と自動カード評価', () => {
+  const BOOK_ID = 'pokederu-shakai-seiji';
+  const CARD_ID = 'pk-01-01-L';
+  const BASE_TIME = 1_700_000_000_000;
+
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('getMaskLearningStatus は 未学習・記憶中・期限到来・不安 を正しく判定する', () => {
+    expect(getMaskLearningStatus(undefined, BASE_TIME)).toBe('unseen');
+
+    expect(
+      getMaskLearningStatus(
+        {
+          maskId: 'm1',
+          stageIndex: 1,
+          nextReviewAt: BASE_TIME + REVIEW_INTERVALS_MS[1],
+          forgetCount: 0,
+          lastResult: 'good',
+          lastReviewedAt: '2026/12/28 23:00:00',
+        },
+        BASE_TIME
+      )
+    ).toBe('mastered');
+
+    // 期限到来ちょうど (nextReviewAt <= nowMs) は review（黄色ふせん再出現）
+    expect(
+      getMaskLearningStatus(
+        {
+          maskId: 'm1',
+          stageIndex: 1,
+          nextReviewAt: BASE_TIME,
+          forgetCount: 0,
+          lastResult: 'good',
+          lastReviewedAt: '2026/12/27 23:00:00',
+        },
+        BASE_TIME
+      )
+    ).toBe('review');
+
+    // lastResult が again の場合は期限前でも review
+    expect(
+      getMaskLearningStatus(
+        {
+          maskId: 'm2',
+          stageIndex: 0,
+          nextReviewAt: BASE_TIME + REVIEW_INTERVALS_MS[0],
+          forgetCount: 1,
+          lastResult: 'again',
+          lastReviewedAt: '2026/12/28 23:00:00',
+        },
+        BASE_TIME
+      )
+    ).toBe('review');
+  });
+
+  it('recordRefBookMaskSrsBatch は操作したマスクのみ更新し、未操作マスクは上書きしない', () => {
+    const first = recordRefBookMaskSrsBatch(
+      BOOK_ID,
+      CARD_ID,
+      { m1: 'good', m2: 'again' },
+      BASE_TIME
+    );
+
+    expect(first.m1.stageIndex).toBe(1);
+    expect(first.m1.lastResult).toBe('good');
+    expect(first.m1.nextReviewAt).toBe(BASE_TIME + REVIEW_INTERVALS_MS[1]);
+    expect(first.m2.stageIndex).toBe(0);
+    expect(first.m2.lastResult).toBe('again');
+    expect(first.m2.forgetCount).toBe(1);
+    expect(first.m3).toBeUndefined();
+
+    // 2回目: m2 だけ again（2回目で0.7倍短縮）、m1 は未操作なので維持される
+    const second = recordRefBookMaskSrsBatch(
+      BOOK_ID,
+      CARD_ID,
+      { m2: 'again' },
+      BASE_TIME + 1000
+    );
+    expect(second.m1).toEqual(first.m1);
+    expect(second.m2.forgetCount).toBe(2);
+    expect(second.m2.nextReviewAt).toBe(BASE_TIME + 1000 + Math.round(REVIEW_INTERVALS_MS[0] * 0.7));
+
+    // 期限到来後に m1 を再正解すると stageIndex=2（3日後）へ昇格
+    const dueTime = first.m1.nextReviewAt + 1000;
+    expect(getMaskLearningStatus(getCardMaskSrsMap(BOOK_ID, CARD_ID).m1, dueTime)).toBe('review');
+    const third = recordRefBookMaskSrsBatch(BOOK_ID, CARD_ID, { m1: 'good' }, dueTime);
+    expect(third.m1.stageIndex).toBe(2);
+    expect(third.m1.nextReviewAt).toBe(dueTime + REVIEW_INTERVALS_MS[2]);
+
+    // バックアップ対象の junior_vet_refbook_mask_srs_ キーで保存される
+    expect(localStorage.getItem(`junior_vet_refbook_mask_srs_${BOOK_ID}`)).not.toBeNull();
+  });
+
+  it('localStorage に破損した JSON が入っていてもクラッシュせず空マップを返す', () => {
+    localStorage.setItem(`junior_vet_refbook_mask_srs_${BOOK_ID}`, '{broken-json');
+    expect(getRefBookMaskSrsMap(BOOK_ID)).toEqual({});
+    expect(getCardMaskSrsMap(BOOK_ID, CARD_ID)).toEqual({});
+  });
+
+  it('recordRefBookCardAutoReview は全マスク mastered で good、未オープンや again 残存で again になる', () => {
+    // 1回目: m1 だけ good、m2 が未学習（残存）→ カード全体は again（不正解）
+    const partial = recordRefBookCardAutoReview(
+      BOOK_ID,
+      CARD_ID,
+      ['m1', 'm2'],
+      { m1: 'good' },
+      BASE_TIME
+    );
+    expect(partial.cardRating).toBe('again');
+    expect(partial.maskMap.m1.lastResult).toBe('good');
+    expect(partial.maskMap.m2).toBeUndefined();
+
+    // 2回目: 1時間後に m2 も good → m1(残り23時間) も mastered なのでカード全体は good
+    // さらにカード次回復習日時はカード内マスクの最短 nextReviewAt（m1 の期限）に揃う
+    const later = BASE_TIME + 60 * 60 * 1000;
+    const allGood = recordRefBookCardAutoReview(
+      BOOK_ID,
+      CARD_ID,
+      ['m1', 'm2'],
+      { m2: 'good' },
+      later
+    );
+    expect(allGood.cardRating).toBe('good');
+    expect(allGood.cardEntry.nextReviewAt).toBe(partial.maskMap.m1.nextReviewAt);
+    expect(getRefBookSrsMap(BOOK_ID)[CARD_ID].nextReviewAt).toBe(partial.maskMap.m1.nextReviewAt);
   });
 });

@@ -3,6 +3,7 @@ import { REVIEW_INTERVALS_MS } from '../domain/review';
 
 const STORAGE_KEY_PREFIX = 'junior_vet_refbook_';
 const SRS_STORAGE_KEY_PREFIX = 'junior_vet_refbook_srs_';
+const MASK_SRS_STORAGE_KEY_PREFIX = 'junior_vet_refbook_mask_srs_';
 
 export interface RefBookProgress {
   bookId: string;
@@ -233,4 +234,176 @@ export function pickRefBookSessionCards<T extends { id: string; stars?: number }
 export function getSrsStageLabel(stageIndex: number): string {
   const labels = ['10分後', '1日後', '3日後', '7日後', '16日後', '35日後'];
   return labels[Math.min(Math.max(stageIndex, 0), labels.length - 1)];
+}
+
+// ============================================================
+// マスク（ふせん）単位の忘却曲線（SRS）管理
+// ============================================================
+
+export type MaskLearningStatus = 'unseen' | 'review' | 'mastered';
+export type MaskReviewResult = 'good' | 'again';
+
+export interface RefBookMaskSrsEntry {
+  maskId: string;
+  stageIndex: number; // 0〜5（REVIEW_INTERVALS_MS に対応）
+  nextReviewAt: number; // Unix timestamp (ms)
+  forgetCount: number;
+  lastResult: MaskReviewResult;
+  lastReviewedAt: string; // 日本時間 (Asia/Tokyo)
+}
+
+// Record<cardId, Record<maskId, RefBookMaskSrsEntry>>
+export type RefBookMaskSrsMap = Record<string, Record<string, RefBookMaskSrsEntry>>;
+
+/**
+ * 参考書全体のマスク単位SRSマップを取得する
+ */
+export function getRefBookMaskSrsMap(bookId: string): RefBookMaskSrsMap {
+  try {
+    const raw = localStorage.getItem(`${MASK_SRS_STORAGE_KEY_PREFIX}${bookId}`);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        return parsed as RefBookMaskSrsMap;
+      }
+    }
+  } catch {
+    // 破損JSON等の場合は安全に空マップへフォールバック
+  }
+  return {};
+}
+
+/**
+ * 特定カードのマスク単位SRSマップを取得する
+ */
+export function getCardMaskSrsMap(
+  bookId: string,
+  cardId: string
+): Record<string, RefBookMaskSrsEntry> {
+  const bookMap = getRefBookMaskSrsMap(bookId);
+  const cardMap = bookMap[cardId];
+  if (cardMap && typeof cardMap === 'object' && !Array.isArray(cardMap)) {
+    return cardMap;
+  }
+  return {};
+}
+
+/**
+ * マスクの現在時点における表示・学習ステータスを判定する
+ * - エントリなし: 'unseen'（赤ふせん）
+ * - lastResult === 'good' かつ復習期限前: 'mastered'（オープン＋緑枠）
+ * - lastResult === 'again' または復習期限到来済み: 'review'（黄色ふせん）
+ */
+export function getMaskLearningStatus(
+  entry: RefBookMaskSrsEntry | undefined,
+  nowMs: number = Date.now()
+): MaskLearningStatus {
+  if (!entry) return 'unseen';
+  if (entry.lastResult === 'good' && entry.nextReviewAt > nowMs) {
+    return 'mastered';
+  }
+  return 'review';
+}
+
+/**
+ * 今回操作したマスクの結果だけをバッチ更新して保存する
+ * results に含まれない未操作マスクは既存エントリを維持する
+ */
+export function recordRefBookMaskSrsBatch(
+  bookId: string,
+  cardId: string,
+  results: Record<string, MaskReviewResult>,
+  nowMs: number = Date.now()
+): Record<string, RefBookMaskSrsEntry> {
+  const bookMap = getRefBookMaskSrsMap(bookId);
+  const cardMap: Record<string, RefBookMaskSrsEntry> = { ...(bookMap[cardId] ?? {}) };
+  const reviewedAt = formatNowJst(nowMs);
+
+  for (const [maskId, result] of Object.entries(results)) {
+    const prev = cardMap[maskId];
+    let stageIndex = prev ? prev.stageIndex : 0;
+    let forgetCount = prev ? prev.forgetCount : 0;
+
+    if (result === 'again') {
+      stageIndex = 0;
+      forgetCount += 1;
+    } else {
+      // good: 未学習または前回 again なら 1日後(stageIndex=1)、前回 good なら段階昇格
+      stageIndex =
+        prev && prev.lastResult === 'good'
+          ? Math.min(stageIndex + 1, REVIEW_INTERVALS_MS.length - 1)
+          : 1;
+    }
+
+    let intervalMs = REVIEW_INTERVALS_MS[stageIndex];
+    if (forgetCount >= 2) {
+      intervalMs = Math.round(intervalMs * 0.7);
+    }
+
+    cardMap[maskId] = {
+      maskId,
+      stageIndex,
+      nextReviewAt: nowMs + intervalMs,
+      forgetCount,
+      lastResult: result,
+      lastReviewedAt: reviewedAt,
+    };
+  }
+
+  bookMap[cardId] = cardMap;
+  try {
+    localStorage.setItem(`${MASK_SRS_STORAGE_KEY_PREFIX}${bookId}`, JSON.stringify(bookMap));
+  } catch {
+    // ignore
+  }
+  return cardMap;
+}
+
+/**
+ * マスクの学習結果を保存し、カード全体の合否・次回復習日時を自動評価して記録する
+ * - 全マスクが mastered（記憶中）ならカード評価は 'good'
+ * - 1件でも unseen または review（未オープン／不安）が残っている場合は 'again'（不正解）
+ */
+export function recordRefBookCardAutoReview(
+  bookId: string,
+  cardId: string,
+  allMaskIds: string[],
+  results: Record<string, MaskReviewResult>,
+  nowMs: number = Date.now()
+): {
+  cardRating: RefBookSrsRating;
+  cardEntry: RefBookSrsEntry;
+  maskMap: Record<string, RefBookMaskSrsEntry>;
+} {
+  const maskMap = recordRefBookMaskSrsBatch(bookId, cardId, results, nowMs);
+
+  const allMastered =
+    allMaskIds.length > 0 &&
+    allMaskIds.every(maskId => getMaskLearningStatus(maskMap[maskId], nowMs) === 'mastered');
+
+  const cardRating: RefBookSrsRating = allMastered ? 'good' : 'again';
+  const cardEntry = recordRefBookSrsReview(bookId, cardId, cardRating, nowMs);
+
+  // 全マスク mastered の場合、カード内マスクの最短復習期限よりカードの次回復習が遅れないよう揃える
+  if (allMastered) {
+    let earliestMaskReview = Infinity;
+    for (const maskId of allMaskIds) {
+      const m = maskMap[maskId];
+      if (m && m.nextReviewAt < earliestMaskReview) {
+        earliestMaskReview = m.nextReviewAt;
+      }
+    }
+    if (earliestMaskReview < cardEntry.nextReviewAt) {
+      cardEntry.nextReviewAt = earliestMaskReview;
+      const srsMap = getRefBookSrsMap(bookId);
+      srsMap[cardId] = cardEntry;
+      try {
+        localStorage.setItem(`${SRS_STORAGE_KEY_PREFIX}${bookId}`, JSON.stringify(srsMap));
+      } catch {
+        // ignore
+      }
+    }
+  }
+
+  return { cardRating, cardEntry, maskMap };
 }
