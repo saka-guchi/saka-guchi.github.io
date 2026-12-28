@@ -11,11 +11,12 @@ import { useBodyScrollLock } from '../utils/use-body-scroll-lock';
 
 interface Props {
   bookId: string;
+  sessionSize?: number;
   onClose: () => void;
   onUpdate?: () => void;
 }
 
-export const ReferenceBookQuizModal: React.FC<Props> = ({ bookId, onClose, onUpdate }) => {
+export const ReferenceBookQuizModal: React.FC<Props> = ({ bookId, sessionSize = 10, onClose, onUpdate }) => {
   useBodyScrollLock();
   const bookInfo = useMemo(() => {
     return REFERENCE_BOOKS.find(b => b.id === bookId) || REFERENCE_BOOKS[0];
@@ -68,21 +69,26 @@ export const ReferenceBookQuizModal: React.FC<Props> = ({ bookId, onClose, onUpd
       },
     });
 
+    const targetCount = Math.max(1, sessionSize || 10);
+    const unmasteredLimit = Math.max(1, Math.round(targetCount * 0.8));
     const unmastered = shuffle(HISTORY_80_FIGURES.filter(fig => !masteredSet.has(fig.id)));
     const mastered = shuffle(HISTORY_80_FIGURES.filter(fig => masteredSet.has(fig.id)));
-    // 未習得を最大8問優先し、復習として習得済みも混ぜて10問構成
-    const selected = [...unmastered.slice(0, 8), ...mastered.slice(0, Math.max(2, 10 - Math.min(unmastered.length, 8)))];
-    if (selected.length < 10) {
+    // 未習得を約8割優先し、復習として習得済みも混ぜて指定問題数を構成
+    const selected = [
+      ...unmastered.slice(0, unmasteredLimit),
+      ...mastered.slice(0, Math.max(targetCount - Math.min(unmastered.length, unmasteredLimit), 0)),
+    ];
+    if (selected.length < targetCount) {
       const used = new Set(selected.map(f => f.id));
       for (const fig of [...unmastered, ...mastered]) {
-        if (!used.has(fig.id) && selected.length < 10) {
+        if (!used.has(fig.id) && selected.length < targetCount) {
           selected.push(fig);
           used.add(fig.id);
         }
       }
     }
-    return shuffle(selected.slice(0, 10)).map(prepareFig);
-  }, [bookId, sessionKey, initialPaused]);
+    return shuffle(selected.slice(0, targetCount)).map(prepareFig);
+  }, [bookId, sessionSize, sessionKey, initialPaused]);
 
   const [currentIndex, setCurrentIndex] = useState(initialPaused?.currentIndex ?? 0);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(initialPaused?.selectedAnswer ?? null);

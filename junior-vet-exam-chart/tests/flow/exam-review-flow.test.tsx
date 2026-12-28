@@ -254,7 +254,7 @@ describe('見直しページ（全画面）＆提出フロー', () => {
         <HomePage />
       </MemoryRouter>
     );
-    expect(screen.getByTestId('start-study-btn')).toHaveTextContent('▶ 診察トレーニングをはじめる（10問）');
+    expect(screen.getByTestId('start-study-btn')).toHaveTextContent('▶ 本日の診察をはじめる（10問）');
     expect(screen.getByTestId('start-extra-book-btn')).toHaveTextContent('▶ 本日の処方箋をつくる（10問）');
     expect(screen.getByTestId('start-exam-btn-2024-rika')).toHaveTextContent('🧪');
     unmount();
@@ -287,7 +287,7 @@ describe('見直しページ（全画面）＆提出フロー', () => {
         <HomePage />
       </MemoryRouter>
     );
-    expect(screen.getByTestId('start-study-btn')).toHaveTextContent('⏳ 診察トレーニングをはじめる（10問）');
+    expect(screen.getByTestId('start-study-btn')).toHaveTextContent('⏳ 本日の診察をはじめる（10問）');
     expect(screen.getByTestId('start-extra-book-btn')).toHaveTextContent('⏳ 本日の処方箋をつくる（10問）');
     expect(screen.getByTestId('start-exam-btn-2024-rika')).toHaveTextContent('⏳');
     expect(screen.getByTestId('start-exam-btn-2024-sansu')).toHaveTextContent('⏳');

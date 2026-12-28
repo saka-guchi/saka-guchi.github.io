@@ -87,6 +87,22 @@ export const HomePage: React.FC = () => {
   const [selectedExamYear, setSelectedExamYear] = useState<ExamYear>(2026);
   const [showAllExamYears, setShowAllExamYears] = useState(false);
   const [currentQuote, setCurrentQuote] = useState<InspirationalQuote>(() => getDailyQuote());
+  const [refBookQuizCount, setRefBookQuizCount] = useState<5 | 10 | 15>(() => {
+    try {
+      const v = Number(localStorage.getItem('junior_vet_refbook_quiz_count'));
+      return v === 5 || v === 10 || v === 15 ? v : 10;
+    } catch {
+      return 10;
+    }
+  });
+  const [refBookMaskCount, setRefBookMaskCount] = useState<3 | 5 | 10>(() => {
+    try {
+      const v = Number(localStorage.getItem('junior_vet_refbook_mask_count'));
+      return v === 3 || v === 5 || v === 10 ? v : 5;
+    } catch {
+      return 5;
+    }
+  });
 
   // 志望校アドバイス用ステート（JST決定論的日替わりで初期化）
   const [adviceSchoolFilter, setAdviceSchoolFilter] = useState<SchoolId | 'all'>('all');
@@ -389,8 +405,27 @@ export const HomePage: React.FC = () => {
   const dailyQuestionCount = settings.dailyQuestionCount || 10;
 
   const getStartButtonLabel = () => {
-    return `${isDailyPaused ? '⏳' : '▶'} 診察トレーニングをはじめる（${dailyQuestionCount}問）`;
+    return `${isDailyPaused ? '⏳' : '▶'} 本日の診察をはじめる（${dailyQuestionCount}問）`;
   };
+
+  const getRefBookSubjectIcon = (subject: string): string => {
+    switch (subject) {
+      case 'shakai':
+        return '🗾';
+      case 'kokugo':
+        return '📖';
+      case 'sansu':
+        return '📐';
+      case 'rika':
+        return '🧪';
+      default:
+        return '📚';
+    }
+  };
+
+  const isSelectedRefBookMask = selectedRefBook.mode === 'image_mask';
+  const selectedRefBookCount = isSelectedRefBookMask ? refBookMaskCount : refBookQuizCount;
+  const selectedRefBookUnit = isSelectedRefBookMask ? '枚' : '問';
 
   const handleStartToday = () => {
     sound.playChime();
@@ -688,9 +723,9 @@ export const HomePage: React.FC = () => {
               {/* 当日の気分に合わせた問題数クイック切替（5 / 10 / 15問） */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginTop: '8px', flexWrap: 'wrap' }}>
                 <span style={{ fontSize: '12px', color: 'var(--text-subtle)', fontWeight: 700 }}>
-                  きょうの問題数:
+                  診察数:
                 </span>
-                <div style={{ display: 'flex', gap: '6px' }} role="group" aria-label="1回の問題数">
+                <div style={{ display: 'flex', gap: '6px' }} role="group" aria-label="1回の診察数">
                   {([5, 10, 15] as const).map(cnt => {
                     const active = (settings.dailyQuestionCount || 10) === cnt;
                     return (
@@ -774,28 +809,74 @@ export const HomePage: React.FC = () => {
                       }}
                       data-testid={`select-refbook-${book.id}`}
                     >
-                      {book.coverEmoji} {book.tabLabel}
+                      {getRefBookSubjectIcon(book.subject)} {book.tabLabel}
                     </button>
                   );
                 })}
               </div>
 
-              <div className={styles.extraBookInfoRow}>
-                <span className={styles.extraBookTitle}>
-                  {selectedRefBook.coverEmoji} {selectedRefBook.shortTitle}
-                </span>
-                <span className={styles.extraSubjectPill} data-testid="extra-subject-pill">
-                  {selectedRefBook.subjectLabel.replace(/^出題教科：/, '')}
-                </span>
-              </div>
               <div className={styles.refBookSubMeta}>
                 <span>
                   マスター: {selectedRefBookProgress.masteredIds.length} / {selectedRefBook.availableQuestionsCount}
-                  {selectedRefBook.mode === 'image_mask' ? '枚' : '人'}
+                  {isSelectedRefBookMask ? '枚' : '人'}
                 </span>
-                {selectedRefBook.mode === 'image_mask' && selectedRefBookDueCount > 0 && (
+                {isSelectedRefBookMask && selectedRefBookDueCount > 0 && (
                   <span className={styles.refBookDueBadge}>🧠 復習待ち {selectedRefBookDueCount}枚</span>
                 )}
+                <span className={styles.extraSubjectPill} data-testid="extra-book-detail-pill">
+                  {selectedRefBook.shortTitle}
+                </span>
+              </div>
+
+              {/* 処方数クイック切替 */}
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginTop: '8px', flexWrap: 'wrap' }}>
+                <span style={{ fontSize: '12px', color: 'var(--text-subtle)', fontWeight: 700 }}>
+                  処方数:
+                </span>
+                <div style={{ display: 'flex', gap: '6px' }} role="group" aria-label="1回の処方数">
+                  {(isSelectedRefBookMask ? ([3, 5, 10] as const) : ([5, 10, 15] as const)).map(cnt => {
+                    const active = selectedRefBookCount === cnt;
+                    const isLight = isSelectedRefBookMask ? cnt === 3 : cnt === 5;
+                    return (
+                      <button
+                        key={cnt}
+                        type="button"
+                        onClick={() => {
+                          sound.playPop();
+                          if (isSelectedRefBookMask) {
+                            setRefBookMaskCount(cnt as 3 | 5 | 10);
+                            try {
+                              localStorage.setItem('junior_vet_refbook_mask_count', String(cnt));
+                            } catch {
+                              // ignore
+                            }
+                          } else {
+                            setRefBookQuizCount(cnt as 5 | 10 | 15);
+                            try {
+                              localStorage.setItem('junior_vet_refbook_quiz_count', String(cnt));
+                            } catch {
+                              // ignore
+                            }
+                          }
+                        }}
+                        aria-pressed={active}
+                        data-testid={`refbook-count-${cnt}`}
+                        style={{
+                          padding: '4px 10px',
+                          borderRadius: '999px',
+                          border: active ? '1.5px solid var(--color-action)' : '1px solid var(--border)',
+                          background: active ? 'var(--primary-weak)' : 'var(--surface)',
+                          color: active ? 'var(--color-action)' : 'var(--text-subtle)',
+                          fontSize: '12px',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        {isLight ? `${cnt}${selectedRefBookUnit}（軽め）` : `${cnt}${selectedRefBookUnit}`}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
 
@@ -810,7 +891,7 @@ export const HomePage: React.FC = () => {
                 }}
                 data-testid="start-extra-book-btn"
               >
-                {isRefBookPaused ? '⏳' : '▶'} 本日の処方箋をつくる（{selectedRefBook.sessionUnitLabel || '10問'}）
+                {isRefBookPaused ? '⏳' : '▶'} 本日の処方箋をつくる（{selectedRefBookCount}{selectedRefBookUnit}）
               </button>
             </div>
           </section>        </div>
@@ -1605,12 +1686,14 @@ export const HomePage: React.FC = () => {
           {REFERENCE_BOOKS.find(b => b.id === activeRefBookId)?.mode === 'image_mask' ? (
             <ImageMaskStudyModal
               bookId={activeRefBookId}
+              sessionSize={refBookMaskCount}
               onClose={() => setActiveRefBookId(null)}
               onUpdate={() => setRefBookTick(t => t + 1)}
             />
           ) : (
             <ReferenceBookQuizModal
               bookId={activeRefBookId}
+              sessionSize={refBookQuizCount}
               onClose={() => setActiveRefBookId(null)}
               onUpdate={() => setRefBookTick(t => t + 1)}
             />
