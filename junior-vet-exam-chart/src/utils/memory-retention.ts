@@ -58,10 +58,12 @@ export function getMemoryRetention(skillId: string, nowMs: number = Date.now()):
 export function boostMemoryRetention(
   skillId: string,
   boostAmount: number = 20,
-  nowMs: number = Date.now()
+  nowMs: number = Date.now(),
+  maxCap: number = 100
 ): number {
   const current = getMemoryRetention(skillId, nowMs);
-  const next = Math.min(100, current + boostAmount);
+  const effectiveCap = Math.max(current, Math.min(100, maxCap));
+  const next = Math.min(effectiveCap, current + boostAmount);
 
   try {
     localStorage.setItem(`${STORAGE_PREFIX}${skillId}`, String(next));
@@ -74,6 +76,24 @@ export function boostMemoryRetention(
     // ignore
   }
 
+  return next;
+}
+
+/**
+ * 暗記カードで「まだあやしい」を選んだ際に記憶ブーストを下げて復習優先度を高める
+ */
+export function recordFlashcardMissed(skillId: string, nowMs: number = Date.now()): number {
+  const current = getMemoryRetention(skillId, nowMs);
+  const next = Math.max(10, Math.min(current, 40) - 10);
+  try {
+    localStorage.setItem(`${STORAGE_PREFIX}${skillId}`, String(next));
+    localStorage.setItem(`${TS_STORAGE_PREFIX}${skillId}`, String(nowMs));
+    window.dispatchEvent(
+      new CustomEvent('memory-retention-updated', { detail: { skillId, retention: next } })
+    );
+  } catch {
+    // ignore
+  }
   return next;
 }
 

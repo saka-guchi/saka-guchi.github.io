@@ -118,9 +118,9 @@ export function selectSmartDailyQuestions(
 
   // 過去問リベンジがある場合は先頭付近に配置し、残りをシャッフル。
   // 復習問題で正解位置を覚えてしまわないよう、複数選択の選択肢も毎回再シャッフルする。
-  const examRevengeList = selected.filter(q => reasons[q.id] === 'exam_revenge');
-  const otherList = selected.filter(q => reasons[q.id] !== 'exam_revenge');
-  const ordered = [...shuffleArray(examRevengeList), ...shuffleArray(otherList)].map(q => {
+  const examRevengeList = shuffleArray(selected.filter(q => reasons[q.id] === 'exam_revenge'));
+  const otherList = shuffleArray(selected.filter(q => reasons[q.id] !== 'exam_revenge'));
+  const ordered = [...examRevengeList, ...otherList].map(q => {
     if (q.choices && q.choices.length >= 2 && q.format !== 'ordering') {
       return { ...q, choices: shuffleArray(q.choices) };
     }

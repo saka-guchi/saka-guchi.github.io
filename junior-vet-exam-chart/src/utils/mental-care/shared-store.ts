@@ -106,6 +106,7 @@ export function acknowledgeCareSignal(): void {
       ...signal,
       active: false,
     });
+    recordParentAuditLog('care_signal_ack');
   }
 }
 
@@ -212,9 +213,12 @@ export function resetParentPinAndSharedData(): void {
   if (typeof window === 'undefined' || !window.localStorage) return;
   try {
     window.localStorage.removeItem(MENTAL_STORAGE_KEYS.META_PARENT_PIN);
+    window.localStorage.removeItem(MENTAL_STORAGE_KEYS.SHARED_WEATHER_DAILY);
+    window.localStorage.removeItem(MENTAL_STORAGE_KEYS.SHARED_WEEKLY_SUMMARY);
     window.localStorage.removeItem(MENTAL_STORAGE_KEYS.SHARED_PARENT_REQUESTS);
     window.localStorage.removeItem(MENTAL_STORAGE_KEYS.SHARED_CARE_CARDS);
     window.localStorage.removeItem(MENTAL_STORAGE_KEYS.SHARED_CARE_SIGNALS);
+    recordParentAuditLog('pin_reset');
   } catch (e) {
     console.error('[shared-store] Failed to reset parent PIN:', e);
   }

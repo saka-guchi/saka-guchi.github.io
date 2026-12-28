@@ -75,7 +75,7 @@ export async function hashPin(pin: string, saltHex: string, iterations: number =
     {
       name: 'PBKDF2',
       salt: salt as BufferSource,
-      iterations: PBKDF2_ITERATIONS,
+      iterations,
       hash: 'SHA-256',
     },
     baseKey,
@@ -105,7 +105,7 @@ export async function deriveKeyFromPin(pin: string, saltHex: string, iterations:
     {
       name: 'PBKDF2',
       salt: salt as BufferSource,
-      iterations: PBKDF2_ITERATIONS,
+      iterations,
       hash: 'SHA-256',
     },
     baseKey,

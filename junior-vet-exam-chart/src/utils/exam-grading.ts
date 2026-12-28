@@ -55,14 +55,21 @@ export function toggleMultiChoiceSymbol(
 }
 
 /**
- * 数値・分数文字列から純粋な数値部分（例: "36g" -> "36", "毎秒20m" -> "20"）を取り出す補助関数
+ * カタカナをひらがなへ正規化（語句問題での「アブラナ」vs「あぶらな」等のかな表記ゆれ吸収用）
+ */
+function kataToHira(text: string): string {
+  return text.replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+}
+
+/**
+ * 数値・分数文字列から純粋な数値部分（例: "約36g" -> "36", "毎秒20m" -> "20"）を取り出す補助関数
  */
 function stripCommonUnits(normalized: string): string {
   return normalized
     .replace(/\s+/g, '')
-    .replace(/^毎[秒分時]/, '')
+    .replace(/^(約|およそ|毎[秒分時])/, '')
     .replace(
-      /(cm\/秒|m\/秒|km\/時|cm²|cm2|cm³|cm3|cm|mm|km|m|kg|mg|g|ml|l|円|人|個|本|回転|回目|回|日目|日間|日|週間後|秒後|秒|分後|分|時間|度|°|種類|通り|か所|番目|試合|問|点|枚|歳|才|倍|組|匹|頭|羽|株|粒|つ|%|％)$/i,
+      /(cm\/秒|m\/秒|km\/時|cm²|cm2|cm³|cm3|cm|mm|km|m|kg|mg|g|ml|dl|l|ミリリットル|デシリットル|リットル|℃|°c|円|人|個|本|回転|回目|回|日目|日間|日|週間後|秒後|秒|分後|分|時間|度|°|種類|通り|か所|番目|試合|問|点|枚|歳|才|倍|組|匹|頭|羽|株|粒|つ|%|％)$/i,
       ''
     )
     .replace(/,/g, '')
@@ -110,9 +117,15 @@ export function evaluateSlotAnswer(
   // 2. 通常の一致判定（全角半角・大文字小文字・内部スペースを正規化）
   const normUser = normalizeAnswerText(userTrimmed);
   const compactUser = normUser.replace(/\s+/g, '');
+  const hiraUser = kataToHira(compactUser);
   for (const cand of candidates) {
     const normCand = normalizeAnswerText(cand);
-    if (normUser === normCand || compactUser === normCand.replace(/\s+/g, '')) {
+    const compactCand = normCand.replace(/\s+/g, '');
+    if (normUser === normCand || compactUser === compactCand) {
+      return true;
+    }
+    // 語句問題(term)ではひらがな⇔カタカナの表記ゆれを吸収（漢字書き取りは漢字とかなで不一致のまま保護）
+    if (slot.answerType === 'term' && hiraUser === kataToHira(compactCand)) {
       return true;
     }
   }

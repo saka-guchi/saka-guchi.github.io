@@ -8,6 +8,7 @@ import {
   type PointsSource,
 } from '../utils/points-manager';
 import { getJstDateString } from '../utils/progress-analytics';
+import { useAppStore } from '../store/appStore';
 import { sound } from '../utils/sound-effects';
 import styles from './PointsNotebookModal.module.css';
 
@@ -17,6 +18,9 @@ interface PointsNotebookModalProps {
 
 export const PointsNotebookModal: React.FC<PointsNotebookModalProps> = ({ onClose }) => {
   useBodyScrollLock();
+  const { settings } = useAppStore();
+  // 設定された1日の問題数に連動した日次目標（5問→4こ / 10問→8こ / 15問→12こ）
+  const dailyPointsGoal = Math.max(4, Math.round((settings.dailyQuestionCount || 10) * 0.8));
   const summary = useMemo(() => getPointsSummary(), []);
   const dailyMap = useMemo(() => getDailyPointsMap(), []);
   const todayJst = useMemo(() => getJstDateString(new Date()), []);
@@ -101,10 +105,10 @@ export const PointsNotebookModal: React.FC<PointsNotebookModalProps> = ({ onClos
             <div className={`${styles.pointStatBox} ${styles.statBoxToday}`} data-testid="today-points-box">
               <div className={styles.statBoxLabel}>
                 <span>🐾 きょうの元気のもと</span>
-                {summary.todayPoints >= 8 ? (
+                {summary.todayPoints >= dailyPointsGoal ? (
                   <span className={styles.todayGoalBadge}>🎯 目標達成！</span>
                 ) : (
-                  <span style={{ fontSize: '11px', color: '#64748b' }}>目指せ8こ以上</span>
+                  <span style={{ fontSize: '11px', color: '#64748b' }}>目指せ{dailyPointsGoal}こ以上</span>
                 )}
               </div>
               <div className={styles.statBoxValue} style={{ color: '#059669' }}>

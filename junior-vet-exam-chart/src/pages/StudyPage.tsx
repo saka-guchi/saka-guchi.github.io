@@ -97,6 +97,7 @@ export const StudyPage: React.FC = () => {
   const [reportComment, setReportComment] = useState('');
   const [reportSuccess, setReportSuccess] = useState(false);
 
+  const prevSubjectRef = useRef<string | null>(null);
   useEffect(() => {
     if (!currentQ) return;
     questionShownAtRef.current = Date.now();
@@ -108,9 +109,12 @@ export const StudyPage: React.FC = () => {
     setShowScanModal(false);
     setReportSuccess(false);
     setReportComment('');
-    // 教科が変わった際などの手書きエリア推奨開閉
-    if (currentQ.subject === 'sansu' || currentQ.subject === 'rika') {
-      setIsScratchPadOpen(true);
+    // 教科が切り替わった時だけ手書きエリアを推奨オープン（同一教科内で手動クローズした意図は維持）
+    if (prevSubjectRef.current !== currentQ.subject) {
+      prevSubjectRef.current = currentQ.subject;
+      if (currentQ.subject === 'sansu' || currentQ.subject === 'rika') {
+        setIsScratchPadOpen(true);
+      }
     }
   }, [currentQ?.id, defaultWait]);
 
@@ -764,7 +768,14 @@ export const StudyPage: React.FC = () => {
             </button>
           </div>
         ) : currentAnswered ? (
-          <div style={{ width: '100%', display: 'flex', justifyContent: 'flex-end' }}>
+          <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+            {!currentIsCorrect ? (
+              <span style={{ fontSize: '12px', color: 'var(--text-subtle)', fontWeight: 700 }}>
+                🔁 この問題は忘却曲線がベストなタイミングでまた復習に出してくれるよ
+              </span>
+            ) : (
+              <span />
+            )}
             <button
               className={styles.mainBtn}
               onClick={handleNext}

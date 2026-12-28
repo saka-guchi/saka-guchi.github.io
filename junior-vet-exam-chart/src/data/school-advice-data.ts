@@ -88,7 +88,6 @@ export const SCHOOL_ADVICE_DATA: Record<SchoolId, SchoolAdviceData> = {
         rubyTitle: [
           { text: '📕 ' },
           { text: '国語', ruby: 'こくご' },
-          { text: '（こくご）' },
         ],
         doctorTitle: 'こころ・問診指導医',
         doctorAvatar: '🐱',
@@ -140,7 +139,6 @@ export const SCHOOL_ADVICE_DATA: Record<SchoolId, SchoolAdviceData> = {
         rubyTitle: [
           { text: '📘 ' },
           { text: '算数', ruby: 'さんすう' },
-          { text: '（さんすう）' },
         ],
         doctorTitle: 'バイタル・精密検査指導医',
         doctorAvatar: '🦉',
@@ -187,7 +185,6 @@ export const SCHOOL_ADVICE_DATA: Record<SchoolId, SchoolAdviceData> = {
         rubyTitle: [
           { text: '📗 ' },
           { text: '理科', ruby: 'りか' },
-          { text: '（りか）' },
         ],
         doctorTitle: 'ラボ・生体研究指導医',
         doctorAvatar: '🐬',
@@ -234,7 +231,6 @@ export const SCHOOL_ADVICE_DATA: Record<SchoolId, SchoolAdviceData> = {
         rubyTitle: [
           { text: '📙 ' },
           { text: '社会', ruby: 'しゃかい' },
-          { text: '（しゃかい）' },
         ],
         doctorTitle: '環境・往診調査指導医',
         doctorAvatar: '🐕',

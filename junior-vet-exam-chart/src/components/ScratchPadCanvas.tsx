@@ -43,6 +43,7 @@ export const ScratchPadCanvas: React.FC<ScratchPadCanvasProps> = ({
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const [strokes, setStrokes] = useState<Stroke[]>(() => initialStrokes ? [...initialStrokes] : []);
   const currentStrokeRef = useRef<Stroke | null>(null);
+  const clearedStrokesRef = useRef<Stroke[] | null>(null);
 
   // 再描画関数
   const redrawAllStrokes = useCallback((ctx: CanvasRenderingContext2D, strokeList: Stroke[]) => {
@@ -232,7 +233,22 @@ export const ScratchPadCanvas: React.FC<ScratchPadCanvasProps> = ({
   };
 
   const handleUndo = () => {
-    if (strokes.length === 0) return;
+    if (strokes.length === 0) {
+      // 全消去直後の誤タップ救済：消去前のストロークを復元
+      if (clearedStrokesRef.current && clearedStrokesRef.current.length > 0) {
+        const restored = clearedStrokesRef.current;
+        clearedStrokesRef.current = null;
+        setStrokes(restored);
+        onStrokesChange?.(restored);
+        const canvas = canvasRef.current;
+        if (canvas) {
+          const ctx = canvas.getContext('2d');
+          if (ctx) redrawAllStrokes(ctx, restored);
+        }
+      }
+      return;
+    }
+    clearedStrokesRef.current = null;
     const updated = strokes.slice(0, -1);
     setStrokes(updated);
     onStrokesChange?.(updated);
@@ -244,6 +260,9 @@ export const ScratchPadCanvas: React.FC<ScratchPadCanvasProps> = ({
   };
 
   const handleClear = () => {
+    if (strokes.length > 0) {
+      clearedStrokesRef.current = strokes;
+    }
     setStrokes([]);
     onStrokesChange?.([]);
     const canvas = canvasRef.current;

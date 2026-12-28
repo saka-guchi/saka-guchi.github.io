@@ -33,6 +33,7 @@ import {
   lockChild,
   setChildLock,
   disableChildLock,
+  resetChildLockAndWipePrivate,
   getPromisesAgreedMeta,
   agreeToPromises,
   OFFICIAL_CRISIS_CONTACTS,
@@ -63,6 +64,7 @@ export const MentalCarePage: React.FC = () => {
   const [showLockModal, setShowLockModal] = useState(false);
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState('');
+  const [showResetLockConfirm, setShowResetLockConfirm] = useState(false);
 
   // 1. お天気チェックイン状態
   const [selectedWeather, setSelectedWeather] = useState<WeatherType>('sunny');
@@ -124,7 +126,20 @@ export const MentalCarePage: React.FC = () => {
     }).format(new Date()).replace(/\//g, '-');
   };
 
+  const ensureUnlockedForWrite = (): boolean => {
+    if (isChildLockEnabled() && !isChildUnlocked()) {
+      setShowLockModal(true);
+      setPinError('ひみつのカギを解除してから記録してね');
+      return false;
+    }
+    return true;
+  };
+
   const loadAllData = async () => {
+    if (isChildLockEnabled() && !isChildUnlocked()) {
+      setShowLockModal(true);
+      return;
+    }
     try {
       const weatherMap = await getPrivateWeatherDetails();
       if (!isMountedRef.current) return;
@@ -177,6 +192,7 @@ export const MentalCarePage: React.FC = () => {
 
   // お天気チェックイン保存
   const handleSaveWeather = async (weather: WeatherType) => {
+    if (!ensureUnlockedForWrite()) return;
     sound.playAnimalHappy();
     setSelectedWeather(weather);
     setWeatherToast(`お天気を記録したよ！ ${shareWithParent ? '🌤️' : '🔒'}`);
@@ -208,6 +224,7 @@ export const MentalCarePage: React.FC = () => {
 
   // おうちの人へのお願い（選択・解除トグル）
   const handleToggleParentRequest = async (type: ParentRequestType) => {
+    if (!ensureUnlockedForWrite()) return;
     sound.playPop();
     const nextRequest = selectedParentRequest === type ? undefined : type;
     setSelectedParentRequest(nextRequest);
@@ -238,6 +255,7 @@ export const MentalCarePage: React.FC = () => {
   // モヤモヤ仕分けの追加
   const handleAddSortingCard = async (targetBox?: SortingBoxType) => {
     if (!newCardText.trim()) return;
+    if (!ensureUnlockedForWrite()) return;
     const box = targetBox || selectedSortBox;
     sound.playPop();
     const textToAdd = newCardText.trim();
@@ -267,6 +285,7 @@ export const MentalCarePage: React.FC = () => {
 
   // モヤモヤ仕分けカードの削除（キャンセル・取り消し）
   const handleDeleteSortingCard = async (cardId: string) => {
+    if (!ensureUnlockedForWrite()) return;
     sound.playPop();
     setSortingCards((prev) => prev.filter((c) => c.id !== cardId));
     await deleteSortingCard(cardId);
@@ -275,6 +294,7 @@ export const MentalCarePage: React.FC = () => {
 
   // モヤモヤ仕分けカードの箱移動
   const handleMoveSortingCard = async (cardId: string, newBox: SortingBoxType) => {
+    if (!ensureUnlockedForWrite()) return;
     sound.playPop();
     setSortingCards((prev) =>
       prev.map((c) => (c.id === cardId ? { ...c, box: newBox } : c))
@@ -346,6 +366,7 @@ export const MentalCarePage: React.FC = () => {
 
   // サンプルカードの振り分け
   const handleSortSampleCard = async (box: SortingBoxType) => {
+    if (!ensureUnlockedForWrite()) return;
     sound.playPop();
     const sample = INITIAL_SORTING_CARDS[sortingSampleIndex % INITIAL_SORTING_CARDS.length];
     setLastSortedFeedback({
@@ -405,6 +426,7 @@ export const MentalCarePage: React.FC = () => {
 
   // マイお守り登録トグル
   const handleToggleSaveCoping = async (recipe: CopingRecipe) => {
+    if (!ensureUnlockedForWrite()) return;
     sound.playPop();
     const newSet = new Set(savedCopingSet);
     if (newSet.has(recipe.id)) {
@@ -424,6 +446,7 @@ export const MentalCarePage: React.FC = () => {
   // お守り効果の記録
   const handleRecordCopingFeedback = async (effect: CopingEffectLevel) => {
     if (!activeTimerCoping) return;
+    if (!ensureUnlockedForWrite()) return;
     await recordCopingEffect({
       copingId: activeTimerCoping.id,
       category: activeTimerCoping.category,
@@ -1485,6 +1508,7 @@ export const MentalCarePage: React.FC = () => {
                 style={{ background: '#64748B', flex: 1 }}
                 onClick={() => {
                   setShowLockModal(false);
+                  setShowResetLockConfirm(false);
                   setPinInput('');
                   setPinError('');
                 }}
@@ -1500,6 +1524,61 @@ export const MentalCarePage: React.FC = () => {
                 決定する
               </button>
             </div>
+            {isChildLockEnabled() && !isChildUnlocked() && (
+              <div style={{ marginTop: '12px', paddingTop: '10px', borderTop: '1px solid #E2E8F0', width: '100%', textAlign: 'center' }}>
+                {!showResetLockConfirm ? (
+                  <button
+                    type="button"
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      color: '#64748B',
+                      fontSize: '12px',
+                      textDecoration: 'underline',
+                      cursor: 'pointer',
+                    }}
+                    onClick={() => setShowResetLockConfirm(true)}
+                    data-testid="child-lock-forgot-btn"
+                  >
+                    4桁の番号をわすれてしまったとき
+                  </button>
+                ) : (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', background: '#FEF2F2', border: '1px solid #FECACA', borderRadius: '10px', padding: '10px' }}>
+                    <p style={{ margin: 0, fontSize: '12px', color: '#991B1B', lineHeight: 1.5 }}>
+                      番号をリセットすると、暗号化されていた自分だけのメモやカードは消えて最初からになります。
+                    </p>
+                    <div style={{ display: 'flex', gap: '8px' }}>
+                      <button
+                        type="button"
+                        style={{ flex: 1, padding: '6px 10px', borderRadius: '8px', border: '1px solid #CBD5E1', background: '#FFF', fontSize: '12px', cursor: 'pointer' }}
+                        onClick={() => setShowResetLockConfirm(false)}
+                      >
+                        やめる
+                      </button>
+                      <button
+                        type="button"
+                        style={{ flex: 1, padding: '6px 10px', borderRadius: '8px', border: 'none', background: '#DC2626', color: '#FFF', fontWeight: 700, fontSize: '12px', cursor: 'pointer' }}
+                        data-testid="child-lock-confirm-reset-btn"
+                        onClick={async () => {
+                          resetChildLockAndWipePrivate();
+                          setShowResetLockConfirm(false);
+                          setShowLockModal(false);
+                          setPinInput('');
+                          setPinError('');
+                          setSortingCards([]);
+                          setCopingRecords({});
+                          setSavedCopingSet(new Set());
+                          setCompletedTopicAnswers({});
+                          await loadAllData();
+                        }}
+                      >
+                        リセットして解除
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </div>
       )}

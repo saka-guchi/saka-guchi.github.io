@@ -596,8 +596,13 @@ export const ExamReviewPage: React.FC<ExamReviewPageProps> = ({
                               {/* 3段目: ルーブリックチェックボックス */}
                               <div className={styles.rubricBox}>
                                 <div className={styles.rubricInstruction}>
-                                  書けていたらチェックしてね
+                                  書けていたらチェックしてね（すべてチェックでせいかい）
                                 </div>
+                                {!userAns && !isFinalized && (
+                                  <div style={{ fontSize: '11px', color: '#b45309', marginBottom: '6px', fontWeight: 700 }}>
+                                    ※ 未入力です。書いていない場合は「どれも書けなかった」を押してね
+                                  </div>
+                                )}
                                 <div className={styles.rubricList}>
                                   {slot.rubricItems?.map((item: string, rIdx: number) => {
                                     const isChecked = !!rubricChecks[slot.id]?.[rIdx];

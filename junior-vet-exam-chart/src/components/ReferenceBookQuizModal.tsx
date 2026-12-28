@@ -44,33 +44,44 @@ export const ReferenceBookQuizModal: React.FC<Props> = ({ bookId, onClose, onUpd
     }
   });
 
-  // セッション用に10問シャッフル抽出し、各問題の選択肢（ア〜エ）も確実にランダムシャッフル
+  // セッション用に10問を未習得・苦手優先で抽出し、各問題の選択肢（ア〜エ）も確実にランダムシャッフル
   const sessionQuestions = useMemo(() => {
     if (sessionKey === 0 && initialPaused?.sessionQuestions) {
       return initialPaused.sessionQuestions;
     }
-    const list = HISTORY_80_FIGURES.map(fig => {
-      // 選択肢の配列をシャッフル（正解位置が「ア」固定になるのを防ぐ）
-      const shuffledChoices = [...fig.question.choices];
-      for (let i = shuffledChoices.length - 1; i > 0; i--) {
+    const shuffle = <T,>(arr: T[]): T[] => {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [shuffledChoices[i], shuffledChoices[j]] = [shuffledChoices[j], shuffledChoices[i]];
+        [copy[i], copy[j]] = [copy[j], copy[i]];
       }
-      return {
-        ...fig,
-        question: {
-          ...fig.question,
-          choices: shuffledChoices,
-        },
-      };
+      return copy;
+    };
+
+    const currentProgress = getRefBookProgress(bookId);
+    const masteredSet = new Set(currentProgress.masteredIds || []);
+    const prepareFig = (fig: HistoryFigureData): HistoryFigureData => ({
+      ...fig,
+      question: {
+        ...fig.question,
+        choices: shuffle(fig.question.choices),
+      },
     });
 
-    // 出題する10問もシャッフル
-    for (let i = list.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [list[i], list[j]] = [list[j], list[i]];
+    const unmastered = shuffle(HISTORY_80_FIGURES.filter(fig => !masteredSet.has(fig.id)));
+    const mastered = shuffle(HISTORY_80_FIGURES.filter(fig => masteredSet.has(fig.id)));
+    // 未習得を最大8問優先し、復習として習得済みも混ぜて10問構成
+    const selected = [...unmastered.slice(0, 8), ...mastered.slice(0, Math.max(2, 10 - Math.min(unmastered.length, 8)))];
+    if (selected.length < 10) {
+      const used = new Set(selected.map(f => f.id));
+      for (const fig of [...unmastered, ...mastered]) {
+        if (!used.has(fig.id) && selected.length < 10) {
+          selected.push(fig);
+          used.add(fig.id);
+        }
+      }
     }
-    return list.slice(0, 10);
+    return shuffle(selected.slice(0, 10)).map(prepareFig);
   }, [bookId, sessionKey, initialPaused]);
 
   const [currentIndex, setCurrentIndex] = useState(initialPaused?.currentIndex ?? 0);
@@ -140,17 +151,21 @@ export const ReferenceBookQuizModal: React.FC<Props> = ({ bookId, onClose, onUpd
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && !isPaused) {
         e.preventDefault();
-        setIsPaused(true);
+        if (isFinished) {
+          onClose();
+        } else {
+          setIsPaused(true);
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isPaused]);
+  }, [isPaused, isFinished, onClose]);
 
   return (
     <div
       className={styles.overlay}
-      onClick={() => setIsPaused(true)}
+      onClick={() => (isFinished ? onClose() : setIsPaused(true))}
       role="dialog"
       aria-modal="true"
       aria-label={bookInfo.shortTitle}
@@ -164,7 +179,11 @@ export const ReferenceBookQuizModal: React.FC<Props> = ({ bookId, onClose, onUpd
               className={styles.backBtn}
               onClick={() => {
                 sound.playPop();
-                setIsPaused(true);
+                if (isFinished) {
+                  onClose();
+                } else {
+                  setIsPaused(true);
+                }
               }}
               aria-label="ホームへ戻る"
               data-testid="refbook-back-btn"

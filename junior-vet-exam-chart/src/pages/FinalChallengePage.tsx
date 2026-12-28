@@ -217,8 +217,27 @@ export const FinalChallengePage: React.FC = () => {
     return () => clearInterval(timer);
   }, [currentSubject, viewModeState, showCertModal, isPaused]);
 
+  // 残り5分・残り1分の控えめな時間通知
+  const [timeNotice, setTimeNotice] = useState<string | null>(null);
+  const currentSecondsLeft = subjectTimes[currentSubject] ?? 1;
+  useEffect(() => {
+    if (viewModeState !== 'answering' || isPaused) return;
+    if (currentSecondsLeft === 300) {
+      sound.playPop();
+      setTimeNotice('⏰ 残り5分です。見直しや記述の仕上げを進めよう！');
+      const t = setTimeout(() => setTimeNotice(null), 5000);
+      return () => clearTimeout(t);
+    }
+    if (currentSecondsLeft === 60) {
+      sound.playPop();
+      setTimeNotice('⏰ 残り1分です！空欄がないかチェックしよう！');
+      const t = setTimeout(() => setTimeNotice(null), 5000);
+      return () => clearTimeout(t);
+    }
+  }, [currentSecondsLeft, viewModeState, isPaused]);
+
   // 制限時間0: ダイアログなしで自動提出（提出処理は1回だけ）
-  const timeIsUp = (subjectTimes[currentSubject] ?? 1) <= 0;
+  const timeIsUp = currentSecondsLeft <= 0;
   useEffect(() => {
     if (timeIsUp && viewModeState === 'answering') {
       sound.playPop();
@@ -620,6 +639,25 @@ export const FinalChallengePage: React.FC = () => {
         </div>
       </header>
 
+      {timeNotice && (
+        <div
+          role="status"
+          aria-live="polite"
+          style={{
+            background: '#fffbeb',
+            borderBottom: '1px solid #fde68a',
+            color: '#92400e',
+            fontSize: '13px',
+            fontWeight: 700,
+            padding: '8px 16px',
+            textAlign: 'center',
+          }}
+          data-testid="exam-time-notice"
+        >
+          {timeNotice}
+        </div>
+      )}
+
       <main className={styles.main}>
         {/* モバイル（スマホ）専用: 問題用紙と解答用紙のワンタップ切り替えタブ */}
         <div className={styles.mobileTabNav} role="tablist">
@@ -764,7 +802,7 @@ export const FinalChallengePage: React.FC = () => {
                               id={`kanji-input-${slot.id}`}
                               name={`kanji_${slot.id}`}
                               type="text"
-                              placeholder={slot.id.endsWith('01') || slot.id.endsWith('02') || slot.id.endsWith('03') || slot.id.endsWith('04') || slot.id.endsWith('05') ? '漢字を入力' : 'ひらがなで入力'}
+                              placeholder={/^[ぁ-んー\s]+$/.test((slot.correctAnswer || '').trim()) ? 'ひらがなで入力' : '漢字を入力'}
                               className={styles.textInput}
                               style={{ height: '38px', fontSize: '14px' }}
                               value={answers[slot.id] || ''}
@@ -803,10 +841,10 @@ export const FinalChallengePage: React.FC = () => {
                               type="button"
                               className={styles.jumpUnderlineBtn}
                               onClick={() => handleJumpToUnderline(slot.id)}
-                              title="問題用紙の該当する傍線部へジャンプします"
+                              title="問題用紙の該当ページへジャンプします"
                               data-testid={`jump-btn-${slot.id}`}
                             >
-                              📍 傍線部を見る
+                              {viewMode === 'image' ? `📄 p.${kokugoUnderlinePages[slot.id]?.page}を見る` : '📍 傍線部を見る'}
                             </button>
                           )}
                         </div>
@@ -848,8 +886,8 @@ export const FinalChallengePage: React.FC = () => {
                             id={`numeric-input-${slot.id}`}
                             name={`numeric_${slot.id}`}
                             type="text"
-                            inputMode="text"
-                            placeholder="数値・分数を入力（例: 12、5/6）"
+                            inputMode={(slot.correctAnswer || '').includes('/') ? 'text' : 'decimal'}
+                            placeholder={(slot.correctAnswer || '').includes('/') ? '数値・分数を入力（例: 12、5/6）' : '数値を入力（例: 12、3.5）'}
                             className={styles.textInput}
                             value={currentAns}
                             onChange={e => handleInputChange(slot.id, e.target.value)}

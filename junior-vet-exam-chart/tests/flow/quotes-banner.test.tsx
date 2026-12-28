@@ -20,9 +20,9 @@ describe('HomePage - ミケちゃんの世界の名言バナー UI結合テス�
 
     // カテゴリフィルターピルが表示されていること
     expect(withinBanner.getByRole('button', { name: '🌟 すべて' })).toBeInTheDocument();
-    expect(withinBanner.getByRole('button', { name: '🔥 渇！気合' })).toBeInTheDocument();
+    expect(withinBanner.getByRole('button', { name: '🔥 喝！気合' })).toBeInTheDocument();
     expect(withinBanner.getByRole('button', { name: '🌸 心のお守り' })).toBeInTheDocument();
-    expect(withinBanner.getByRole('button', { name: '📚 入試頻出' })).toBeInTheDocument();
+    expect(withinBanner.getByRole('button', { name: '📚 入試でよく出る' })).toBeInTheDocument();
 
     // 別の名言を聞くボタン
     const nextBtn = withinBanner.getByRole('button', { name: '別の名言を聞く' });
@@ -47,10 +47,10 @@ describe('HomePage - ミケちゃんの世界の名言バナー UI結合テス�
     const banner = screen.getByTestId('mentor-quote-bar');
     expect(banner.textContent).toContain('🌸 心のお守り');
 
-    // 「🔥 渇！気合」をクリック
-    const gritBtn = screen.getByRole('button', { name: '🔥 渇！気合' });
+    // 「🔥 喝！気合」をクリック
+    const gritBtn = screen.getByRole('button', { name: '🔥 喝！気合' });
     fireEvent.click(gritBtn);
-    expect(banner.textContent).toContain('🔥 渇！気合');
+    expect(banner.textContent).toContain('🔥 喝！気合');
   });
 
   it('switches quote when clicking "別の名言を聞く" or avatar', () => {

@@ -129,6 +129,20 @@ const formatExamDateTime = (timestamp: number) => {
   }).format(new Date(timestamp));
 };
 
+// JST 日付 (YYYY-MM-DD)
+const formatIsoToJstDate = (isoOrDateStr?: string): string => {
+  if (!isoOrDateStr) return '';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(isoOrDateStr)) return isoOrDateStr;
+  const d = new Date(isoOrDateStr);
+  if (Number.isNaN(d.getTime())) return isoOrDateStr.split('T')[0];
+  return new Intl.DateTimeFormat('ja-JP', {
+    timeZone: 'Asia/Tokyo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(d).replace(/\//g, '-');
+};
+
 export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
   onClose,
   onStartWeaknessQuiz,
@@ -258,6 +272,7 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
     sound.playPop();
     acknowledgeCareSignal();
     setCareSignal(getSharedCareSignal());
+    setAuditLogs(getParentAuditLogs());
   };
 
   // PINロック解除
@@ -469,19 +484,16 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
       skillId: skill.id,
       subjectLabel: skill.subject === 'rika' ? '🧪 理科' : skill.subject === 'sansu' ? '📐 算数' : skill.subject === 'shakai' ? '🗾 社会' : '📖 国語',
       title: skill.title,
-      tip: enhancement?.flashCard.tip || skill.nextGoalHint || '基本の考え方をしっかり整理しよう。',
-      examPoint: enhancement?.flashCard.examPoint || '',
-      question: enhancement?.flashCard.question || `【${skill.title}】の重要ポイントを説明し、解法の道筋を書きなさい。`,
-      answer: enhancement?.flashCard.answer || '基本解説を参照',
+      tip: enhancement?.flashCard.tip || skill.nextGoalHint || `「${skill.title}」の基本用語と図・手順のつながりを声に出して確認しましょう。`,
+      examPoint: enhancement?.flashCard.examPoint || (skill.nextGoalHint ? `目標: ${skill.nextGoalHint}` : ''),
+      question: enhancement?.flashCard.question || `【${skill.title}】でよく出る大事なポイントや解き方を、自分の言葉で説明してみよう。`,
+      answer: enhancement?.flashCard.answer || skill.nextGoalHint || `「${skill.title}」の症例特訓・要点暗記カードで正解を確認`,
       retention: skill.retention,
     };
   });
 
-  // 元気にした動物たち（症例全快数）
-  const masteredAnimalCount = ALL_PROGRESS_SKILLS.filter(s => {
-    const stage = getSkillStage(s.id, s.stage);
-    return stage === 'M4' || stage === 'M5';
-  }).length;
+  // 元気にした動物たち（症例全快数：M4/M5/M6を統一判定）
+  const masteredAnimalCount = ALL_PROGRESS_SKILLS.filter(isSkillMasteredDynamic).length;
 
   // お約束メモの保存
   const handleSaveGoal = () => {
@@ -640,6 +652,8 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
             flexShrink: 0,
             whiteSpace: 'nowrap',
           }}
+          role="tablist"
+          aria-label="指導医ログの切り替えタブ"
         >
           {(() => {
             const unresolvedCount = reports.filter(r => !r.resolved).length;
@@ -656,6 +670,8 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
             ].map(tab => (
               <button
                 key={tab.id}
+                role="tab"
+                aria-selected={activeTab === tab.id}
                 onClick={() => {
                   sound.playPop();
                   setActiveTab(tab.id as any);
@@ -1972,7 +1988,7 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
                             お子さんのこころのお天気サイン: 【{todaySharedWeather?.weatherLabel || guidance.weatherLabel}】
                           </h4>
                           <div style={{ fontSize: '11px', color: '#047857' }}>
-                            {todaySharedWeather ? `最新記録日: ${todaySharedWeather.updatedAt.split('T')[0]} (プライバシー配慮により要約表示)` : '本日はまだ記録がありません（または伝えない設定です）'}
+                            {todaySharedWeather ? `最新記録日: ${formatIsoToJstDate(todaySharedWeather.updatedAt)} (プライバシー配慮により要約表示)` : '本日はまだ記録がありません（または伝えない設定です）'}
                           </div>
                         </div>
                       </div>
@@ -2050,14 +2066,14 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
                             >
                               <strong>
                                 💌 「
-                                {card.cardTitle || (
+                                {card.customText || card.cardTitle || (
                                   card.templateId === 'listen' ? '話を聞いてほしいな' :
                                   card.templateId === 'quiet' ? '少しそっとしておいてね' : 'いっしょに気分転換したいな'
                                 )}
                                 」
                               </strong>
                               <span style={{ fontSize: '10px', color: '#a21caf', marginLeft: '8px' }}>
-                                ({card.sentAt || card.createdAt.split('T')[0]})
+                                ({card.date || formatIsoToJstDate(card.sentAt || card.createdAt)})
                               </span>
                             </div>
                           ))}
@@ -2273,6 +2289,37 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
                           </div>
                         )}
                       </div>
+                    )}
+                  </div>
+
+                  {/* 9. 端末運用ガイド＆セキュリティ履歴 */}
+                  <div
+                    style={{
+                      padding: '12px 14px',
+                      background: '#f8fafc',
+                      borderRadius: '10px',
+                      border: '1px solid #e2e8f0',
+                      fontSize: '11px',
+                      color: '#64748b',
+                      lineHeight: 1.6,
+                    }}
+                  >
+                    <div>
+                      📱 <strong>ご利用端末について:</strong> こころの見守りデータは外部サーバーへ送信せず端末内のみで安全に保管しています。お子さんと同じ端末でご覧いただくのがおすすめです（学習進度の別端末引き継ぎは「⚙️ 設定」のバックアップ機能をご利用ください）。
+                    </div>
+                    {auditLogs.length > 0 && (
+                      <details style={{ marginTop: '8px' }}>
+                        <summary style={{ cursor: 'pointer', fontWeight: 700, color: '#475569' }}>
+                          🛡️ PIN・警戒サイン操作履歴（直近{Math.min(auditLogs.length, 5)}件）
+                        </summary>
+                        <ul style={{ margin: '6px 0 0', paddingLeft: '18px' }}>
+                          {auditLogs.slice(0, 5).map((log, idx) => (
+                            <li key={`${log.timestamp}-${idx}`}>
+                              {log.formattedDateJst} — {log.label}
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
                     )}
                   </div>
                 </>

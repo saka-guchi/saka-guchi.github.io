@@ -2,7 +2,7 @@ import { useBodyScrollLock } from '../utils/use-body-scroll-lock';
 import React, { useState, useEffect, useMemo } from 'react';
 import type { Subject } from '../types';
 import { THEME_ENHANCEMENTS, ThemeEnhancement } from '../data/vet-curriculum-enhancement';
-import { getMemoryRetention, boostMemoryRetention } from '../utils/memory-retention';
+import { getMemoryRetention, boostMemoryRetention, recordFlashcardMissed } from '../utils/memory-retention';
 import { sound } from '../utils/sound-effects';
 import { fireConfetti } from '../utils/confetti';
 import styles from './QuickFlashCardModal.module.css';
@@ -107,14 +107,14 @@ export const QuickFlashCardModal: React.FC<QuickFlashCardModalProps> = ({
     }
   };
 
-  // 「🎉 思い出せた！（定着チェック）」ボタン押下時
+  // 「🎉 思い出せた！（定着チェック）」ボタン押下時（暗記カード単独の上限は90%、100%は問題演習で達成）
   const handleMastered = (e: React.MouseEvent) => {
     e.stopPropagation();
     sound.playChime();
     fireConfetti();
 
-    // 記憶メーターを +20% 上昇して永続保存！
-    const nextVal = boostMemoryRetention(item.skillId, 20);
+    // 記憶メーターを +20% 上昇して永続保存（単独上限90%）
+    const nextVal = boostMemoryRetention(item.skillId, 20, Date.now(), 90);
     setRetention(nextVal);
     setBoostMessage(`🔥 記憶キープ +20% UP！（現在 ${nextVal}%）`);
     onRetentionUpdated?.();
@@ -123,6 +123,19 @@ export const QuickFlashCardModal: React.FC<QuickFlashCardModalProps> = ({
     setTimeout(() => {
       handleNext();
     }, 1000);
+  };
+
+  // 「🤔 まだあやしい」ボタン押下時（復習優先度を上げる）
+  const handleMissed = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    sound.playPop();
+    const nextVal = recordFlashcardMissed(item.skillId);
+    setRetention(nextVal);
+    setBoostMessage('🔁 復習リストにマークしたよ！あとでもう一度チェックしよう');
+    onRetentionUpdated?.();
+    setTimeout(() => {
+      handleNext();
+    }, 900);
   };
 
   useEffect(() => {
@@ -263,33 +276,61 @@ export const QuickFlashCardModal: React.FC<QuickFlashCardModalProps> = ({
               )}
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'center', width: '100%', marginTop: '6px' }}>
-                <button
-                  onClick={handleMastered}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '6px',
-                    padding: '10px 18px',
-                    minHeight: '40px',
-                    width: '100%',
-                    maxWidth: '340px',
-                    borderRadius: 'var(--radius-pill)',
-                    background: '#10b981',
-                    color: '#ffffff',
-                    fontWeight: 'bold',
-                    fontSize: '13px',
-                    boxShadow: '0 3px 8px rgba(16, 185, 129, 0.3)',
-                    cursor: 'pointer',
-                    border: 'none',
-                    whiteSpace: 'nowrap',
-                    boxSizing: 'border-box',
-                  }}
-                  data-testid="flashcard-remembered-btn"
-                >
-                  <span>🎉</span>
-                  <span>思い出せた！（記憶キープUP）</span>
-                </button>
+                <div style={{ display: 'flex', gap: '8px', width: '100%', maxWidth: '340px' }}>
+                  <button
+                    type="button"
+                    onClick={handleMissed}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '4px',
+                      padding: '10px 12px',
+                      minHeight: '40px',
+                      flex: 1,
+                      borderRadius: 'var(--radius-pill)',
+                      background: '#fff7ed',
+                      color: '#c2410c',
+                      border: '1.5px solid #fdba74',
+                      fontWeight: 'bold',
+                      fontSize: '12px',
+                      cursor: 'pointer',
+                      whiteSpace: 'nowrap',
+                      boxSizing: 'border-box',
+                    }}
+                    data-testid="flashcard-missed-btn"
+                  >
+                    <span>🤔</span>
+                    <span>まだあやしい</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleMastered}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '4px',
+                      padding: '10px 12px',
+                      minHeight: '40px',
+                      flex: 1.4,
+                      borderRadius: 'var(--radius-pill)',
+                      background: '#10b981',
+                      color: '#ffffff',
+                      fontWeight: 'bold',
+                      fontSize: '12px',
+                      boxShadow: '0 3px 8px rgba(16, 185, 129, 0.3)',
+                      cursor: 'pointer',
+                      border: 'none',
+                      whiteSpace: 'nowrap',
+                      boxSizing: 'border-box',
+                    }}
+                    data-testid="flashcard-remembered-btn"
+                  >
+                    <span>🎉</span>
+                    <span>思い出せた！</span>
+                  </button>
+                </div>
 
                 {onStartFocusSession && (
                   <button

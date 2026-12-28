@@ -404,7 +404,7 @@ export function usePinchToZoom<
       element.removeEventListener('touchend', handleTouchEnd);
       element.removeEventListener('touchcancel', handleTouchEnd);
     };
-  }, [containerNode, applyTransformToContent]);
+  }, [containerNode, contentNode, applyTransformToContent]);
 
   return {
     containerRef,
