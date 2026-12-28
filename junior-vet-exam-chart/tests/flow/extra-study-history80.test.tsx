@@ -28,8 +28,8 @@ describe('知識の処方箋（名作参考書：歴史人物80）UI/UX 結合�
     expect(extraCard).toBeInTheDocument();
     expect(screen.getByText('💊 知識の処方箋')).toBeInTheDocument();
     expect(screen.getByText('いろんな参考書の知識を吸収しよう')).toBeInTheDocument();
-    expect(screen.getByText('🗾 歴史人物80')).toBeInTheDocument();
-    expect(screen.getByTestId('extra-book-detail-pill')).toHaveTextContent('歴史人物80 即答キーワード');
+    expect(screen.getByText('🗾 歴史人物80 即答キーワード')).toBeInTheDocument();
+    expect(screen.queryByTestId('extra-book-detail-pill')).not.toBeInTheDocument();
 
     const startExtraBtn = screen.getByTestId('start-extra-book-btn');
     expect(startExtraBtn).toBeInTheDocument();
@@ -188,11 +188,11 @@ describe('知識の処方箋（名作参考書：歴史人物80）UI/UX 結合�
     expect(screen.getByTestId('select-refbook-pokederu-sansu-hayawaza')).toBeInTheDocument();
     expect(screen.getByTestId('select-refbook-ichimon-itto-all')).toBeInTheDocument();
 
-    // 算数タブを選択 → タブ先頭アイコンが科目アイコン📐で、詳細名ピルが「ポケでる算数 早ワザ解法」に切り替わる
+    // 算数タブを選択 → タブに科目アイコン📐＋詳細名が表示され、マスター横の重複ピルがないこと
     const sansuTab = screen.getByTestId('select-refbook-pokederu-sansu-hayawaza');
-    expect(sansuTab).toHaveTextContent('📐 算数 早ワザ解法');
+    expect(sansuTab).toHaveTextContent('📐 ポケでる算数 早ワザ解法');
     fireEvent.click(sansuTab);
-    expect(screen.getByTestId('extra-book-detail-pill')).toHaveTextContent('ポケでる算数 早ワザ解法');
+    expect(screen.queryByTestId('extra-book-detail-pill')).not.toBeInTheDocument();
     expect(screen.queryByTestId('extra-subject-pill')).not.toBeInTheDocument();
 
     // 処方数切替（3枚/5枚/10枚）がボタン表記に連動する
@@ -201,11 +201,10 @@ describe('知識の処方箋（名作参考書：歴史人物80）UI/UX 結合�
     fireEvent.click(screen.getByTestId('refbook-count-5'));
     expect(screen.getByTestId('start-extra-book-btn')).toHaveTextContent('▶ 本日の処方箋をつくる（5枚）');
 
-    // 一問一答 全科タブを選択 → タブ先頭アイコンが📚で、詳細名ピルが「一問一答 完全版 全科」に切り替わる
+    // 一問一答 全科タブを選択 → タブに科目アイコン📚＋詳細名が表示される
     const allTab = screen.getByTestId('select-refbook-ichimon-itto-all');
-    expect(allTab).toHaveTextContent('📚 全科 一問一答');
+    expect(allTab).toHaveTextContent('📚 一問一答 完全版 全科');
     fireEvent.click(allTab);
-    expect(screen.getByTestId('extra-book-detail-pill')).toHaveTextContent('一問一答 完全版 全科');
 
     // 別の本（算数）にだけ復習待ちデータを仕込んだ場合、一問一答には混線せず、算数切替時のみ表示される
     localStorage.setItem(

@@ -862,9 +862,10 @@ export const HomePage: React.FC = () => {
                         sound.playPop();
                         setSelectedRefBookId(book.id);
                       }}
+                      title={book.shortTitle}
                       data-testid={`select-refbook-${book.id}`}
                     >
-                      {getRefBookSubjectIcon(book.subject)} {book.tabLabel}
+                      {getRefBookSubjectIcon(book.subject)} {book.shortTitle}
                     </button>
                   );
                 })}
@@ -878,9 +879,6 @@ export const HomePage: React.FC = () => {
                 {isSelectedRefBookMask && selectedRefBookDueCount > 0 && (
                   <span className={styles.refBookDueBadge}>🧠 復習待ち {selectedRefBookDueCount}枚</span>
                 )}
-                <span className={styles.extraSubjectPill} data-testid="extra-book-detail-pill">
-                  {selectedRefBook.shortTitle}
-                </span>
               </div>
 
               {/* 処方数クイック切替 */}
