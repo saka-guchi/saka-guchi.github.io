@@ -245,9 +245,9 @@ export const SchoolAdvicePage: React.FC = () => {
         </div>
 
         {/* 各セクション */}
-        <div className={styles.sectionsList}>
+        <main className={styles.sectionsList}>
           {currentSchool.sections.map(sec => renderSection(sec))}
-        </div>
+        </main>
 
         {/* フッター */}
         <footer className={styles.footer}>

@@ -162,6 +162,7 @@ export const ResultPage: React.FC = () => {
     directRecallCount,
     sessionResults,
     promotedSkillInfo,
+    startRetryMistakesSession,
     resetSession,
   } = useAppStore();
   const [pointsResult, setPointsResult] = useState<AwardPointsResult | null>(null);
@@ -175,7 +176,8 @@ export const ResultPage: React.FC = () => {
 
     // 元気のもと付与（症例スタディ or 本日の診察）
     const isFocus = !!promotedSkillInfo;
-    let awardAmount = correctCount;
+    // 0問正解でも最後まで解き切った努力を認め、最低1個の参加賞を付与
+    let awardAmount = correctCount > 0 ? correctCount : (currentSessionQuestions.length > 0 ? 1 : 0);
     if (promotedSkillInfo?.isMastered) {
       awardAmount += 5; // カルテ全快ボーナス！
     }
@@ -208,33 +210,50 @@ export const ResultPage: React.FC = () => {
           directRecall: idx < directRecallCount,
         }));
 
-    // 1. 日次セッション (dailySessions) の保存
-    db.dailySessions.put({
-      date: todayJst,
-      completed: true,
-      questionIds: currentSessionQuestions.map(q => q.id),
-      results: effectiveResults.map(r => ({
-        questionId: r.question.id,
-        isCorrect: r.isCorrect,
-        directRecall: r.directRecall,
-      })),
+    // 1. 日次セッション (dailySessions) の保存（同日に複数回学習しても上書きせず追記マージ）
+    const newQuestionIds = currentSessionQuestions.map(q => q.id);
+    const newSessionResults = effectiveResults.map(r => ({
+      questionId: r.question.id,
+      isCorrect: r.isCorrect,
+      directRecall: r.directRecall,
+    }));
+    db.dailySessions.get(todayJst).then(existing => {
+      return db.dailySessions.put({
+        date: todayJst,
+        completed: true,
+        questionIds: existing ? [...(existing.questionIds || []), ...newQuestionIds] : newQuestionIds,
+        results: existing ? [...(existing.results || []), ...newSessionResults] : newSessionResults,
+      });
     }).catch(() => {});
 
-    // 2. 解答試行履歴 (attempts) の保存
+    // 2. 解答試行履歴 (attempts) の保存（実測解答時間・ヒント回数・メタ認知判定を正確に永続化）
     if (effectiveResults.length > 0) {
-      const attemptsToAdd = effectiveResults.map((r, idx) => ({
-        questionId: r.question.id,
-        skillIds: r.question.skillId ? [r.question.skillId] : [],
-        timestamp: Date.now() - (effectiveResults.length - idx) * 15000,
-        response: 'choice',
-        isCorrect: r.isCorrect,
-        responseTimeMs: 15000,
-        recallDelayMs: 0,
-        choicesRevealed: true,
-        hintCount: 0,
-        masteryBefore: 0,
-        masteryAfter: 0,
-      }));
+      const nowMs = Date.now();
+      const attemptsToAdd = effectiveResults.map((r, idx) => {
+        const rec = r as SessionAnswerRecord;
+        const measuredMs = typeof rec.responseTimeMs === 'number' && rec.responseTimeMs > 0
+          ? rec.responseTimeMs
+          : 15000;
+        const responseStr =
+          typeof rec.userAnswer === 'string'
+            ? rec.userAnswer
+            : rec.userAnswer != null
+              ? JSON.stringify(rec.userAnswer)
+              : 'choice';
+        return {
+          questionId: r.question.id,
+          skillIds: r.question.skillId ? [r.question.skillId] : [],
+          timestamp: nowMs - (effectiveResults.length - 1 - idx) * 1000,
+          response: responseStr,
+          isCorrect: r.isCorrect,
+          responseTimeMs: measuredMs,
+          recallDelayMs: 0,
+          choicesRevealed: typeof rec.choicesRevealed === 'boolean' ? rec.choicesRevealed : !r.directRecall,
+          hintCount: typeof rec.hintCount === 'number' ? rec.hintCount : 0,
+          masteryBefore: 0,
+          masteryAfter: 0,
+        };
+      });
       db.attempts.bulkAdd(attemptsToAdd).catch(() => {});
     }
 
@@ -390,9 +409,9 @@ export const ResultPage: React.FC = () => {
                   </strong>
                 </div>
                 {pointsSummary?.nextRank && (
-                  <div style={{ color: '#047857', fontWeight: 600 }}>
+                  <div style={{ color: 'var(--success-text)', fontWeight: 600 }}>
                     次の目標【{pointsSummary.nextRank.title}】まで あと{' '}
-                    <strong>{pointsSummary.pointsToNextRank} pt</strong>！
+                    <strong>{pointsSummary.pointsToNextRank} こ</strong>！
                   </div>
                 )}
               </div>
@@ -473,7 +492,27 @@ export const ResultPage: React.FC = () => {
             </div>
           ) : null}
 
-          <div className={styles.actions}>
+          <div className={styles.actions} style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+            {mistakeResults.length > 0 && (
+              <button
+                type="button"
+                className={styles.homeBtn}
+                style={{
+                  background: 'var(--surface)',
+                  color: 'var(--primary)',
+                  border: '2px solid var(--primary)',
+                  boxShadow: 'none',
+                }}
+                onClick={() => {
+                  sound.playPop();
+                  startRetryMistakesSession(mistakeResults.map(r => r.question));
+                  navigate('/study');
+                }}
+                data-testid="result-retry-mistakes-btn"
+              >
+                🔁 まちがえた {mistakeResults.length}問 だけ今すぐ解き直す
+              </button>
+            )}
             <button className={styles.homeBtn} onClick={handleGoHome} data-testid="result-home-btn">
               ホームへ戻る 🐾
             </button>

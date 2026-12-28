@@ -30,6 +30,33 @@ export class ErrorBoundary extends Component<Props, State> {
     window.location.reload();
   };
 
+  private handleSafeRecovery = () => {
+    // 破損したJSONを持つlocalStorageキーのみ安全に隔離削除し、設定・ホームへ復旧
+    try {
+      const brokenKeys: string[] = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key) continue;
+        if (key === 'jvet:daily-session-paused' || key.startsWith('jvet:refbook-paused:')) {
+          brokenKeys.push(key);
+          continue;
+        }
+        const val = localStorage.getItem(key);
+        if (val && (val.startsWith('{') || val.startsWith('['))) {
+          try {
+            JSON.parse(val);
+          } catch {
+            brokenKeys.push(key);
+          }
+        }
+      }
+      brokenKeys.forEach(k => localStorage.removeItem(k));
+      localStorage.removeItem('junior_vet_theme');
+    } catch {}
+    window.location.hash = '#/';
+    window.location.reload();
+  };
+
   public render() {
     if (this.state.hasError) {
       return (
@@ -54,22 +81,39 @@ export class ErrorBoundary extends Component<Props, State> {
           <p style={{ fontSize: '14px', color: '#64748b', maxWidth: '400px', lineHeight: '1.6', marginBottom: '20px' }}>
             動物クリニックのカルテデータを再読み込みします。下のボタンを押してください。
           </p>
-          <button
-            onClick={this.handleReload}
-            style={{
-              padding: '12px 24px',
-              borderRadius: '999px',
-              background: '#2563eb',
-              color: '#ffffff',
-              fontWeight: 'bold',
-              border: 'none',
-              cursor: 'pointer',
-              fontSize: '15px',
-              boxShadow: '0 4px 14px rgba(37, 99, 235, 0.3)',
-            }}
-          >
-            🔄 もう一度読み込む
-          </button>
+          <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
+            <button
+              onClick={this.handleReload}
+              style={{
+                padding: '12px 24px',
+                borderRadius: '999px',
+                background: '#2563eb',
+                color: '#ffffff',
+                fontWeight: 'bold',
+                border: 'none',
+                cursor: 'pointer',
+                fontSize: '15px',
+                boxShadow: '0 4px 14px rgba(37, 99, 235, 0.3)',
+              }}
+            >
+              🔄 もう一度読み込む
+            </button>
+            <button
+              onClick={this.handleSafeRecovery}
+              style={{
+                padding: '12px 20px',
+                borderRadius: '999px',
+                background: '#ffffff',
+                color: '#1e293b',
+                fontWeight: 'bold',
+                border: '1.5px solid #cbd5e1',
+                cursor: 'pointer',
+                fontSize: '14px',
+              }}
+            >
+              🛟 破損一時データを修復してホームへ
+            </button>
+          </div>
           {this.state.error && (
             <pre
               style={{

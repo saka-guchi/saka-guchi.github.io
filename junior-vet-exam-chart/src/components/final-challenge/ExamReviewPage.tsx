@@ -443,6 +443,38 @@ export const ExamReviewPage: React.FC<ExamReviewPageProps> = ({
           >
             <div className={styles.rightColHeaderBar}>
               <h2 className={styles.rightColTitle}>答え合わせ</h2>
+              {/* 未確定時: 空欄のまま提出した未判定記述が1問以上ある場合、1タップでまとめて0点にできる補助ボタン */}
+              {!isFinalized && (() => {
+                const unjudgedBlankOpenIds = openSlots
+                  .filter(s => {
+                    const j = slotJudgments[s.id];
+                    return j && !j.isEvaluated && !j.isAnswered;
+                  })
+                  .map(s => s.id);
+                if (unjudgedBlankOpenIds.length === 0) return null;
+                return (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      unjudgedBlankOpenIds.forEach(id => onMarkZero(id));
+                    }}
+                    style={{
+                      padding: '6px 12px',
+                      borderRadius: '8px',
+                      border: '1px solid var(--border)',
+                      background: 'var(--surface-subtle)',
+                      color: 'var(--text)',
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                    }}
+                    data-testid="bulk-mark-zero-blank-open-btn"
+                    title="未入力の記述問題をまとめて「書けなかった（0点）」にします"
+                  >
+                    📝 未入力の記述をまとめて0点（{unjudgedBlankOpenIds.length}問）
+                  </button>
+                );
+              })()}
               {/* 状態Bのみ: 「もう少しの問題だけ見る」トグルを右カラム上部に配置 */}
               {isFinalized && (
                 <label className={styles.filterToggleLabel}>

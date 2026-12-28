@@ -14,6 +14,9 @@ export interface SessionAnswerRecord {
   isCorrect: boolean;
   directRecall: boolean;
   isSkipped?: boolean;
+  responseTimeMs?: number;
+  hintCount?: number;
+  choicesRevealed?: boolean;
 }
 
 export interface PromotedSkillResult {
@@ -50,10 +53,16 @@ interface AppState {
   startDailySession: (subject?: Subject | Subject[]) => void;
   startSkillFocusSession: (skillId: string) => void;
   startSingleQuestionSession: (questionId: string) => void;
+  startRetryMistakesSession: (questions: SampleQuestion[]) => void;
   startSampleSession: () => void;
   revealChoices: () => void;
   showHint: () => void;
-  recordAnswer: (answer: any, isCorrect: boolean, directRecall: boolean) => void;
+  recordAnswer: (
+    answer: any,
+    isCorrect: boolean,
+    directRecall: boolean,
+    meta?: { responseTimeMs?: number; choicesRevealed?: boolean }
+  ) => void;
   skipCurrentQuestion: () => boolean; // 現在の問題をスキップ（正誤判定から除外）して次へ進む
   nextQuestion: () => boolean; // 次の問題へ。最後の問題ならfalseを返す
   resetSession: () => void;
@@ -151,8 +160,19 @@ export const useAppStore = create<AppState>((set, get) => ({
       q => q.skillId === skillId || (skill && q.skillTitle === skill.title)
     );
 
-    // 単元特訓用に最大5問を構成
-    let focusQuestions: SampleQuestion[] = [...matched].slice(0, 5);
+    // 単元特訓用に未学習・低定着・誤答履歴のある問題を優先して最大5問を構成
+    const statsMap = getQuestionStatsMapCache();
+    const sortedMatched = [...matched].sort((a, b) => {
+      const sa = statsMap[a.id];
+      const sb = statsMap[b.id];
+      // 未学習または誤答優先度が高い問題を先頭へ
+      const lastA = sa?.recentResults?.[sa.recentResults.length - 1];
+      const lastB = sb?.recentResults?.[sb.recentResults.length - 1];
+      const scoreA = !sa ? 0 : sa.examMistakePriority ? -100 : (lastA === false ? 10 : 50 + (sa.correctCount || 0) * 10);
+      const scoreB = !sb ? 0 : sb.examMistakePriority ? -100 : (lastB === false ? 10 : 50 + (sb.correctCount || 0) * 10);
+      return scoreA - scoreB;
+    });
+    let focusQuestions: SampleQuestion[] = sortedMatched.slice(0, 5);
 
     // もし問題プールに未登録の場合、単元データから特訓問題を安全に生成
     if (focusQuestions.length === 0 && (skill || enhancement)) {
@@ -228,6 +248,25 @@ export const useAppStore = create<AppState>((set, get) => ({
     });
   },
 
+  startRetryMistakesSession: (questions) => {
+    if (!questions || questions.length === 0) return;
+    set({
+      currentFocusSkillId: null,
+      promotedSkillInfo: null,
+      currentSessionQuestions: questions,
+      currentSessionReasons: Object.fromEntries(questions.map(q => [q.id, 'recent_mistake' as DailyQuestionReason])),
+      currentIndex: 0,
+      recallPhase: true,
+      hintLevel: 0,
+      currentAnswered: false,
+      currentUserAnswer: null,
+      currentIsCorrect: null,
+      directRecallCount: 0,
+      correctCount: 0,
+      sessionResults: [],
+    });
+  },
+
   startSampleSession: () => {
     set({
       currentSessionQuestions: SAMPLE_QUESTIONS,
@@ -253,14 +292,19 @@ export const useAppStore = create<AppState>((set, get) => ({
     }));
   },
 
-  recordAnswer: (answer, isCorrect, directRecall) => {
+  recordAnswer: (answer, isCorrect, directRecall, meta) => {
     set(state => {
       const currentQ = state.currentSessionQuestions[state.currentIndex];
+      // 不正解またはヒント使用時は自力想起（directRecall）に絶対に計上しない
+      const effectiveDirectRecall = Boolean(isCorrect && directRecall && state.hintLevel === 0);
       const newRecord: SessionAnswerRecord = {
         question: currentQ,
         userAnswer: answer,
         isCorrect,
-        directRecall,
+        directRecall: effectiveDirectRecall,
+        responseTimeMs: meta?.responseTimeMs,
+        hintCount: state.hintLevel,
+        choicesRevealed: meta?.choicesRevealed ?? !state.recallPhase,
       };
       const newResults = [...state.sessionResults];
       newResults[state.currentIndex] = newRecord;
@@ -280,7 +324,7 @@ export const useAppStore = create<AppState>((set, get) => ({
             ? `${currentQ.source} ${currentQ.category || ''}`.trim()
             : currentQ.skillTitle || currentQ.category,
           isCorrect,
-          directRecall,
+          directRecall: effectiveDirectRecall,
           isExamMode: false,
         }).catch(() => {});
       }
@@ -301,7 +345,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         currentUserAnswer: answer,
         currentIsCorrect: isCorrect,
         recallPhase: false,
-        directRecallCount: directRecall ? state.directRecallCount + 1 : state.directRecallCount,
+        directRecallCount: effectiveDirectRecall ? state.directRecallCount + 1 : state.directRecallCount,
         correctCount: isCorrect ? state.correctCount + 1 : state.correctCount,
         sessionResults: newResults,
         promotedSkillInfo,

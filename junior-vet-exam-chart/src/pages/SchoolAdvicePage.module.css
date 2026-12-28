@@ -1,9 +1,9 @@
 .pageContainer {
   min-height: 100vh;
-  background-color: var(--color-bg, #f4f7f6);
-  color: var(--color-text, #2d3436);
+  background-color: var(--bg, #f4f7f6);
+  color: var(--text, #2d3436);
   padding: 24px 20px 60px;
-  font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  font-family: var(--font-family);
   line-height: 1.7;
 }
 
@@ -24,26 +24,27 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: white;
-  border: 1px solid var(--color-border, #e2e8f0);
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
   border-radius: 9999px;
   padding: 10px 18px;
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--color-text, #2d3436);
+  color: var(--text, #2d3436);
   cursor: pointer;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
   transition: all 0.2s ease;
 }
 
 .backBtn:hover {
-  background: #f8fafc;
+  background: var(--surface-subtle, #f8fafc);
   transform: translateX(-2px);
 }
 
 .schoolTabs {
   display: inline-flex;
-  background: #e2e8f0;
+  background: var(--surface-subtle, #e2e8f0);
+  border: 1px solid var(--border, #e2e8f0);
   padding: 4px;
   border-radius: 12px;
   gap: 4px;
@@ -56,14 +57,14 @@
   border-radius: 8px;
   font-size: 0.92rem;
   font-weight: 600;
-  color: #475569;
+  color: var(--text-subtle, #475569);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .schoolTabBtnActive {
-  background: white;
-  color: #0f172a;
+  background: var(--surface, #ffffff);
+  color: var(--text, #0f172a);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
 
@@ -145,30 +146,30 @@
 }
 
 .resetBtn {
-  background: #f1f5f9;
-  border: 1px solid #cbd5e1;
+  background: var(--surface-subtle, #f1f5f9);
+  border: 1px solid var(--border, #cbd5e1);
   border-radius: 8px;
   padding: 6px 12px;
   font-size: 0.82rem;
-  color: #64748b;
+  color: var(--text-subtle, #64748b);
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
 }
 
 .resetBtn:hover {
-  background: #e2e8f0;
-  color: #334155;
+  background: var(--surface-hover, #e2e8f0);
+  color: var(--text, #334155);
 }
 
 /* セクションカード */
 .sectionCard {
-  background: white;
+  background: var(--surface, #ffffff);
   border-radius: 16px;
   padding: 22px 24px;
   margin-bottom: 24px;
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border, #e2e8f0);
   border-left: 8px solid #cbd5e1;
 }
 
@@ -187,7 +188,7 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: 16px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--border-subtle, #f1f5f9);
   padding-bottom: 12px;
 }
 
@@ -198,20 +199,20 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #1e293b;
+  color: var(--text, #1e293b);
 }
 
 .doctorBadge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #f8fafc;
+  background: var(--surface-subtle, #f8fafc);
   padding: 4px 12px;
   border-radius: 20px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #475569;
-  border: 1px solid #e2e8f0;
+  color: var(--text-subtle, #475569);
+  border: 1px solid var(--border, #e2e8f0);
 }
 
 /* サブセクショングリッド（2列） */
@@ -228,18 +229,18 @@
 }
 
 .box {
-  background-color: #f8fafc;
+  background-color: var(--surface-subtle, #f8fafc);
   border-radius: 12px;
   padding: 16px 18px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border, #e2e8f0);
 }
 
 .boxTitle {
   margin: 0 0 12px 0;
   font-size: 1.05rem;
   font-weight: 700;
-  color: #334155;
-  border-bottom: 2px dashed #cbd5e1;
+  color: var(--text, #334155);
+  border-bottom: 2px dashed var(--border, #cbd5e1);
   padding-bottom: 6px;
 }
 

@@ -122,8 +122,26 @@ export const DoctorCertificateModal: React.FC<DoctorCertificateModalProps> = ({
     fireConfetti({ count: 50 });
   };
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
+
   return (
-    <div className={styles.overlay} onClick={onClose} data-testid="doctor-certificate-modal">
+    <div
+      className={styles.overlay}
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="合格ドクター認定証"
+      data-testid="doctor-certificate-modal"
+    >
       <div className={styles.certificateWrapper} onClick={e => e.stopPropagation()}>
         <button
           className={styles.closeCornerBtn}

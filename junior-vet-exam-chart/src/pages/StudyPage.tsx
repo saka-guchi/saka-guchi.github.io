@@ -7,7 +7,7 @@ import { QuestionPromptView, AnswerAreaView, ActionState } from '../components/f
 import { getQuestionSource, getQuestionSectionAndQuestionSource } from '../utils/source-helper';
 import { sound } from '../utils/sound-effects';
 import { addQuestionReport } from '../utils/question-reports';
-import { ScratchPadCanvas } from '../components/ScratchPadCanvas';
+import { ScratchPadCanvas, type Stroke } from '../components/ScratchPadCanvas';
 import { OriginalScanModal } from '../components/OriginalScanModal';
 import { resolveQuestionScanMeta } from '../utils/exam-scan-helper';
 import styles from './StudyPage.module.css';
@@ -50,6 +50,8 @@ export const StudyPage: React.FC = () => {
 
   const currentQ = currentSessionQuestions[currentIndex];
   const onSubmitActionRef = useRef<(() => void) | null>(null);
+  const questionShownAtRef = useRef<number>(Date.now());
+  const choicesShownAtRef = useRef<number | null>(null);
   const [actionState, setActionState] = useState<ActionState | null>(null);
   const [diagramSelectedRegion, setDiagramSelectedRegion] = useState<string | null>(null);
 
@@ -57,6 +59,8 @@ export const StudyPage: React.FC = () => {
   const [isScratchPadOpen, setIsScratchPadOpen] = useState(() => {
     return currentQ?.subject === 'sansu' || currentQ?.subject === 'rika';
   });
+  // 問題IDごとに手書き筆算ストロークを保持（閉じて再オープンしても消えない）
+  const scratchStrokesByQRef = useRef<Record<string, Stroke[]>>({});
 
   // 原本スキャン確認モーダル状態
   const [showScanModal, setShowScanModal] = useState(false);
@@ -95,6 +99,8 @@ export const StudyPage: React.FC = () => {
 
   useEffect(() => {
     if (!currentQ) return;
+    questionShownAtRef.current = Date.now();
+    choicesShownAtRef.current = null;
     setCountdown(defaultWait);
     setDiagramSelectedRegion(null);
     setIsPaused(false);
@@ -168,6 +174,13 @@ export const StudyPage: React.FC = () => {
     return () => clearInterval(timer);
   }, [isRecallCountdownActive, isPaused, revealChoices]);
 
+  // 選択肢が表示された時刻を記録（自力想起判定用）
+  useEffect(() => {
+    if (isChoiceQuestion && !isRecallCountdownActive && !currentAnswered && choicesShownAtRef.current === null) {
+      choicesShownAtRef.current = Date.now();
+    }
+  }, [isChoiceQuestion, isRecallCountdownActive, currentAnswered]);
+
   if (!currentQ) {
     return (
       <div className={styles.emptyContainer}>
@@ -178,7 +191,23 @@ export const StudyPage: React.FC = () => {
   }
 
   const handleAnswerSubmit = (answer: any, isCorrect: boolean) => {
-    recordAnswer(answer, isCorrect, !recallPhase ? false : true);
+    const now = Date.now();
+    const elapsedMs = Math.max(1000, Math.min(600000, now - questionShownAtRef.current));
+    let isDirectRecall = false;
+    if (isCorrect && hintLevel === 0) {
+      if (isChoiceQuestion) {
+        // 選択式: 思い出しフェーズ後にヒントなしで選択肢表示から6秒以内に即答できた場合は自力想起とみなす
+        const sinceChoicesMs = choicesShownAtRef.current !== null ? now - choicesShownAtRef.current : elapsedMs;
+        isDirectRecall = sinceChoicesMs <= 6000;
+      } else {
+        // 非選択式（一問一答・並べ替え・図表タップ・自己採点等）: ヒントなしで正解なら自力想起
+        isDirectRecall = true;
+      }
+    }
+    recordAnswer(answer, isCorrect, isDirectRecall, {
+      responseTimeMs: elapsedMs,
+      choicesRevealed: isChoiceQuestion ? !recallPhase : false,
+    });
   };
 
   const handleNext = () => {
@@ -226,9 +255,9 @@ export const StudyPage: React.FC = () => {
           <span className={styles.subjectBadge}>
             出題教科：{getSubjectJaWithIcon(currentQ.subject)}
           </span>
-          <h3 className={styles.headerTitle} title={currentQ.category || currentQ.skillTitle}>
+          <h1 className={styles.headerTitle} title={currentQ.category || currentQ.skillTitle}>
             {currentQ.category || currentQ.skillTitle}
-          </h3>
+          </h1>
         </div>
 
         <div className={styles.headerRight}>
@@ -367,6 +396,10 @@ export const StudyPage: React.FC = () => {
               <ScratchPadCanvas
                 key={`scratch-${currentQ.id}`}
                 initialHeight={200}
+                initialStrokes={scratchStrokesByQRef.current[currentQ.id]}
+                onStrokesChange={strokes => {
+                  scratchStrokesByQRef.current[currentQ.id] = strokes;
+                }}
               />
             )}
           </div>
@@ -617,6 +650,42 @@ export const StudyPage: React.FC = () => {
                         </button>
                       )}
                     </div>
+
+                    {/* 回答直後の解説（過去問自動生成の定型文を除き、具体的な解説がある場合のみ表示） */}
+                    {currentQ.explanation &&
+                      !currentQ.id.startsWith('past-exam-') &&
+                      !currentQ.explanation.reasoning?.includes('過去問の実戦類題を繰り返し解いて') &&
+                      (currentQ.explanation.keyTakeaway || currentQ.explanation.reasoning) && (
+                      <div className={styles.explSection} data-testid="study-explanation-section">
+                        <div className={styles.explLabel}>💡 解説ポイント</div>
+                        <div
+                          style={{
+                            marginTop: '6px',
+                            background: 'var(--surface-subtle)',
+                            padding: '10px 12px',
+                            borderRadius: '8px',
+                            borderLeft: '3px solid var(--success-text, #065f46)',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '4px',
+                            fontSize: '13px',
+                            lineHeight: '1.6',
+                          }}
+                        >
+                          {currentQ.explanation.keyTakeaway && (
+                            <div style={{ fontWeight: 700, color: 'var(--text)' }}>
+                              {currentQ.explanation.keyTakeaway}
+                            </div>
+                          )}
+                          {currentQ.explanation.reasoning &&
+                            currentQ.explanation.reasoning !== currentQ.explanation.keyTakeaway && (
+                              <div style={{ color: 'var(--text-subtle)' }}>
+                                {currentQ.explanation.reasoning}
+                              </div>
+                            )}
+                        </div>
+                      </div>
+                    )}
 
                     {/* 回答後のヒント振り返りセクション（表記を「ヒントの振り返り」に統一） */}
                     {currentQ.hints && currentQ.hints.length > 0 && (

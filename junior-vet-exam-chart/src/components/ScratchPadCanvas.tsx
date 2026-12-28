@@ -6,7 +6,7 @@ interface Point {
   y: number;
 }
 
-interface Stroke {
+export interface Stroke {
   points: Point[];
   color: string;
   width: number;
@@ -20,6 +20,8 @@ export interface ScratchPadCanvasProps {
   title?: string;
   onClose?: () => void;
   showCloseButton?: boolean;
+  initialStrokes?: Stroke[];
+  onStrokesChange?: (strokes: Stroke[]) => void;
 }
 
 export const ScratchPadCanvas: React.FC<ScratchPadCanvasProps> = ({
@@ -28,6 +30,8 @@ export const ScratchPadCanvas: React.FC<ScratchPadCanvasProps> = ({
   title,
   onClose,
   showCloseButton = false,
+  initialStrokes,
+  onStrokesChange,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -37,7 +41,7 @@ export const ScratchPadCanvas: React.FC<ScratchPadCanvasProps> = ({
   const [width, setWidth] = useState<number>(3);
   const [height, setHeight] = useState<number>(initialHeight);
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
-  const [strokes, setStrokes] = useState<Stroke[]>([]);
+  const [strokes, setStrokes] = useState<Stroke[]>(() => initialStrokes ? [...initialStrokes] : []);
   const currentStrokeRef = useRef<Stroke | null>(null);
 
   // 再描画関数
@@ -69,29 +73,78 @@ export const ScratchPadCanvas: React.FC<ScratchPadCanvasProps> = ({
     }
   }, []);
 
-  // Canvasのサイズ設定（高DPI対応）
-  useEffect(() => {
+  const activePointerIdRef = useRef<number | null>(null);
+  const lastPenTimeRef = useRef<number>(0);
+  const strokesRef = useRef<Stroke[]>(strokes);
+  strokesRef.current = strokes;
+
+  // Canvasのサイズ設定（高DPI対応 + ResizeObserverによる画面回転・再表示時の自動追従）
+  const syncCanvasSize = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const dpr = window.devicePixelRatio || 1;
     const rect = canvas.getBoundingClientRect();
 
     if (rect.width > 0 && rect.height > 0) {
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
+      const targetW = Math.round(rect.width * dpr);
+      const targetH = Math.round(rect.height * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
       const ctx = canvas.getContext('2d');
       if (ctx) {
-        ctx.scale(dpr, dpr);
-        redrawAllStrokes(ctx, strokes);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        redrawAllStrokes(ctx, strokesRef.current);
       }
     }
-  }, [height, redrawAllStrokes, strokes]);
+  }, [redrawAllStrokes]);
 
-  // ポインターイベントによる描画
+  useEffect(() => {
+    syncCanvasSize();
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(() => {
+        syncCanvasSize();
+      });
+      ro.observe(canvas);
+    }
+    window.addEventListener('resize', syncCanvasSize);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', syncCanvasSize);
+    };
+  }, [height, syncCanvasSize]);
+
+  // ポインターイベントによる描画（マルチタッチ排他＋簡易パームリジェクション）
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    canvas.setPointerCapture(e.pointerId);
+
+    // 既に別の指・ペンで描画中なら割り込みを無視
+    if (activePointerIdRef.current !== null && activePointerIdRef.current !== e.pointerId) {
+      return;
+    }
+    // スタイラス使用直後の手のひら接触（大きなタッチ面）を無視
+    if (e.pointerType === 'pen') {
+      lastPenTimeRef.current = Date.now();
+    } else if (e.pointerType === 'touch') {
+      const isLargePalm = (e.width && e.width > 35) || (e.height && e.height > 35);
+      const recentPen = Date.now() - lastPenTimeRef.current < 1500;
+      if (isLargePalm || recentPen) {
+        return;
+      }
+    }
+
+    activePointerIdRef.current = e.pointerId;
+    try {
+      canvas.setPointerCapture(e.pointerId);
+    } catch {
+      // jsdom / fallback
+    }
 
     const rect = canvas.getBoundingClientRect();
     const x = e.clientX - rect.left;
@@ -127,6 +180,7 @@ export const ScratchPadCanvas: React.FC<ScratchPadCanvasProps> = ({
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (!currentStrokeRef.current) return;
+    if (activePointerIdRef.current !== null && activePointerIdRef.current !== e.pointerId) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -161,10 +215,18 @@ export const ScratchPadCanvas: React.FC<ScratchPadCanvasProps> = ({
     ctx.restore();
   };
 
-  const handlePointerUp = () => {
+  const handlePointerUp = (e?: React.PointerEvent<HTMLCanvasElement>) => {
+    if (e && activePointerIdRef.current !== null && activePointerIdRef.current !== e.pointerId) {
+      return;
+    }
+    activePointerIdRef.current = null;
     if (currentStrokeRef.current) {
       const finishedStroke = currentStrokeRef.current;
-      setStrokes(prev => [...prev, finishedStroke]);
+      setStrokes(prev => {
+        const next = [...prev, finishedStroke];
+        onStrokesChange?.(next);
+        return next;
+      });
       currentStrokeRef.current = null;
     }
   };
@@ -173,6 +235,7 @@ export const ScratchPadCanvas: React.FC<ScratchPadCanvasProps> = ({
     if (strokes.length === 0) return;
     const updated = strokes.slice(0, -1);
     setStrokes(updated);
+    onStrokesChange?.(updated);
     const canvas = canvasRef.current;
     if (canvas) {
       const ctx = canvas.getContext('2d');
@@ -182,6 +245,7 @@ export const ScratchPadCanvas: React.FC<ScratchPadCanvasProps> = ({
 
   const handleClear = () => {
     setStrokes([]);
+    onStrokesChange?.([]);
     const canvas = canvasRef.current;
     if (canvas) {
       const ctx = canvas.getContext('2d');

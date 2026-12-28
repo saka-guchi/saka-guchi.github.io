@@ -41,11 +41,21 @@ export const SettingsPage: React.FC = () => {
       const finalChallengeResults = await db.finalChallengeResults.toArray();
       const questionStats = await db.questionStats.toArray();
 
-      // localStorage内の記憶定着メーター・動物スタンプ・設定もバックアップ
+      // localStorage内の記憶定着メーター・動物スタンプ・学習系jvet:*・設定もバックアップ
+      // ※こころの記録（jvet:private:* / jvet:shared:* / jvet:meta:* / 旧junior_vet_mental_*）はプライバシー保護のため対象外
       const localData: Record<string, string> = {};
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
-        if (key && (key.startsWith('junior_vet_') || key === 'vet_exam_settings')) {
+        if (!key) continue;
+        if (key.startsWith('junior_vet_mental_')) continue;
+        const isTargetKey =
+          key.startsWith('junior_vet_') ||
+          key === 'vet_exam_settings' ||
+          key.startsWith('jvet:school-advice-checks:') ||
+          key.startsWith('jvet:final-challenge-') ||
+          key === 'jvet:daily-session-paused' ||
+          key.startsWith('jvet:refbook-paused:');
+        if (isTargetKey) {
           const val = localStorage.getItem(key);
           if (val !== null) localData[key] = val;
         }
@@ -107,43 +117,91 @@ export const SettingsPage: React.FC = () => {
       let restoredAttempts = 0;
       let restoredMasteries = 0;
 
-      // IndexedDBの復元
-      if (Array.isArray(data.attempts) && data.attempts.length > 0) {
-        await db.attempts.bulkPut(data.attempts);
-        restoredAttempts = data.attempts.length;
-      }
-      if (Array.isArray(data.masteries) && data.masteries.length > 0) {
-        await db.masteries.bulkPut(data.masteries);
-        restoredMasteries = data.masteries.length;
-      }
-      if (Array.isArray(data.reviewSchedules) && data.reviewSchedules.length > 0) {
-        await db.reviewSchedules.bulkPut(data.reviewSchedules);
-      }
-      if (Array.isArray(data.dailySessions) && data.dailySessions.length > 0) {
-        await db.dailySessions.bulkPut(data.dailySessions);
-      }
-      if (Array.isArray(data.finalChallengeResults) && data.finalChallengeResults.length > 0) {
-        await db.finalChallengeResults.bulkPut(data.finalChallengeResults);
-      }
+      // IndexedDBの復元（トランザクション内で既存クリア→書き込みし、++id衝突・部分書き込みを防止）
+      await db.transaction(
+        'rw',
+        [
+          db.attempts,
+          db.masteries,
+          db.reviewSchedules,
+          db.dailySessions,
+          db.finalChallengeResults,
+          db.questionStats,
+        ],
+        async () => {
+          if (Array.isArray(data.attempts)) {
+            await db.attempts.clear();
+            if (data.attempts.length > 0) {
+              await db.attempts.bulkPut(data.attempts);
+              restoredAttempts = data.attempts.length;
+            }
+          }
+          if (Array.isArray(data.masteries)) {
+            await db.masteries.clear();
+            if (data.masteries.length > 0) {
+              await db.masteries.bulkPut(data.masteries);
+              restoredMasteries = data.masteries.length;
+            }
+          }
+          if (Array.isArray(data.reviewSchedules)) {
+            await db.reviewSchedules.clear();
+            if (data.reviewSchedules.length > 0) {
+              await db.reviewSchedules.bulkPut(data.reviewSchedules);
+            }
+          }
+          if (Array.isArray(data.dailySessions)) {
+            await db.dailySessions.clear();
+            if (data.dailySessions.length > 0) {
+              await db.dailySessions.bulkPut(data.dailySessions);
+            }
+          }
+          if (Array.isArray(data.finalChallengeResults)) {
+            await db.finalChallengeResults.clear();
+            if (data.finalChallengeResults.length > 0) {
+              await db.finalChallengeResults.bulkPut(data.finalChallengeResults);
+            }
+          }
+          if (Array.isArray(data.questionStats) && data.questionStats.length > 0) {
+            await db.questionStats.clear();
+            await db.questionStats.bulkPut(data.questionStats);
+          }
+        }
+      );
 
-      // localStorage（記憶定着メーター・動物シール）の復元
+      // localStorage（記憶定着メーター・動物シール・設定・学習系jvet:*）の復元
       if (data.localData && typeof data.localData === 'object') {
         for (const [key, val] of Object.entries(data.localData)) {
           if (typeof val === 'string') {
             localStorage.setItem(key, val);
+            if (key === 'vet_exam_settings') {
+              try {
+                const parsedSettings = JSON.parse(val);
+                if (parsedSettings && typeof parsedSettings === 'object') {
+                  updateSettings(parsedSettings);
+                }
+              } catch {
+                // ignore malformed settings
+              }
+            }
           }
         }
       }
 
-      // 問題別統計・忘却曲線（questionStats）の復元（旧バックアップJSON互換あり）
+      // 問題別統計・忘却曲線（questionStats）のバックフィル（旧バックアップJSON互換あり）
       if (Array.isArray(data.questionStats) && data.questionStats.length > 0) {
-        await db.questionStats.bulkPut(data.questionStats);
         localStorage.setItem(BACKFILL_FLAG_KEY, '1');
       } else {
         localStorage.removeItem(BACKFILL_FLAG_KEY);
         await backfillQuestionStatsIfNeeded({ forceRebuild: true });
       }
       await refreshQuestionStatsCache();
+
+      // 各画面へ即時同期イベントを通知
+      window.dispatchEvent(new CustomEvent('memory-retention-updated'));
+      window.dispatchEvent(new CustomEvent('skill-stage-updated'));
+      window.dispatchEvent(new CustomEvent('junior-vet-points-updated'));
+      window.dispatchEvent(new CustomEvent('school-advice-updated'));
+      window.dispatchEvent(new CustomEvent('study-streak-updated'));
 
       setBackupStatus(
         `🎉 復元が完了しました！（解答記録: ${restoredAttempts}件, 習得度: ${restoredMasteries}テーマ）`
@@ -179,22 +237,38 @@ export const SettingsPage: React.FC = () => {
       await db.finalChallengeResults.clear();
       await db.questionStats.clear();
 
-      // localStorage内のカルテ記憶メーター・タイムスタンプ・バックフィルフラグ・動物スタンプもリセット
+      // localStorage内の学習関連キーを漏れなくリセット（こころの記録・設定・テーマは保持）
       const keysToRemove: string[] = [];
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
         if (
           k &&
           (k.startsWith('junior_vet_memory_retention_') ||
+            k.startsWith('junior_vet_skill_stage_') ||
+            k.startsWith('junior_vet_refbook_') ||
+            k.startsWith('junior_vet_points') ||
             k === BACKFILL_FLAG_KEY ||
             k === 'junior_vet_earned_stamps' ||
-            k.startsWith('junior_vet_points'))
+            k === 'junior_vet_study_streak' ||
+            k === 'junior_vet_last_study_date' ||
+            k === 'junior_vet_question_reports' ||
+            k === 'junior_vet_parent_action_checklist' ||
+            k === 'junior_vet_reward_goal' ||
+            k.startsWith('jvet:school-advice-checks:') ||
+            k === 'jvet:daily-session-paused' ||
+            k.startsWith('jvet:refbook-paused:') ||
+            k.startsWith('jvet:final-challenge-'))
         ) {
           keysToRemove.push(k);
         }
       }
       keysToRemove.forEach(k => localStorage.removeItem(k));
       await refreshQuestionStatsCache();
+      window.dispatchEvent(new CustomEvent('memory-retention-updated'));
+      window.dispatchEvent(new CustomEvent('skill-stage-updated'));
+      window.dispatchEvent(new CustomEvent('junior-vet-points-updated'));
+      window.dispatchEvent(new CustomEvent('school-advice-updated'));
+      window.dispatchEvent(new CustomEvent('study-streak-updated'));
 
       setResetStep(0);
       setBackupStatus('⚠️ 学習履歴・カルテ進度をすべて初期化しました。');

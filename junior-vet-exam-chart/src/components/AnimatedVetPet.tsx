@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { sound } from '../utils/sound-effects';
+import { useAppStore } from '../store/appStore';
 import styles from './AnimatedVetPet.module.css';
 
 interface AnimatedVetPetProps {
@@ -7,13 +8,16 @@ interface AnimatedVetPetProps {
   className?: string;
 }
 
-const CHEER_MESSAGES = [
-  '今日もいっしょにがんばるにゃ！🐾',
-  '合格めざして一歩ずつファイト！✨',
-  'ナイス学習！動物たちも喜んでるにゃ🐱',
-  '2027年サクラ咲くにゃ！🌸',
-  'すごい集中力！かっこいいにゃ！🎯',
-];
+function getCheerMessages(targetExamDate?: string): string[] {
+  const examYear = (targetExamDate || '2027-02-01').split('-')[0] || '2027';
+  return [
+    '今日もいっしょにがんばるにゃ！🐾',
+    '合格めざして一歩ずつファイト！✨',
+    'ナイス学習！動物たちも喜んでるにゃ🐱',
+    `${examYear}年サクラ咲くにゃ！🌸`,
+    'すごい集中力！かっこいいにゃ！🎯',
+  ];
+}
 
 /**
  * ヘッダー用 動物（ナース猫のミケちゃん）SVGアニメーションコンポーネント
@@ -24,13 +28,15 @@ export const AnimatedVetPet: React.FC<AnimatedVetPetProps> = ({
   size = 46,
   className = '',
 }) => {
+  const targetExamDate = useAppStore(state => state.settings.targetExamDate);
   const [bubbleText, setBubbleText] = useState<string | null>(null);
   const [showHeart, setShowHeart] = useState(false);
   const [clickCount, setClickCount] = useState(0);
 
   const handleClick = () => {
     sound.playPop();
-    const nextMsg = CHEER_MESSAGES[clickCount % CHEER_MESSAGES.length];
+    const messages = getCheerMessages(targetExamDate);
+    const nextMsg = messages[clickCount % messages.length];
     setBubbleText(nextMsg);
     setShowHeart(true);
     setClickCount(prev => prev + 1);

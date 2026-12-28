@@ -125,8 +125,26 @@ export const QuickFlashCardModal: React.FC<QuickFlashCardModalProps> = ({
     }, 1000);
   };
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
+
   return (
-    <div className={styles.modalOverlay} onClick={onClose} data-testid="flashcard-modal">
+    <div
+      className={styles.modalOverlay}
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="要点暗記カード"
+      data-testid="flashcard-modal"
+    >
       <div className={styles.modalContent} onClick={e => e.stopPropagation()}>
         {/* ヘッダー */}
         <div className={styles.modalHeader}>
@@ -164,7 +182,19 @@ export const QuickFlashCardModal: React.FC<QuickFlashCardModalProps> = ({
         </div>
 
         {/* 3Dカード反転コンテナ */}
-        <div className={styles.cardPerspective} onClick={handleFlip}>
+        <div
+          className={styles.cardPerspective}
+          onClick={handleFlip}
+          role="button"
+          tabIndex={0}
+          aria-label={isFlipped ? 'カードの表面（問題）へ戻す' : 'カードの裏面（答え）を見る'}
+          onKeyDown={e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handleFlip();
+            }
+          }}
+        >
           <div className={`${styles.cardInner} ${isFlipped ? styles.cardFlipped : ''}`}>
             {/* 表面（問題） */}
             <div className={`${styles.cardFace} ${styles.cardFront}`}>

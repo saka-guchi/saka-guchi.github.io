@@ -16,6 +16,15 @@
     <script>
       window.addEventListener('error', function(e) {
         if (e.target && (e.target.tagName === 'SCRIPT' || e.target.tagName === 'LINK')) {
+          // オフライン時はキャッシュを絶対に破棄しない（PWAオフライン起動保護）
+          if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+            return;
+          }
+          // 外部オリジン（Google Fonts 等）の読み込み失敗ではキャッシュを破棄しない
+          var resourceUrl = e.target.src || e.target.href || '';
+          if (resourceUrl && resourceUrl.indexOf(location.origin) !== 0) {
+            return;
+          }
           console.warn('アセット読み込みエラーを検知しました。キャッシュをパージします:', e);
           if ('serviceWorker' in navigator) {
             navigator.serviceWorker.getRegistrations().then(function(regs) {
