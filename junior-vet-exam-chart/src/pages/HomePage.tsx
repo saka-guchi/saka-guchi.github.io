@@ -9,7 +9,7 @@ import { QuickFlashCardModal } from '../components/QuickFlashCardModal';
 import { FinalExamHistoryModal } from '../components/FinalExamHistoryModal';
 import { getMemoryRetention } from '../utils/memory-retention';
 import { getRetentionStatusMeta } from '../domain/forgetting-curve';
-import { getDueReviewCount } from '../utils/question-stats-store';
+import { getDailyQuestionMemoryBreakdown, getDueReviewCount } from '../utils/question-stats-store';
 import {
   calculateExamChartCompletion,
   calculateStreakDays,
@@ -404,6 +404,13 @@ export const HomePage: React.FC = () => {
 
   const dailyQuestionCount = settings.dailyQuestionCount || 10;
 
+  const dailyMemoryBreakdown = useMemo(() => {
+    void dueReviewCount;
+    return getDailyQuestionMemoryBreakdown(
+      isAllSubjectsSelected ? undefined : selectedStudySubjects
+    );
+  }, [dueReviewCount, isAllSubjectsSelected, selectedStudySubjects]);
+
   const getStartButtonLabel = () => {
     return `${isDailyPaused ? '⏳' : '▶'} 本日の診察をはじめる（${dailyQuestionCount}問）`;
   };
@@ -660,16 +667,6 @@ export const HomePage: React.FC = () => {
               <div className={styles.areaHeaderRow}>
                 <h2 className={styles.areaTitle}>🩺 診察トレーニング</h2>
                 <div className={styles.areaMetaGroup}>
-                  {dueReviewCount > 0 && (
-                    <span
-                      className={styles.areaPointsBadge}
-                      data-testid="daily-due-review-badge"
-                      title="忘却曲線や過去問本番のミスから優先出題される問題数"
-                      style={{ background: '#fff7ed', color: '#c2410c', border: '1px solid #fdba74' }}
-                    >
-                      🔁 復習チャンス {dueReviewCount}問
-                    </span>
-                  )}
                   <span className={styles.areaEstimatedTime}>⏱️ 目安: 約5分</span>
                   <span
                     className={styles.areaPointsBadge}
@@ -719,6 +716,64 @@ export const HomePage: React.FC = () => {
                 </div>
               </div>
 
+
+              {/* 進捗・未学習＆記憶度別問題数内訳（処方箋カードと同じくボタン上部へ配置） */}
+              <div className={styles.refBookSubMeta} data-testid="daily-memory-breakdown">
+                <span>
+                  🐣 未学習: {dailyMemoryBreakdown.unseen} / {dailyMemoryBreakdown.total}問
+                </span>
+                {dailyMemoryBreakdown.dueReview > 0 && (
+                  <span
+                    className={styles.refBookDueBadge}
+                    data-testid="daily-due-review-badge"
+                    title="忘却曲線や過去問本番のミスから優先出題される問題数"
+                  >
+                    🔁 復習チャンス {dailyMemoryBreakdown.dueReview}問
+                  </span>
+                )}
+              </div>
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '6px',
+                  fontSize: '11px',
+                  fontWeight: 700,
+                  marginTop: '4px',
+                }}
+                data-testid="daily-memory-tiers"
+              >
+                <span
+                  style={{
+                    color: 'var(--success-text, #047857)',
+                    background: 'var(--success-weak, #ecfdf5)',
+                    padding: '2px 8px',
+                    borderRadius: '999px',
+                  }}
+                >
+                  ✨ バッチリ(80%〜) {dailyMemoryBreakdown.mastered}問
+                </span>
+                <span
+                  style={{
+                    color: 'var(--warning-text, #b45309)',
+                    background: 'var(--warning-weak, #fffbeb)',
+                    padding: '2px 8px',
+                    borderRadius: '999px',
+                  }}
+                >
+                  🌱 そろそろ(50〜79%) {dailyMemoryBreakdown.review}問
+                </span>
+                <span
+                  style={{
+                    color: 'var(--error-text, #c2410c)',
+                    background: 'var(--error-weak, #fff7ed)',
+                    padding: '2px 8px',
+                    borderRadius: '999px',
+                  }}
+                >
+                  🔋 要チャージ(〜49%) {dailyMemoryBreakdown.charge}問
+                </span>
+              </div>
 
               {/* 当日の気分に合わせた問題数クイック切替（5 / 10 / 15問） */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginTop: '8px', flexWrap: 'wrap' }}>
