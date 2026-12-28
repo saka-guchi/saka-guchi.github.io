@@ -139,7 +139,7 @@ describe('UI Redesign & New Features Integration Tests', () => {
   it('displays mentor cat message and dynamic streak and completion percentage', async () => {
     localStorage.setItem('junior_vet_study_streak', '3');
     render(<App />);
-    expect(screen.getByText(/ナース猫のミケちゃん:/)).toBeInTheDocument();
+    expect(screen.getByText(/ナース猫からのエール/)).toBeInTheDocument();
     await waitFor(() => {
       expect(screen.getByTestId('streak-badge')).toHaveTextContent('3日れんぞく！');
       expect(screen.getByTestId('exam-countdown-badge')).toHaveTextContent(/2027\/2\/1 本番まで あと \d+ 日！/);
