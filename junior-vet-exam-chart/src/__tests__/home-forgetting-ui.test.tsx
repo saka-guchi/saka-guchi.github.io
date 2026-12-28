@@ -47,18 +47,16 @@ describe('HomePage 忘却曲線・復習チャンスUI', () => {
       </MemoryRouter>
     );
 
+    // 重複していた「復習チャンス」バッジは削除され、ボタン上部に未学習数と記憶度別問題数（「要復習」）が表示されていること
     await waitFor(() => {
-      const badge = screen.getByTestId('daily-due-review-badge');
-      expect(badge).toHaveTextContent('復習チャンス 2問');
+      expect(screen.queryByTestId('daily-due-review-badge')).not.toBeInTheDocument();
+      const breakdown = screen.getByTestId('daily-memory-breakdown');
+      expect(breakdown).toHaveTextContent(/未学習:\s*\d+\s*\/\s*\d+問/);
+      const tiers = screen.getByTestId('daily-memory-tiers');
+      expect(tiers).toHaveTextContent(/バッチリ\(80%〜\)\s*\d+問/);
+      expect(tiers).toHaveTextContent(/そろそろ\(50〜79%\)\s*\d+問/);
+      expect(tiers).toHaveTextContent(/要復習\(〜49%\)\s*\d+問/);
     });
-
-    // ボタン上部に未学習数と記憶度別の問題数内訳が表示されていること
-    const breakdown = screen.getByTestId('daily-memory-breakdown');
-    expect(breakdown).toHaveTextContent(/未学習:\s*\d+\s*\/\s*\d+問/);
-    const tiers = screen.getByTestId('daily-memory-tiers');
-    expect(tiers).toHaveTextContent(/バッチリ\(80%〜\)\s*\d+問/);
-    expect(tiers).toHaveTextContent(/そろそろ\(50〜79%\)\s*\d+問/);
-    expect(tiers).toHaveTextContent(/要チャージ\(〜49%\)\s*\d+問/);
 
     // 単元アコーディオンを開いてポジティブ状態ラベルが表示されることを検証
     fireEvent.click(screen.getByTestId('toggle-unmastered-skills-btn'));
