@@ -2,6 +2,8 @@ import '@testing-library/jest-dom';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { ImageMaskStudyModal } from './ImageMaskStudyModal';
+import { POKEDERU_SHAKAI_DATA } from '../data/pokederu-shakai-seiji';
+import { getRefBookSrsMap } from '../utils/reference-book-store';
 
 vi.mock('../utils/sound-effects', () => ({
   sound: {
@@ -20,41 +22,154 @@ vi.mock('../utils/progress-analytics', async importOriginal => {
   };
 });
 
+/**
+ * 現在表示中のカードの全マスクを1タップずつめくって仮「◯」にするヘルパー
+ */
+function openAllCurrentCardMasks() {
+  const masks = screen.getAllByTestId(/^mask-box-/);
+  for (const m of masks) {
+    if (m.getAttribute('aria-pressed') !== 'true') {
+      fireEvent.click(m);
+    }
+  }
+}
+
 describe('ImageMaskStudyModal', () => {
   beforeEach(() => {
     localStorage.clear();
   });
 
-  it('マスクの個別タップ開閉と一括開閉（ぜんぶ見る／ぜんぶ隠す）が動作する', () => {
+  it('初回は全マスクが未学習で、1タップで仮◯＋判定ミニバー表示、次タップで確定しつつ移動する', () => {
     render(<ImageMaskStudyModal bookId="pokederu-shakai-seiji" onClose={vi.fn()} />);
 
     expect(screen.getByTestId('card-progress-label')).toHaveTextContent('カード 1 / 5');
-    const firstMask = screen.getByTestId('mask-box-m1');
-    expect(firstMask).toHaveAttribute('aria-pressed', 'false');
+    const masks = screen.getAllByTestId(/^mask-box-/);
+    expect(masks[0]).toHaveAttribute('data-status', 'unseen');
+    expect(masks[0]).toHaveAttribute('aria-pressed', 'false');
 
-    // 個別タップで開く
-    fireEvent.click(firstMask);
-    expect(firstMask).toHaveAttribute('aria-pressed', 'true');
+    // 1タップで仮「◯」になり判定ミニバーが表示される
+    fireEvent.click(masks[0]);
+    expect(masks[0]).toHaveAttribute('data-status', 'session-good');
+    expect(masks[0]).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByTestId('mask-action-bar')).toBeInTheDocument();
 
-    // ぜんぶ見るで全マスク解除
-    fireEvent.click(screen.getByTestId('reveal-all-masks-btn'));
-    expect(screen.getByTestId('mask-counter')).toHaveTextContent('かくし中: 0 /');
+    // 別のふせんをタップすると前のふせんは仮「◯」確定のまま次へ移動する
+    fireEvent.click(masks[1]);
+    expect(masks[0]).toHaveAttribute('data-status', 'session-good');
+    expect(masks[1]).toHaveAttribute('data-status', 'session-good');
+    expect(screen.getByTestId('mask-action-bar')).toBeInTheDocument();
 
-    // ぜんぶ隠すで再マスク
-    fireEvent.click(screen.getByTestId('hide-all-masks-btn'));
-    expect(firstMask).toHaveAttribute('aria-pressed', 'false');
+    // ミニバーの ✕ を押すと不安状態になりミニバーが閉じる
+    fireEvent.click(screen.getByTestId('mask-action-again'));
+    expect(masks[1]).toHaveAttribute('data-status', 'session-again');
+    expect(screen.queryByTestId('mask-action-bar')).not.toBeInTheDocument();
   });
 
-  it('5枚評価し終えるとリザルト画面が表示され忘却曲線に記録される', () => {
+  it('ぜんぶ見る／ぜんぶ隠すは表示プレビュー専用で成績・未めくり判定に一切関与しない', () => {
+    render(<ImageMaskStudyModal bookId="pokederu-shakai-seiji" onClose={vi.fn()} />);
+
+    const firstMask = screen.getAllByTestId(/^mask-box-/)[0];
+    expect(firstMask).toHaveAttribute('data-status', 'unseen');
+
+    // 👀 ぜんぶ見るで見た目上オープンになっても data-status は unseen のまま
+    fireEvent.click(screen.getByTestId('reveal-all-masks-btn'));
+    expect(firstMask).toHaveAttribute('aria-pressed', 'true');
+    expect(firstMask).toHaveAttribute('data-status', 'unseen');
+    expect(screen.getByTestId('mask-counter')).toHaveTextContent('覚えた 0');
+
+    // 👀 ぜんぶ見る直後に「つぎのカードへ」を押しても未めくり確認ポップアップが表示される
+    fireEvent.click(screen.getByTestId('next-card-btn'));
+    expect(screen.getByTestId('unrevealed-confirm-modal')).toBeInTheDocument();
+
+    // もどって続きをやるで留まる
+    fireEvent.click(screen.getByTestId('unrevealed-stay-btn'));
+    expect(screen.queryByTestId('unrevealed-confirm-modal')).not.toBeInTheDocument();
+
+    // 🙈 ぜんぶ隠すで再マスクされても成績に影響なし
+    fireEvent.click(screen.getByTestId('hide-all-masks-btn'));
+    expect(firstMask).toHaveAttribute('aria-pressed', 'false');
+    expect(firstMask).toHaveAttribute('data-status', 'unseen');
+  });
+
+  it('未めくり確認ポップアップで「このまま次へ進む」を選ぶとカードが不正解(again)で記録され、次回復帰時に◯は緑オープン・✕は黄ふせんになる', () => {
+    render(<ImageMaskStudyModal bookId="pokederu-shakai-seiji" onClose={vi.fn()} />);
+
+    const masks = screen.getAllByTestId(/^mask-box-/);
+    // 1つ目を◯、2つ目を✕、残りは未めくりのまま次へ進む
+    fireEvent.click(masks[0]);
+    fireEvent.click(masks[1]);
+    fireEvent.click(screen.getByTestId('mask-action-again'));
+
+    fireEvent.click(screen.getByTestId('next-card-btn'));
+    expect(screen.getByTestId('unrevealed-confirm-modal')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('unrevealed-proceed-btn'));
+
+    // カード2へ進み、カード1は again (forgetCount=1) として記録されている
+    expect(screen.getByTestId('card-progress-label')).toHaveTextContent('カード 2 / 5');
+    const srsMap = getRefBookSrsMap('pokederu-shakai-seiji');
+    const firstCardEntries = Object.values(srsMap);
+    expect(firstCardEntries.length).toBe(1);
+    expect(firstCardEntries[0].forgetCount).toBe(1);
+
+    // 前のカードへ戻ると、1つ目は最初からオープン(mastered)、2つ目は黄ふせん(review)、3つ目は未学習(unseen)
+    fireEvent.click(screen.getByTestId('imagemask-prev-card-btn'));
+    const restoredMasks = screen.getAllByTestId(/^mask-box-/);
+    expect(restoredMasks[0]).toHaveAttribute('data-status', 'mastered');
+    expect(restoredMasks[0]).toHaveAttribute('aria-pressed', 'true');
+    expect(restoredMasks[1]).toHaveAttribute('data-status', 'review');
+    expect(restoredMasks[1]).toHaveAttribute('aria-pressed', 'false');
+    if (restoredMasks.length > 2) {
+      expect(restoredMasks[2]).toHaveAttribute('data-status', 'unseen');
+    }
+  });
+
+  it('画面右端(x + w > 72)のマスクをタップするとミニバーが左側(left)に配置される', () => {
+    // 右端マスクを含むカードが存在する単元を選んで確認
+    const cardWithRightMask = POKEDERU_SHAKAI_DATA.cards.find(c =>
+      c.masks.some(m => m.x + m.w > 72)
+    );
+    expect(cardWithRightMask).toBeDefined();
+
+    render(<ImageMaskStudyModal bookId="pokederu-shakai-seiji" onClose={vi.fn()} />);
+    // 単元えらびで該当カードの単元を開く
+    fireEvent.click(screen.getByTestId('toggle-section-picker-btn'));
+    fireEvent.click(screen.getByTestId(`pick-section-${cardWithRightMask!.sectionId}`));
+
+    // 表示中のカードに右端マスクがあればそれをタップ
+    const currentTitle = screen.getByTestId('current-card-title').textContent;
+    const currentCard = POKEDERU_SHAKAI_DATA.cards.find(
+      c => c.sectionId === cardWithRightMask!.sectionId && c.title === currentTitle
+    );
+    const rightMask = currentCard?.masks.find(m => m.x + m.w > 72);
+    if (rightMask) {
+      fireEvent.click(screen.getByTestId(`mask-box-${rightMask.id}`));
+      expect(screen.getByTestId('mask-action-bar')).toHaveAttribute('data-placement', 'left');
+    }
+  });
+
+  it('全マスクオープンで5枚完了するとポップアップなしでパーフェクトになり、前のカードへ戻っても二重加算されない', () => {
     const onUpdate = vi.fn();
     render(<ImageMaskStudyModal bookId="pokederu-shakai-seiji" onClose={vi.fn()} onUpdate={onUpdate} />);
 
-    for (let i = 0; i < 5; i++) {
-      fireEvent.click(screen.getByTestId('rate-good-btn'));
+    // 1枚目: 全マスクオープン → 次へ
+    openAllCurrentCardMasks();
+    fireEvent.click(screen.getByTestId('next-card-btn'));
+    expect(screen.queryByTestId('unrevealed-confirm-modal')).not.toBeInTheDocument();
+    expect(screen.getByTestId('card-progress-label')).toHaveTextContent('カード 2 / 5');
+
+    // 前のカードへ戻ってもう一度確定しても goodCount が二重加算されない
+    fireEvent.click(screen.getByTestId('imagemask-prev-card-btn'));
+    fireEvent.click(screen.getByTestId('next-card-btn'));
+
+    // 残り4枚も全マスクオープンで完了
+    for (let i = 1; i < 5; i++) {
+      openAllCurrentCardMasks();
+      fireEvent.click(screen.getByTestId('next-card-btn'));
     }
 
     expect(screen.getByTestId('imagemask-result-view')).toBeInTheDocument();
     expect(screen.getByText(/5枚完了/)).toBeInTheDocument();
+    expect(screen.getByTestId('imagemask-result-view')).toHaveTextContent('5枚中 5 枚 バッチリ！');
     expect(onUpdate).toHaveBeenCalled();
   });
 
@@ -96,8 +211,9 @@ describe('ImageMaskStudyModal', () => {
     expect(screen.queryByTestId('mask-box-m1')).not.toBeInTheDocument();
     expect(screen.getByTestId('guide-mode-banner')).toBeInTheDocument();
 
-    // 評価して次のカードへ進むと自動で練習問題表示に戻る
-    fireEvent.click(screen.getByTestId('rate-good-btn'));
+    // 次のカードへ進むと自動で練習問題表示に戻る（確認ポップアップ経由で進む）
+    fireEvent.click(screen.getByTestId('next-card-btn'));
+    fireEvent.click(screen.getByTestId('unrevealed-proceed-btn'));
     expect(screen.getByTestId('toggle-guide-btn')).toHaveTextContent('早ワザ解法を見る');
     expect(screen.getByTestId('mask-box-m1')).toBeInTheDocument();
 
@@ -113,7 +229,8 @@ describe('ImageMaskStudyModal', () => {
   it('リザルト画面のパーフェクト祝福メッセージに対象書籍名が表示される', () => {
     render(<ImageMaskStudyModal bookId="pokederu-sansu-hayawaza" onClose={vi.fn()} />);
     for (let i = 0; i < 5; i++) {
-      fireEvent.click(screen.getByTestId('rate-good-btn'));
+      openAllCurrentCardMasks();
+      fireEvent.click(screen.getByTestId('next-card-btn'));
     }
     expect(screen.getByTestId('imagemask-result-view')).toHaveTextContent('ポケでる算数 早ワザ解法');
     expect(screen.getByTestId('imagemask-result-view')).not.toHaveTextContent('政治・国際');

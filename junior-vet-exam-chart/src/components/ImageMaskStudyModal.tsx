@@ -14,10 +14,13 @@ import {
   getRefBookSrsMap,
   getRefBookDueCount,
   pickRefBookSessionCards,
-  recordRefBookSrsReview,
   recordRefBookSessionClear,
   RefBookSrsRating,
   getSrsStageLabel,
+  getCardMaskSrsMap,
+  getMaskLearningStatus,
+  recordRefBookCardAutoReview,
+  MaskReviewResult,
 } from '../utils/reference-book-store';
 import { recordRefBookQuestionStat } from '../utils/question-stats-store';
 import { sound } from '../utils/sound-effects';
@@ -40,6 +43,9 @@ const PAGE_TYPE_BADGE: Record<ImageMaskCard['pageType'], { label: string; emoji:
   pinpoint: { label: 'ピンポイント', emoji: '🎯' },
   crossword: { label: 'クロスワード', emoji: '🧩' },
 };
+
+type LogicalMaskStatus = 'unseen' | 'review' | 'mastered' | 'session-good' | 'session-again';
+type PreviewMode = 'none' | 'hide_all' | 'reveal_all';
 
 export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, sessionSize = DEFAULT_SESSION_SIZE, onClose, onUpdate }) => {
   useBodyScrollLock();
@@ -104,7 +110,14 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, sessionSize = DEF
   const [currentIndex, setCurrentIndex] = useState(initialPaused?.currentIndex ?? 0);
   const [goodCount, setGoodCount] = useState(initialPaused?.goodCount ?? 0);
   const [cardRatings, setCardRatings] = useState<Record<string, RefBookSrsRating>>({});
-  const [revealedIds, setRevealedIds] = useState<Set<string>>(() => new Set());
+
+  // マスク単位の今回セッション操作・アクティブミニバー・表示プレビュー状態
+  const [cardOpenedAt, setCardOpenedAt] = useState<number>(() => Date.now());
+  const [sessionMaskResults, setSessionMaskResults] = useState<Record<string, MaskReviewResult>>({});
+  const [activeMaskId, setActiveMaskId] = useState<string | null>(null);
+  const [previewMode, setPreviewMode] = useState<PreviewMode>('none');
+  const [showUnrevealedConfirm, setShowUnrevealedConfirm] = useState(false);
+
   const [showGuide, setShowGuide] = useState(false);
   const [zoomScale, setZoomScale] = useState<number>(1);
   const [isFinished, setIsFinished] = useState(false);
@@ -139,33 +152,112 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, sessionSize = DEF
   );
 
   const currentSrsEntry = currentCard ? srsMap[currentCard.id] : undefined;
-  const totalMasks = currentCard?.masks.length ?? 0;
-  const hiddenMasksCount = currentCard
-    ? currentCard.masks.filter(m => !revealedIds.has(m.id)).length
-    : 0;
 
-  const toggleMask = (maskId: string) => {
-    sound.playPop();
-    setRevealedIds(prev => {
-      const next = new Set(prev);
-      if (next.has(maskId)) {
-        next.delete(maskId);
+  // カード切替時の永続化マスクSRSを読み込み
+  const cardMaskSrs = useMemo(() => {
+    if (!currentCard) return {};
+    return getCardMaskSrsMap(effectiveBookId, currentCard.id);
+    // cardOpenedAt / sessionKey を依存に含めることでカード復帰時の最新保存状態を再読込する
+  }, [effectiveBookId, currentCard, cardOpenedAt, sessionKey]);
+
+  // 各マスクの論理ステータス（プレビューモードには依存しない）
+  const maskStatuses = useMemo(() => {
+    const map: Record<string, LogicalMaskStatus> = {};
+    if (!currentCard) return map;
+    for (const mask of currentCard.masks) {
+      const sessionRes = sessionMaskResults[mask.id];
+      if (sessionRes === 'good') {
+        map[mask.id] = 'session-good';
+      } else if (sessionRes === 'again') {
+        map[mask.id] = 'session-again';
       } else {
-        next.add(maskId);
+        map[mask.id] = getMaskLearningStatus(cardMaskSrs[mask.id], cardOpenedAt);
       }
-      return next;
-    });
+    }
+    return map;
+  }, [currentCard, sessionMaskResults, cardMaskSrs, cardOpenedAt]);
+
+  // ツールバー内訳・未めくり残数の集計（プレビューモードには依存しない）
+  const maskSummary = useMemo(() => {
+    let mastered = 0;
+    let review = 0;
+    let unseen = 0;
+    let unrevealedHidden = 0;
+    let sessionAgain = 0;
+
+    if (!currentCard) {
+      return { mastered, review, unseen, unrevealedHidden, sessionAgain };
+    }
+
+    for (const mask of currentCard.masks) {
+      const status = maskStatuses[mask.id] ?? 'unseen';
+      if (status === 'mastered' || status === 'session-good') {
+        mastered += 1;
+      } else if (status === 'review') {
+        review += 1;
+        unrevealedHidden += 1;
+      } else if (status === 'session-again') {
+        review += 1;
+        sessionAgain += 1;
+      } else {
+        unseen += 1;
+        unrevealedHidden += 1;
+      }
+    }
+    return { mastered, review, unseen, unrevealedHidden, sessionAgain };
+  }, [currentCard, maskStatuses]);
+
+  const resetCardInteractionState = () => {
+    setSessionMaskResults({});
+    setActiveMaskId(null);
+    setPreviewMode('none');
+    setShowUnrevealedConfirm(false);
+    setShowGuide(false);
+    setZoomScale(1);
+    setCardOpenedAt(Date.now());
   };
 
-  const handleHideAll = () => {
-    sound.playPop();
-    setRevealedIds(new Set());
+  const handleMaskTap = (e: React.MouseEvent, maskId: string) => {
+    e.stopPropagation();
+    const status = maskStatuses[maskId] ?? 'unseen';
+
+    if (previewMode !== 'none') {
+      setPreviewMode('none');
+    }
+
+    if (status === 'unseen' || status === 'review') {
+      // 隠れているふせんを1タップ → 答えを開いて仮「◯」にし、すぐ右側に判定ミニバーを表示
+      sound.playPop();
+      setSessionMaskResults(prev => ({ ...prev, [maskId]: 'good' }));
+      setActiveMaskId(maskId);
+    } else {
+      // すでに開いているマスク（覚えた緑オープン / 今回◯ / 今回✕）→ ミニバーの開閉で再判定可能
+      sound.playPop();
+      setActiveMaskId(prev => (prev === maskId ? null : maskId));
+    }
   };
 
-  const handleRevealAll = () => {
-    if (!currentCard) return;
+  const handleSelectMaskResult = (e: React.MouseEvent, maskId: string, result: MaskReviewResult) => {
+    e.stopPropagation();
+    if (result === 'good') {
+      sound.playPop();
+    } else {
+      sound.playStamp();
+    }
+    setSessionMaskResults(prev => ({ ...prev, [maskId]: result }));
+    setActiveMaskId(null);
+  };
+
+  const handleToggleHideAll = () => {
     sound.playPop();
-    setRevealedIds(new Set(currentCard.masks.map(m => m.id)));
+    setActiveMaskId(null);
+    setPreviewMode(prev => (prev === 'hide_all' ? 'none' : 'hide_all'));
+  };
+
+  const handleToggleRevealAll = () => {
+    sound.playPop();
+    setActiveMaskId(null);
+    setPreviewMode(prev => (prev === 'reveal_all' ? 'none' : 'reveal_all'));
   };
 
   const handleCycleZoom = () => {
@@ -173,10 +265,16 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, sessionSize = DEF
     setZoomScale(prev => (prev === 1 ? 1.35 : prev === 1.35 ? 1.7 : 1));
   };
 
-  const handleRate = (rating: RefBookSrsRating) => {
+  const commitCardAndAdvance = () => {
     if (!currentCard) return;
 
-    recordRefBookSrsReview(effectiveBookId, currentCard.id, rating);
+    const { cardRating } = recordRefBookCardAutoReview(
+      effectiveBookId,
+      currentCard.id,
+      currentCard.masks.map(m => m.id),
+      sessionMaskResults
+    );
+
     const resolvedSubject: 'shakai' | 'rika' | 'sansu' | 'kokugo' =
       bookInfo.subject !== 'all'
         ? bookInfo.subject
@@ -192,17 +290,17 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, sessionSize = DEF
       itemId: currentCard.id,
       subject: resolvedSubject,
       label: currentCard.title,
-      isCorrect: rating !== 'again',
-      directRecall: rating === 'good',
+      isCorrect: cardRating !== 'again',
+      directRecall: cardRating === 'good',
     }).catch(() => {});
 
     // 前のカードに戻って再評価した場合の二重加算を防ぐためカードID単位で集計
     const prevRating = cardRatings[currentCard.id];
-    const nextRatings = { ...cardRatings, [currentCard.id]: rating };
+    const nextRatings = { ...cardRatings, [currentCard.id]: cardRating };
     setCardRatings(nextRatings);
 
     let nextGoodCount = goodCount;
-    if (rating === 'good') {
+    if (cardRating === 'good') {
       sound.playChime();
       if (prevRating !== 'good') {
         nextGoodCount = Math.min(sessionCards.length, goodCount + 1);
@@ -219,9 +317,7 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, sessionSize = DEF
 
     if (currentIndex + 1 < sessionCards.length) {
       setCurrentIndex(i => i + 1);
-      setRevealedIds(new Set());
-      setShowGuide(false);
-      setZoomScale(1);
+      resetCardInteractionState();
     } else {
       try {
         localStorage.removeItem(pausedStorageKey);
@@ -235,8 +331,20 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, sessionSize = DEF
       recordDailyStudyCompleted().catch(() => {});
       if (onUpdate) onUpdate();
       sound.playFanfare();
+      setShowUnrevealedConfirm(false);
       setIsFinished(true);
     }
+  };
+
+  const handleNextCardClick = () => {
+    if (!currentCard) return;
+    setActiveMaskId(null);
+    if (maskSummary.unrevealedHidden > 0) {
+      sound.playPop();
+      setShowUnrevealedConfirm(true);
+      return;
+    }
+    commitCardAndAdvance();
   };
 
   const startNewSession = (sectionId: string | null) => {
@@ -251,10 +359,8 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, sessionSize = DEF
     setCurrentIndex(0);
     setGoodCount(0);
     setCardRatings({});
-    setRevealedIds(new Set());
-    setShowGuide(false);
-    setZoomScale(1);
     setIsFinished(false);
+    resetCardInteractionState();
     setSessionKey(k => k + 1);
   };
 
@@ -265,18 +371,38 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, sessionSize = DEF
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !isPaused) {
-        e.preventDefault();
-        if (isFinished) {
-          onClose();
-        } else {
-          setIsPaused(true);
+      if (e.key === 'Escape') {
+        if (showUnrevealedConfirm) {
+          e.preventDefault();
+          setShowUnrevealedConfirm(false);
+        } else if (activeMaskId) {
+          e.preventDefault();
+          setActiveMaskId(null);
+        } else if (!isPaused) {
+          e.preventDefault();
+          if (isFinished) {
+            onClose();
+          } else {
+            setIsPaused(true);
+          }
         }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isPaused, isFinished, onClose]);
+  }, [isPaused, isFinished, onClose, showUnrevealedConfirm, activeMaskId]);
+
+  const activeMask = currentCard?.masks.find(m => m.id === activeMaskId) ?? null;
+  const activeMaskStatus = activeMask ? maskStatuses[activeMask.id] ?? 'unseen' : null;
+  const activeMaskPlacement: 'left' | 'right' =
+    activeMask && activeMask.x + activeMask.w > 72 ? 'left' : 'right';
+  const activeMaskTopPercent = activeMask
+    ? Math.min(Math.max(activeMask.y + activeMask.h / 2, 6), 94)
+    : 50;
+
+  const isLastCard = currentIndex + 1 >= sessionCards.length;
+  const remainingNeedReview = maskSummary.unrevealedHidden + maskSummary.sessionAgain;
+  const isAllMastered = remainingNeedReview === 0;
 
   return (
     <div
@@ -417,16 +543,24 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, sessionSize = DEF
               </div>
             </div>
 
-            {/* ツールバー（早ワザ解法トグル / ぜんぶ隠す / ぜんぶ見る / 拡大） */}
+            {/* ツールバー（3色内訳 / 早ワザ解法 / プレビュー切替 / 拡大） */}
             <div className={styles.toolbar}>
               {isShowingGuide ? (
                 <span className={styles.guideModeBanner} data-testid="guide-mode-banner">
                   💡 早ワザ解法を表示中
                 </span>
               ) : (
-                <span className={styles.maskCounter} data-testid="mask-counter">
-                  🟥 かくし中: <strong>{hiddenMasksCount}</strong> / {totalMasks} か所
-                </span>
+                <div className={styles.maskStatsRow} data-testid="mask-counter">
+                  <span className={`${styles.statChip} ${styles.statMastered}`}>
+                    🟩 覚えた <strong>{maskSummary.mastered}</strong>
+                  </span>
+                  <span className={`${styles.statChip} ${styles.statReview}`}>
+                    🟨 復習 <strong>{maskSummary.review}</strong>
+                  </span>
+                  <span className={`${styles.statChip} ${styles.statUnseen}`}>
+                    🟥 未学習 <strong>{maskSummary.unseen}</strong>
+                  </span>
+                </div>
               )}
               <div className={styles.toolbarActions}>
                 {currentCard.guideImagePath && (
@@ -437,6 +571,7 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, sessionSize = DEF
                     }`}
                     onClick={() => {
                       sound.playPop();
+                      setActiveMaskId(null);
                       setShowGuide(v => !v);
                     }}
                     data-testid="toggle-guide-btn"
@@ -448,16 +583,22 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, sessionSize = DEF
                   <>
                     <button
                       type="button"
-                      className={styles.toolBtn}
-                      onClick={handleHideAll}
+                      className={`${styles.toolBtn} ${
+                        previewMode === 'hide_all' ? styles.toolBtnActive : ''
+                      }`}
+                      onClick={handleToggleHideAll}
+                      aria-pressed={previewMode === 'hide_all'}
                       data-testid="hide-all-masks-btn"
                     >
                       🙈 ぜんぶ隠す
                     </button>
                     <button
                       type="button"
-                      className={styles.toolBtn}
-                      onClick={handleRevealAll}
+                      className={`${styles.toolBtn} ${
+                        previewMode === 'reveal_all' ? styles.toolBtnActive : ''
+                      }`}
+                      onClick={handleToggleRevealAll}
+                      aria-pressed={previewMode === 'reveal_all'}
                       data-testid="reveal-all-masks-btn"
                     >
                       👀 ぜんぶ見る
@@ -476,7 +617,12 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, sessionSize = DEF
             </div>
 
             {/* 画像＆個別タップめくりマスク表示エリア */}
-            <div className={styles.viewerScrollArea}>
+            <div
+              className={styles.viewerScrollArea}
+              onClick={() => {
+                if (activeMaskId) setActiveMaskId(null);
+              }}
+            >
               <div
                 className={styles.imageStage}
                 style={{
@@ -504,42 +650,119 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, sessionSize = DEF
                   />
                   {!isShowingGuide &&
                     currentCard.masks.map(mask => {
-                      const isRevealed = revealedIds.has(mask.id);
+                      const logicalStatus = maskStatuses[mask.id] ?? 'unseen';
+                      const isActive = activeMaskId === mask.id;
+
+                      // 見た目の開閉は previewMode を反映（論理ステータスとは分離）
+                      let visualClass = styles.maskUnseen;
+                      let isVisuallyOpen = false;
+                      if (previewMode === 'hide_all') {
+                        visualClass = logicalStatus === 'unseen' ? styles.maskUnseen : styles.maskReview;
+                        isVisuallyOpen = false;
+                      } else if (previewMode === 'reveal_all') {
+                        visualClass = styles.maskPreviewReveal;
+                        isVisuallyOpen = true;
+                      } else if (logicalStatus === 'mastered' || logicalStatus === 'session-good') {
+                        visualClass = styles.maskMastered;
+                        isVisuallyOpen = true;
+                      } else if (logicalStatus === 'session-again') {
+                        visualClass = styles.maskSessionAgain;
+                        isVisuallyOpen = true;
+                      } else if (logicalStatus === 'review') {
+                        visualClass = styles.maskReview;
+                        isVisuallyOpen = false;
+                      }
+
                       return (
                         <button
                           key={mask.id}
                           type="button"
-                          className={`${styles.maskBox} ${isRevealed ? styles.maskRevealed : ''}`}
+                          className={`${styles.maskBox} ${visualClass} ${
+                            isActive ? styles.maskActive : ''
+                          }`}
                           style={{
                             left: `${mask.x}%`,
                             top: `${mask.y}%`,
                             width: `${mask.w}%`,
                             height: `${mask.h}%`,
                           }}
-                          onClick={() => toggleMask(mask.id)}
-                          aria-label={isRevealed ? '答えをもう一度隠す' : 'タップして答えを見る'}
-                          aria-pressed={isRevealed}
+                          onClick={e => handleMaskTap(e, mask.id)}
+                          aria-label={
+                            isVisuallyOpen
+                              ? 'タップして覚え具合を変更'
+                              : 'タップして答えを見る'
+                          }
+                          aria-pressed={isVisuallyOpen}
+                          data-status={logicalStatus}
                           data-testid={`mask-box-${mask.id}`}
                         />
                       );
                     })}
+
+                  {/* アクティブふせんの横に表示するフローティング [ ◯ ][ ✕ ] 判定ミニバー */}
+                  {!isShowingGuide && activeMask && (
+                    <div
+                      className={styles.maskActionBar}
+                      style={{
+                        top: `${activeMaskTopPercent}%`,
+                        ...(activeMaskPlacement === 'right'
+                          ? { left: `calc(${activeMask.x + activeMask.w}% + 6px)` }
+                          : { right: `calc(${100 - activeMask.x}% + 6px)` }),
+                      }}
+                      data-testid="mask-action-bar"
+                      data-placement={activeMaskPlacement}
+                      onClick={e => e.stopPropagation()}
+                    >
+                      <button
+                        type="button"
+                        className={`${styles.maskActionBtn} ${styles.maskActionGood} ${
+                          activeMaskStatus === 'session-good' || activeMaskStatus === 'mastered'
+                            ? styles.maskActionSelected
+                            : ''
+                        }`}
+                        onClick={e => handleSelectMaskResult(e, activeMask.id, 'good')}
+                        aria-label="覚えた（正解）"
+                        data-testid="mask-action-good"
+                      >
+                        ◯
+                      </button>
+                      <button
+                        type="button"
+                        className={`${styles.maskActionBtn} ${styles.maskActionAgain} ${
+                          activeMaskStatus === 'session-again' ? styles.maskActionSelected : ''
+                        }`}
+                        onClick={e => handleSelectMaskResult(e, activeMask.id, 'again')}
+                        aria-label="まだ不安（不正解）"
+                        data-testid="mask-action-again"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
 
-            {/* 忘却曲線 3段階自己評価フッター */}
+            {/* 下部1ボタンフッター */}
             <div className={styles.ratingFooter}>
-              <div className={styles.ratingHint} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
-                <span>赤いふせんをタップして答え合わせしたら、おぼえ具合をえらぼう！</span>
+              <div
+                className={styles.ratingHint}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '8px',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <span>ふせんをタップして答え合わせ！まちがえた所だけ ✕ を押そう</span>
                 {currentIndex > 0 && (
                   <button
                     type="button"
                     onClick={() => {
                       sound.playPop();
                       setCurrentIndex(i => Math.max(0, i - 1));
-                      setRevealedIds(new Set());
-                      setShowGuide(false);
-                      setZoomScale(1);
+                      resetCardInteractionState();
                     }}
                     style={{
                       background: 'none',
@@ -557,30 +780,22 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, sessionSize = DEF
                   </button>
                 )}
               </div>
-              <div className={styles.ratingButtons}>
+              <div className={styles.footerSingleAction}>
                 <button
                   type="button"
-                  className={`${styles.ratingBtn} ${styles.ratingAgain}`}
-                  onClick={() => handleRate('again')}
-                  data-testid="rate-again-btn"
+                  className={`${styles.nextCardBtn} ${
+                    isAllMastered ? styles.nextCardBtnGood : styles.nextCardBtnReview
+                  }`}
+                  onClick={handleNextCardClick}
+                  data-testid="next-card-btn"
                 >
-                  <span className={styles.ratingMain}>🔁 まだあやしい</span>
-                </button>
-                <button
-                  type="button"
-                  className={`${styles.ratingBtn} ${styles.ratingHard}`}
-                  onClick={() => handleRate('hard')}
-                  data-testid="rate-hard-btn"
-                >
-                  <span className={styles.ratingMain}>🤔 少し迷った</span>
-                </button>
-                <button
-                  type="button"
-                  className={`${styles.ratingBtn} ${styles.ratingGood}`}
-                  onClick={() => handleRate('good')}
-                  data-testid="rate-good-btn"
-                >
-                  <span className={styles.ratingMain}>✨ バッチリ！</span>
+                  {isAllMastered
+                    ? isLastCard
+                      ? '✨ バッチリ！結果を見る →'
+                      : '✨ バッチリ！つぎのカードへ →'
+                    : isLastCard
+                    ? `結果を見る →（残り ${remainingNeedReview} か所は要復習）`
+                    : `つぎのカードへ →（残り ${remainingNeedReview} か所は要復習）`}
                 </button>
               </div>
             </div>
@@ -597,7 +812,7 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, sessionSize = DEF
                 ? `🌟 パーフェクト！${bookInfo.shortTitle}のポイントがしっかり頭に入っているよ！`
                 : goodCount >= 3
                 ? '✨ ナイス特訓！忘却曲線がベストなタイミングで復習を出してくれるよ！'
-                : '🌱 いいチャレンジ！あやしかったカードは10分後にもう一度復習しよう！'}
+                : '🌱 いいチャレンジ！あやしかった箇所は10分後にもう一度復習しよう！'}
             </p>
 
             <div className={styles.statsCard}>
@@ -641,6 +856,51 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, sessionSize = DEF
           </div>
         )}
       </div>
+
+      {/* 未めくりふせん残存時の確認ポップアップ（アプリ内モーダル） */}
+      {showUnrevealedConfirm && (
+        <div
+          className={styles.confirmOverlay}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="unrevealed-confirm-title"
+          data-testid="unrevealed-confirm-modal"
+        >
+          <div className={styles.confirmCard}>
+            <div className={styles.confirmIcon}>📌</div>
+            <h4 id="unrevealed-confirm-title" className={styles.confirmTitle}>
+              まだめくっていないふせんが {maskSummary.unrevealedHidden} か所 あるよ！
+            </h4>
+            <p className={styles.confirmDesc}>
+              このまま進むと、このカードは「要復習（不正解）」として記録されるよ。どうする？
+            </p>
+            <div className={styles.confirmActions}>
+              <button
+                type="button"
+                className={styles.confirmStayBtn}
+                onClick={() => {
+                  sound.playPop();
+                  setShowUnrevealedConfirm(false);
+                }}
+                data-testid="unrevealed-stay-btn"
+              >
+                もどって続きをやる
+              </button>
+              <button
+                type="button"
+                className={styles.confirmProceedBtn}
+                onClick={() => {
+                  setShowUnrevealedConfirm(false);
+                  commitCardAndAdvance();
+                }}
+                data-testid="unrevealed-proceed-btn"
+              >
+                このまま次へ進む
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* 中断確認モーダル */}
       {isPaused && (

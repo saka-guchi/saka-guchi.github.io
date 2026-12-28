@@ -204,10 +204,38 @@
   flex-shrink: 0;
 }
 
-.maskCounter {
-  font-size: 0.84rem;
-  color: #334155;
+.maskStatsRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.statChip {
+  font-size: 0.78rem;
   font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.statMastered {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
+.statReview {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.statUnseen {
+  background: #fff1f2;
+  border-color: #fecdd3;
+  color: #9f1239;
 }
 
 .toolbarActions {
@@ -232,6 +260,16 @@
 
 .toolBtn:hover {
   background: #e2e8f0;
+}
+
+.toolBtnActive {
+  background: #1e293b;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.toolBtnActive:hover {
+  background: #334155;
 }
 
 .guideToggleBtn {
@@ -288,29 +326,28 @@
   background: #ffffff;
   border-radius: 12px;
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.1);
-  overflow: hidden;
+  overflow: visible;
 }
 
 .pageImage {
   display: block;
   width: 100%;
   height: 100%;
+  border-radius: 12px;
   user-select: none;
   -webkit-user-drag: none;
 }
 
-/* 個別タップめくりデジタルふせん */
+/* 個別タップめくりデジタルふせん（4色ステータス対応） */
 .maskBox {
   position: absolute;
   padding: 0;
   margin: 0;
-  border: 1.5px solid #be123c;
   border-radius: 4px;
-  background: linear-gradient(135deg, #e11d48 0%, #f43f5e 100%);
-  box-shadow: 0 1px 4px rgba(190, 18, 60, 0.35);
   cursor: pointer;
-  transition: opacity 0.16s ease, background 0.16s ease, transform 0.12s ease;
+  transition: opacity 0.16s ease, background 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
   touch-action: manipulation;
+  z-index: 2;
 }
 
 .maskBox:hover {
@@ -321,10 +358,105 @@
   transform: scale(0.97);
 }
 
-.maskRevealed {
-  background: rgba(244, 63, 94, 0.08);
-  border: 1.5px dashed rgba(225, 29, 72, 0.45);
+/* 🟥 未学習（濃い赤ふせん・不透明） */
+.maskUnseen {
+  border: 1.5px solid #be123c;
+  background: linear-gradient(135deg, #e11d48 0%, #f43f5e 100%);
+  box-shadow: 0 1px 4px rgba(190, 18, 60, 0.35);
+}
+
+/* 🟨 不安・復習待ち（黄色ふせん・不透明） */
+.maskReview {
+  border: 1.5px solid #b45309;
+  background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+  box-shadow: 0 1px 4px rgba(180, 83, 9, 0.35);
+}
+
+/* 🟩 覚えた！（オープン＋うすい緑枠） */
+.maskMastered {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1.5px dashed rgba(5, 150, 105, 0.55);
   box-shadow: none;
+}
+
+/* 🟨 今回 ✕（不安マーク・答え表示中＋黄強調枠） */
+.maskSessionAgain {
+  background: rgba(245, 158, 11, 0.15);
+  border: 2px dashed #d97706;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.18);
+}
+
+/* 👀 ぜんぶ見るプレビュー時の一時オープン */
+.maskPreviewReveal {
+  background: rgba(59, 130, 246, 0.06);
+  border: 1.5px dashed rgba(59, 130, 246, 0.4);
+  box-shadow: none;
+}
+
+/* ミニバー表示中のアクティブ枠 */
+.maskActive {
+  z-index: 10;
+  box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.55);
+}
+
+/* ふせん横に表示するフローティング [ ◯ ][ ✕ ] 判定ミニバー */
+.maskActionBar {
+  position: absolute;
+  transform: translateY(-50%);
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+  white-space: nowrap;
+}
+
+.maskActionBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-size: 1rem;
+  font-weight: 900;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.1s ease;
+  touch-action: manipulation;
+}
+
+.maskActionBtn:active {
+  transform: scale(0.92);
+}
+
+.maskActionGood {
+  background: #ecfdf5;
+  border-color: #34d399;
+  color: #047857;
+}
+
+.maskActionGood.maskActionSelected {
+  background: #10b981;
+  border-color: #047857;
+  color: #ffffff;
+}
+
+.maskActionAgain {
+  background: #fffbeb;
+  border-color: #fbbf24;
+  color: #b45309;
+}
+
+.maskActionAgain.maskActionSelected {
+  background: #f59e0b;
+  border-color: #b45309;
+  color: #ffffff;
 }
 
 .ratingFooter {
@@ -342,59 +474,114 @@
   margin-bottom: 8px;
 }
 
-.ratingButtons {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+.footerSingleAction {
   max-width: 680px;
   margin: 0 auto;
 }
 
-.ratingBtn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  padding: 10px 6px;
+.nextCardBtn {
+  width: 100%;
+  padding: 13px 18px;
   border-radius: 12px;
   border: 2px solid transparent;
-  cursor: pointer;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-
-.ratingBtn:active {
-  transform: scale(0.97);
-}
-
-.ratingMain {
-  font-size: 0.9rem;
+  font-size: 0.98rem;
   font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
 }
 
-.ratingSub {
-  font-size: 0.7rem;
-  font-weight: 700;
-  opacity: 0.85;
+.nextCardBtn:active {
+  transform: scale(0.98);
 }
 
-.ratingAgain {
-  background: #fff1f2;
-  border-color: #fda4af;
-  color: #be123c;
-}
-
-.ratingHard {
-  background: #fffbeb;
-  border-color: #fcd34d;
-  color: #b45309;
-}
-
-.ratingGood {
+.nextCardBtnGood {
   background: linear-gradient(135deg, #10b981 0%, #059669 100%);
   border-color: #047857;
   color: #ffffff;
-  box-shadow: 0 3px 8px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 3px 10px rgba(16, 185, 129, 0.32);
+}
+
+.nextCardBtnReview {
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  border-color: #1d4ed8;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+}
+
+/* 未めくりふせん確認ポップアップ（アプリ内モーダル） */
+.confirmOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1300;
+}
+
+.confirmCard {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 22px 20px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.28);
+  border: 2px solid #fde68a;
+}
+
+.confirmIcon {
+  font-size: 2rem;
+  margin-bottom: 6px;
+}
+
+.confirmTitle {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.confirmDesc {
+  margin: 0 0 18px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.confirmActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.confirmStayBtn {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.confirmProceedBtn {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.confirmProceedBtn:hover {
+  background: #f8fafc;
 }
 
 /* 単元えらび画面 */
