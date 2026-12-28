@@ -396,7 +396,7 @@ export const HomePage: React.FC = () => {
   const dailyQuestionCount = settings.dailyQuestionCount || 10;
 
   const getStartButtonLabel = () => {
-    return `${isDailyPaused ? '⏳' : '▶'} 本日の診察をはじめる（${dailyQuestionCount}問）`;
+    return `${isDailyPaused ? '⏳' : '▶'} 診察トレーニングをはじめる（${dailyQuestionCount}問）`;
   };
 
   const handleStartToday = () => {
@@ -626,13 +626,13 @@ export const HomePage: React.FC = () => {
           }}
         />
 
-        {/* ゾーン1: 上段2カラム（本日の診察 と 知識の処方箋） */}
+        {/* ゾーン1: 上段2カラム（診察トレーニング と 知識の処方箋） */}
         <div className={styles.topCardsGrid}>
-          {/* 左カラム: 本日の診察 */}
+          {/* 左カラム: 診察トレーニング */}
           <section className={styles.todayCard} data-testid="today-study-card">
             <div className={styles.todayCardContent} data-testid="card-breakdown">
               <div className={styles.areaHeaderRow}>
-                <h2 className={styles.areaTitle}>🩺 本日の診察</h2>
+                <h2 className={styles.areaTitle}>🩺 診察トレーニング</h2>
                 <div className={styles.areaMetaGroup}>
                   {dueReviewCount > 0 && (
                     <span
@@ -819,7 +819,7 @@ export const HomePage: React.FC = () => {
                 }}
                 data-testid="start-extra-book-btn"
               >
-                {isRefBookPaused ? '⏳' : '▶'} 知識の処方箋をつくる（{selectedRefBook.sessionUnitLabel || '10問'}）
+                {isRefBookPaused ? '⏳' : '▶'} 本日の処方箋をつくる（{selectedRefBook.sessionUnitLabel || '10問'}）
               </button>
             </div>
           </section>        </div>

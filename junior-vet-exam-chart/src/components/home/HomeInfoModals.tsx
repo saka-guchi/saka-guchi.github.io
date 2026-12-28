@@ -367,7 +367,7 @@ export const HomeInfoModals: React.FC<HomeInfoModalsProps> = ({
                   <span style={{ fontSize: '26px' }}>🐾</span>
                   <div style={{ flex: 1 }}>
                     <div className={styles.modalActionTitle}>
-                      ③ 「本日の診察」を毎日解く（100%キープ！）
+                      ③ 「診察トレーニング」を毎日解く（100%キープ！）
                     </div>
                     <div className={styles.modalActionDesc}>
                       忘却曲線で減りかけた単元が自動で優先出題されるので、毎日1回解くだけで100%をずっとキープできます！

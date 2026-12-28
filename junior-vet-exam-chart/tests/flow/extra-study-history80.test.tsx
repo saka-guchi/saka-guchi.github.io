@@ -20,7 +20,7 @@ describe('知識の処方箋（名作参考書：歴史人物80）UI/UX 結合�
 
     // 左カラム: 本日の回診
     expect(screen.getByTestId('today-study-card')).toBeInTheDocument();
-    expect(screen.getByText('🩺 本日の診察')).toBeInTheDocument();
+    expect(screen.getByText('🩺 診察トレーニング')).toBeInTheDocument();
     expect(screen.getByTestId('start-study-btn')).toBeInTheDocument();
 
     // 右カラム: 知識の処方箋
@@ -33,7 +33,7 @@ describe('知識の処方箋（名作参考書：歴史人物80）UI/UX 結合�
 
     const startExtraBtn = screen.getByTestId('start-extra-book-btn');
     expect(startExtraBtn).toBeInTheDocument();
-    expect(startExtraBtn).toHaveTextContent('▶ 知識の処方箋をつくる（10問）');
+    expect(startExtraBtn).toHaveTextContent('▶ 本日の処方箋をつくる（10問）');
 
     // 「処方状況」は元気のもと手帳側に統合されたため、ホームのカード内からは削除されていること
     expect(screen.queryByTestId('extra-history-progress')).toBeNull();
@@ -47,7 +47,7 @@ describe('知識の処方箋（名作参考書：歴史人物80）UI/UX 結合�
     expect(nameSet.size).toBe(80);
   });
 
-  it('「▶ 知識の処方箋をつくる（10問）」をクリックするとクイズモーダルが開き、即答キーワード・学校名・4択が表示される', async () => {
+  it('「▶ 本日の処方箋をつくる（10問）」をクリックするとクイズモーダルが開き、即答キーワード・学校名・4択が表示される', async () => {
     render(
       <MemoryRouter>
         <HomePage />

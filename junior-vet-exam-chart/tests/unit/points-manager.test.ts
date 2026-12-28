@@ -38,7 +38,7 @@ describe('points-manager 獣医師ストーリー＆元気のもと基盤テス�
   });
 
   it('4大医療活動（診察・処方・症例・試験）ごとに元気のもとが正しく計上されること', () => {
-    // 1. 本日の診察で 8個
+    // 1. 診察トレーニングで 8個
     awardSessionPoints(8, 'daily_exam');
     // 2. 知識の処方箋で 10個
     awardSessionPoints(10, 'prescription');

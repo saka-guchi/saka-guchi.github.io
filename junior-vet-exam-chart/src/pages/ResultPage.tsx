@@ -176,7 +176,7 @@ export const ResultPage: React.FC = () => {
     if (hasAwardedRef.current) return;
     hasAwardedRef.current = true;
 
-    // 元気のもと付与（症例スタディ or 本日の診察）
+    // 元気のもと付与（症例スタディ or 診察トレーニング）
     const isFocus = Boolean(currentFocusSkillId || promotedSkillInfo);
     // 0問正解でも最後まで解き切った努力を認め、最低1個の参加賞を付与
     let awardAmount = correctCount > 0 ? correctCount : (currentSessionQuestions.length > 0 ? 1 : 0);
@@ -292,7 +292,7 @@ export const ResultPage: React.FC = () => {
         >
           ←
         </button>
-        <h1 className={styles.headerTitle}>本日の診察結果</h1>
+        <h1 className={styles.headerTitle}>診察トレーニング結果</h1>
         <div style={{ width: '48px' }} />
       </header>
 

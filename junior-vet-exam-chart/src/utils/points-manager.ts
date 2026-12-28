@@ -124,7 +124,7 @@ export interface PointsSourceDetail {
 export const POINTS_SOURCES: Record<PointsSource, PointsSourceDetail> = {
   daily_exam: {
     id: 'daily_exam',
-    title: '本日の診察',
+    title: '診察トレーニング',
     icon: '🩺',
     shortDesc: '毎日の10問診察で元気を届ける',
   },

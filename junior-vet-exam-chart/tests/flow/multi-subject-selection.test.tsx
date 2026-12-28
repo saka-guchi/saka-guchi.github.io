@@ -11,7 +11,7 @@ describe('今日のカルテ学習 出題教科の複数選択（マルチセレ
     vi.clearAllMocks();
   });
 
-  it('初期状態では全4教科が選択されており、説明文が「忘れてそうな入試問題が出題されるよ」、ボタンが「▶ 本日の診察をはじめる（10問）」と表示される', () => {
+  it('初期状態では全4教科が選択されており、説明文が「忘れてそうな入試問題が出題されるよ」、ボタンが「▶ 診察トレーニングをはじめる（10問）」と表示される', () => {
     render(
       <MemoryRouter>
         <HomePage />
@@ -34,10 +34,10 @@ describe('今日のカルテ学習 出題教科の複数選択（マルチセレ
 
     // スタートボタン
     const startBtn = screen.getByTestId('start-study-btn');
-    expect(startBtn).toHaveTextContent('▶ 本日の診察をはじめる（10問）');
+    expect(startBtn).toHaveTextContent('▶ 診察トレーニングをはじめる（10問）');
   });
 
-  it('教科をタップして理科と社会のみに絞り込んだ場合でも、ボタンは常に「▶ 本日の診察をはじめる（10問）」であり、ストアに選択された科目が正しく渡される', () => {
+  it('教科をタップして理科と社会のみに絞り込んだ場合でも、ボタンは常に「▶ 診察トレーニングをはじめる（10問）」であり、ストアに選択された科目が正しく渡される', () => {
     render(
       <MemoryRouter>
         <HomePage />
@@ -53,11 +53,11 @@ describe('今日のカルテ学習 出題教科の複数選択（マルチセレ
     // 算数と国語を解除して、理科・社会の2教科に絞り込み
     fireEvent.click(sansuBtn);
     expect(screen.getByText('🎯 3教科を選択中')).toBeInTheDocument();
-    expect(startBtn).toHaveTextContent('▶ 本日の診察をはじめる（10問）');
+    expect(startBtn).toHaveTextContent('▶ 診察トレーニングをはじめる（10問）');
 
     fireEvent.click(kokugoBtn);
     expect(screen.getByText('🎯 2教科を選択中')).toBeInTheDocument();
-    expect(startBtn).toHaveTextContent('▶ 本日の診察をはじめる（10問）');
+    expect(startBtn).toHaveTextContent('▶ 診察トレーニングをはじめる（10問）');
 
     // 理科・社会が選択状態、算数・国語が未選択状態であることを検証
     expect(rikaBtn).toHaveTextContent(/✓ 🧪 理科/);

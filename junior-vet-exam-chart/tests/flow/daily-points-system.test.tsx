@@ -47,7 +47,7 @@ describe('獣医師ストーリー ＆ どうぶつ元気のもと統合 UI/UX �
     expect(headerBadge).toHaveTextContent(/きょう \+0 こ/);
     expect(headerBadge).toHaveTextContent(/累計 0 こ/);
 
-    // 本日の診察カード内の重複ステータスボックスは削除されていること（ヘッダーからアクセス可能）
+    // 診察トレーニングカード内の重複ステータスボックスは削除されていること（ヘッダーからアクセス可能）
     expect(screen.queryByTestId('today-points-card')).not.toBeInTheDocument();
   });
 
@@ -75,7 +75,7 @@ describe('獣医師ストーリー ＆ どうぶつ元気のもと統合 UI/UX �
 
     // 4大医療活動の歩みセクション
     expect(screen.getByTestId('story-sources-section')).toBeInTheDocument();
-    expect(screen.getByTestId('source-card-daily_exam')).toHaveTextContent('本日の診察');
+    expect(screen.getByTestId('source-card-daily_exam')).toHaveTextContent('診察トレーニング');
     expect(screen.getByTestId('source-card-prescription')).toHaveTextContent('知識の処方箋');
     expect(screen.getByTestId('source-card-case_study')).toHaveTextContent('症例スタディ');
     expect(screen.getByTestId('source-card-vet_challenge')).toHaveTextContent('獣医師チャレンジ');
@@ -86,7 +86,7 @@ describe('獣医師ストーリー ＆ どうぶつ元気のもと統合 UI/UX �
     expect(screen.queryByTestId('points-notebook-modal')).not.toBeInTheDocument();
   });
 
-  it('3. 今日の10問（ResultPage）を解くと、正解数に応じた元気のもと獲得カードが表示され、本日の診察として計上されること', () => {
+  it('3. 今日の10問（ResultPage）を解くと、正解数に応じた元気のもと獲得カードが表示され、診察トレーニングとして計上されること', () => {
     render(
       <MemoryRouter>
         <ResultPage />
@@ -98,7 +98,7 @@ describe('獣医師ストーリー ＆ どうぶつ元気のもと統合 UI/UX �
     expect(card).toHaveTextContent('どうぶつ元気のもと獲得！');
     expect(card).toHaveTextContent('+8元気のもと 獲得！');
 
-    // 本日の診察からはスタンプ取得の対象外（今日のスタンプ獲得カードは表示されないこと）
+    // 診察トレーニングからはスタンプ取得の対象外（今日のスタンプ獲得カードは表示されないこと）
     expect(screen.queryByTestId('earned-animal-stamp-card')).not.toBeInTheDocument();
     expect(screen.queryByText(/今日のスタンプゲット！/)).not.toBeInTheDocument();
 
@@ -155,7 +155,7 @@ describe('獣医師ストーリー ＆ どうぶつ元気のもと統合 UI/UX �
     });
   });
 
-  it('7. 4大医療活動（本日の診察、処方箋、症例スタディ、獣医師チャレンジ）のヘッダー右側に元気のもと獲得数が表示されること', () => {
+  it('7. 4大医療活動（診察トレーニング、処方箋、症例スタディ、獣医師チャレンジ）のヘッダー右側に元気のもと獲得数が表示されること', () => {
     render(
       <MemoryRouter>
         <HomePage />

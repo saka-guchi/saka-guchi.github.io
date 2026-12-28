@@ -56,7 +56,7 @@ describe('iPhone SE 3 (375px × 667px) Mobile Layout Tests', () => {
     expect(screen.getByTestId('streak-badge')).toBeInTheDocument();
 
     // 4大医療活動（診察・処方箋・症例スタディ・獣医師チャレンジ）が存在すること
-    expect(screen.getByText('🩺 本日の診察')).toBeInTheDocument();
+    expect(screen.getByText('🩺 診察トレーニング')).toBeInTheDocument();
     expect(screen.getByText('💊 知識の処方箋')).toBeInTheDocument();
     expect(screen.getByText('🩺 症例スタディ')).toBeInTheDocument();
     expect(screen.getByText('🏆 獣医師チャレンジ')).toBeInTheDocument();
