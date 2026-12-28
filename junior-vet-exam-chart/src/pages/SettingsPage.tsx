@@ -22,6 +22,9 @@ export const SettingsPage: React.FC = () => {
   const [isClearingCache, setIsClearingCache] = useState(false);
   const [isCheckingUpdate, setIsCheckingUpdate] = useState(false);
   const [checkResult, setCheckResult] = useState<UpdateCheckResult | null>(null);
+  const [lastBackupAt, setLastBackupAt] = useState<string | null>(() =>
+    localStorage.getItem('junior_vet_last_backup_at')
+  );
 
   const handleCheckUpdate = async () => {
     setIsCheckingUpdate(true);
@@ -87,6 +90,9 @@ export const SettingsPage: React.FC = () => {
       a.download = `junior-vet-backup-${jstDateStr}.json`;
       a.click();
       URL.revokeObjectURL(url);
+      const nowIso = new Date().toISOString();
+      localStorage.setItem('junior_vet_last_backup_at', nowIso);
+      setLastBackupAt(nowIso);
       setBackupStatus(`✅ バックアップを書き出しました（解答記録: ${attempts.length}問, 習得度: ${masteries.length}テーマ）`);
     } catch (err: any) {
       setBackupStatus(`❌ バックアップの書き出しに失敗しました: ${err.message}`);
@@ -254,6 +260,7 @@ export const SettingsPage: React.FC = () => {
             k === 'junior_vet_question_reports' ||
             k === 'junior_vet_parent_action_checklist' ||
             k === 'junior_vet_reward_goal' ||
+            k === 'junior_vet_reward_achieved' ||
             k.startsWith('jvet:school-advice-checks:') ||
             k === 'jvet:daily-session-paused' ||
             k.startsWith('jvet:refbook-paused:') ||
@@ -512,6 +519,48 @@ export const SettingsPage: React.FC = () => {
           <p style={{ fontSize: '13px', color: 'var(--text-subtle)', margin: '8px 0 12px 0', lineHeight: '1.5' }}>
             別の端末（iPadやPCなど）への引き継ぎや、ブラウザのキャッシュ削除前の退避用として、学習進度（カルテの解答記録・習得度）をファイルに書き出し・復元できます。
           </p>
+          {(() => {
+            const daysSinceBackup = lastBackupAt
+              ? Math.floor((Date.now() - new Date(lastBackupAt).getTime()) / (1000 * 60 * 60 * 24))
+              : null;
+            const formattedLastBackup = lastBackupAt
+              ? new Intl.DateTimeFormat('ja-JP', {
+                  timeZone: 'Asia/Tokyo',
+                  year: 'numeric',
+                  month: '2-digit',
+                  day: '2-digit',
+                  hour: '2-digit',
+                  minute: '2-digit',
+                }).format(new Date(lastBackupAt))
+              : null;
+            const needsReminder = daysSinceBackup === null || daysSinceBackup >= 14;
+            return (
+              <div
+                style={{
+                  background: needsReminder ? '#fffbeb' : '#f0fdf4',
+                  border: `1px solid ${needsReminder ? '#fde68a' : '#bbf7d0'}`,
+                  borderRadius: '8px',
+                  padding: '8px 12px',
+                  fontSize: '12px',
+                  color: needsReminder ? '#92400e' : '#166534',
+                  marginBottom: '12px',
+                  lineHeight: 1.5,
+                }}
+                data-testid="backup-status-reminder"
+              >
+                {formattedLastBackup ? (
+                  <>
+                    🕒 最終バックアップ: <strong>{formattedLastBackup}</strong>（JST）
+                    {daysSinceBackup !== null && daysSinceBackup >= 14 && (
+                      <span> — {daysSinceBackup}日経過しています。念のため書き出しをおすすめします。</span>
+                    )}
+                  </>
+                ) : (
+                  <>💡 まだバックアップを作成していません。Safari等の自動削除対策として定期的な書き出しをおすすめします。</>
+                )}
+              </div>
+            );
+          })()}
           <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '10px 14px', fontSize: '12px', color: '#64748b', marginBottom: '16px', lineHeight: '1.5' }}>
             🔒 <strong>プライバシーに関する重要なお知らせ:</strong><br />
             お子さんのプライバシー保護のため、こころの記録（相談室のモヤモヤ・お天気・見守りデータ・保護者PIN）は、バックアップファイルおよび学習履歴の初期化には<strong>含まれません</strong>。

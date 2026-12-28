@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
 import { STAGE1_PAGE_CONTENTS_BY_SUBJECT } from '../../src/data/final-challenge-pages';
-import questionsData from '../../src/data/curriculum/questions.json';
 import rikaQuestionsData from '../../src/data/curriculum/rika/questions.json';
 
 describe('Prompt Leakage & Fidelity Unit Tests', () => {
@@ -49,10 +48,10 @@ describe('Prompt Leakage & Fidelity Unit Tests', () => {
   });
 
   it('does not leak answers in curriculum questions.json prompts', () => {
-    const termQuestions = questionsData.filter((q) => q.answerType === 'term');
+    const termQuestions = rikaQuestionsData.filter((q) => q.answerType === 'term');
     
     // 同一セクション内でterm問題の答えが後続の設問promptにカッコ書きで埋め込まれていないこと
-    questionsData.forEach((q) => {
+    rikaQuestionsData.forEach((q) => {
       expect(q.prompt).not.toMatch(/（師管）/);
       expect(q.prompt).not.toMatch(/（道管）/);
       expect(q.prompt).not.toMatch(/（根毛）/);

@@ -263,10 +263,17 @@ export const AnswerAreaView: React.FC<AnswerAreaViewProps> = ({
     onAnswer(orderIds, isCorrect);
   };
 
-  // Numeric 確定
+  // Numeric 確定（全角半角正規化＋数値同値判定 12.0 === 12 を許容）
   const submitNumeric = () => {
-    if (answered || !numericInput) return;
-    const isCorrect = numericInput.trim() === String(question.correctAnswer).trim();
+    if (answered || !numericInput.trim()) return;
+    const normInput = numericInput
+      .trim()
+      .replace(/[０-９．－]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0));
+    const normExpected = String(question.correctAnswer)
+      .trim()
+      .replace(/[０-９．－]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0));
+    const bothNumeric = /^-?\d+(\.\d+)?$/.test(normInput) && /^-?\d+(\.\d+)?$/.test(normExpected);
+    const isCorrect = normInput === normExpected || (bothNumeric && Number(normInput) === Number(normExpected));
     onAnswer(numericInput, isCorrect);
   };
 
@@ -647,7 +654,7 @@ export const AnswerAreaView: React.FC<AnswerAreaViewProps> = ({
         <div style={{ fontSize: '14px', color: 'var(--text-subtle)', marginBottom: '8px' }}>
           {answered
             ? '並べ替えの結果：'
-            : '▲▼ボタンで年代順（古い順）に並べ替えてください：'}
+            : (question.data?.instruction || '▲▼ボタンで正しい順番に並べ替えてください：')}
         </div>
         <div data-testid="order-items-list">
           {orderItems.map((item, idx) => {
@@ -1018,16 +1025,24 @@ export const AnswerAreaView: React.FC<AnswerAreaViewProps> = ({
     return (
       <div className={styles.formatContainer} data-testid="format-numeric">
         <div className={styles.numericDisplay} data-testid="numeric-display">
-          {numericInput || '0'}
+          {numericInput ? (
+            numericInput
+          ) : (
+            <span style={{ color: 'var(--text-subtle)', fontSize: '15px', fontWeight: 500 }}>
+              下のボタンで数字を入力
+            </span>
+          )}
         </div>
 
         <div className={styles.keypadGrid}>
-          {['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'BS'].map(k => (
+          {['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'BS', 'C'].map(k => (
             <button
               key={k}
               type="button"
               className={styles.keypadBtn}
               onClick={() => handleKey(k)}
+              aria-label={k === 'BS' ? '1文字消す' : k === 'C' ? 'すべて消す' : k}
+              style={k === 'C' ? { gridColumn: '1 / -1', fontSize: '14px' } : undefined}
               disabled={answered}
               data-testid={`key-${k}`}
             >

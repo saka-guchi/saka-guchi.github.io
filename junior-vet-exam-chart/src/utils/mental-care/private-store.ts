@@ -135,7 +135,7 @@ export async function setChildLock(pin: string, iterations: number = DEFAULT_PBK
     window.localStorage.removeItem(MENTAL_STORAGE_KEYS.PRIVATE_WEATHER_DETAILS);
 
     // メタ情報を保存
-    const meta: MetaChildLock = { enabled: true, salt, testHash };
+    const meta: MetaChildLock = { enabled: true, salt, testHash, iterations };
     window.localStorage.setItem(MENTAL_STORAGE_KEYS.META_CHILD_LOCK, JSON.stringify(meta));
   }
 

@@ -52,14 +52,34 @@ function safeSetItem<T>(key: string, value: T): void {
 }
 
 /**
- * 週開始日（月曜日）の YYYY-MM-DD を取得
+ * 日本標準時 (JST) の今日の日付 YYYY-MM-DD を取得
+ */
+function getTodayDateJst(): string {
+  return new Intl.DateTimeFormat('ja-JP', {
+    timeZone: 'Asia/Tokyo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date()).replace(/\//g, '-');
+}
+
+/**
+ * 週開始日（月曜日）の YYYY-MM-DD を取得（タイムゾーン非依存のカレンダー計算）
  */
 export function getMondayOfWeek(dateStr: string): string {
-  const d = new Date(dateStr);
-  const day = d.getDay();
-  const diff = d.getDate() - day + (day === 0 ? -6 : 1);
-  const monday = new Date(d.setDate(diff));
-  return monday.toISOString().split('T')[0];
+  const parts = dateStr.split('-').map(Number);
+  if (parts.length !== 3 || parts.some(Number.isNaN)) {
+    return dateStr;
+  }
+  const [y, m, dayOfMonth] = parts;
+  const d = new Date(Date.UTC(y, m - 1, dayOfMonth));
+  const day = d.getUTCDay();
+  const diff = dayOfMonth - day + (day === 0 ? -6 : 1);
+  const monday = new Date(Date.UTC(y, m - 1, diff));
+  const my = monday.getUTCFullYear();
+  const mm = String(monday.getUTCMonth() + 1).padStart(2, '0');
+  const md = String(monday.getUTCDate()).padStart(2, '0');
+  return `${my}-${mm}-${md}`;
 }
 
 /**
@@ -146,6 +166,7 @@ export async function recordMentalCheckin(params: RecordCheckinParams): Promise<
     MENTAL_STORAGE_KEYS.SHARED_WEATHER_DAILY,
     {}
   );
+  const prevSharedWeather = sharedWeather[params.date]?.weather;
   if (params.shareWithParent) {
     sharedWeather[params.date] = {
       weather: params.weather,
@@ -157,20 +178,23 @@ export async function recordMentalCheckin(params: RecordCheckinParams): Promise<
   }
   safeSetItem(MENTAL_STORAGE_KEYS.SHARED_WEATHER_DAILY, sharedWeather);
 
-  // 親へのお願いがある場合
+  // 親へのお願いがある場合（解除時はキー自体を削除して同期）
+  const parentRequests = safeGetItem<SharedParentRequestMap>(
+    MENTAL_STORAGE_KEYS.SHARED_PARENT_REQUESTS,
+    {}
+  );
   if (params.parentRequest) {
-    const parentRequests = safeGetItem<SharedParentRequestMap>(
-      MENTAL_STORAGE_KEYS.SHARED_PARENT_REQUESTS,
-      {}
-    );
     parentRequests[params.date] = {
       request: params.parentRequest,
       updatedAt: now,
     };
     safeSetItem(MENTAL_STORAGE_KEYS.SHARED_PARENT_REQUESTS, parentRequests);
+  } else if (parentRequests[params.date]) {
+    delete parentRequests[params.date];
+    safeSetItem(MENTAL_STORAGE_KEYS.SHARED_PARENT_REQUESTS, parentRequests);
   }
 
-  // 3. 週サマリー（天気回数）の更新
+  // 3. 週サマリー（天気回数）の更新（同日変更時の二重カウントを防止）
   const weekMonday = getMondayOfWeek(params.date);
   const weeklySummaries = safeGetItem<Record<string, SharedWeeklySummary>>(
     MENTAL_STORAGE_KEYS.SHARED_WEEKLY_SUMMARY,
@@ -183,9 +207,20 @@ export async function recordMentalCheckin(params: RecordCheckinParams): Promise<
       copingCategoryCounts: { sensory: 0, body: 0, action: 0, mind: 0, distraction: 0 },
     };
   }
-  if (params.shareWithParent) {
+  let weeklyChanged = false;
+  if (prevSharedWeather && (!params.shareWithParent || prevSharedWeather !== params.weather)) {
+    weeklySummaries[weekMonday].weatherCounts[prevSharedWeather] = Math.max(
+      0,
+      (weeklySummaries[weekMonday].weatherCounts[prevSharedWeather] || 0) - 1
+    );
+    weeklyChanged = true;
+  }
+  if (params.shareWithParent && prevSharedWeather !== params.weather) {
     weeklySummaries[weekMonday].weatherCounts[params.weather] =
       (weeklySummaries[weekMonday].weatherCounts[params.weather] || 0) + 1;
+    weeklyChanged = true;
+  }
+  if (weeklyChanged) {
     safeSetItem(MENTAL_STORAGE_KEYS.SHARED_WEEKLY_SUMMARY, weeklySummaries);
   }
 
@@ -216,7 +251,7 @@ export interface RecordCopingEffectParams {
 }
 
 export async function recordCopingEffect(params: RecordCopingEffectParams): Promise<void> {
-  const dateStr = params.date || new Date().toISOString().split('T')[0];
+  const dateStr = params.date || getTodayDateJst();
 
   // 1. Private に詳細記録
   const records = await getPrivateCopingRecords();
@@ -319,7 +354,7 @@ export function sendCareCardToParent(templateId: string, customText?: string): S
   const cards = safeGetItem<SharedCareCard[]>(MENTAL_STORAGE_KEYS.SHARED_CARE_CARDS, []);
   const newCard: SharedCareCard = {
     id: `care_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
-    date: new Date().toISOString().split('T')[0],
+    date: getTodayDateJst(),
     templateId,
     customText,
     fromChild: true,

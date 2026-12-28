@@ -84,7 +84,10 @@ export const ExamProblemViewer: React.FC<ExamProblemViewerProps> = ({
           <button
             type="button"
             className={styles.pageBtn}
-            onClick={() => onPageChange(p => Math.max(1, pageLayout === 'spread' ? p - 2 : p - 1))}
+            onClick={() => {
+              onScanZoomChange(100);
+              onPageChange(p => Math.max(1, pageLayout === 'spread' ? p - 2 : p - 1));
+            }}
             disabled={currentPage <= 1}
             data-testid="prev-page-btn"
             title={pageLayout === 'spread' ? '前の見開きへ' : '前のページへ'}
@@ -94,7 +97,10 @@ export const ExamProblemViewer: React.FC<ExamProblemViewerProps> = ({
           <button
             type="button"
             className={styles.pageBtn}
-            onClick={() => onPageChange(p => Math.min(currentTotalPages, pageLayout === 'spread' ? p + 2 : p + 1))}
+            onClick={() => {
+              onScanZoomChange(100);
+              onPageChange(p => Math.min(currentTotalPages, pageLayout === 'spread' ? p + 2 : p + 1));
+            }}
             disabled={pageLayout === 'spread' ? currentPage >= currentTotalPages || currentPage + 1 >= currentTotalPages : currentPage >= currentTotalPages}
             data-testid="next-page-btn"
             title={pageLayout === 'spread' ? '次の見開きへ' : '次のページへ'}

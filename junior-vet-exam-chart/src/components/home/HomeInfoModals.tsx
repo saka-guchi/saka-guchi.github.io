@@ -96,6 +96,7 @@ export const HomeInfoModals: React.FC<HomeInfoModalsProps> = ({
               </div>
               <button
                 className={styles.modalCloseBtn}
+                aria-label="閉じる"
                 onClick={() => {
                   sound.playPop();
                   onCloseStampModal();
@@ -297,10 +298,10 @@ export const HomeInfoModals: React.FC<HomeInfoModalsProps> = ({
                 <span style={{ fontSize: '24px' }}>📈</span>
                 <div>
                   <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '900', color: 'var(--text)' }}>
-                    合格カルテ完成度（現在: {completionPercent}%）を100%にするには？
+                    今の記憶キープ平均（現在: {completionPercent}%）を100%にするには？
                   </h3>
                   <div style={{ fontSize: '12px', color: 'var(--text-subtle)' }}>
-                    全{ALL_PROGRESS_SKILLS.length}テーマの「記憶定着メーター」の平均値だよ！
+                    全{ALL_PROGRESS_SKILLS.length}テーマの「記憶キープ度」の平均値だよ！（全快した動物の数とは別で、復習のタイミングを教えてくれます）
                   </div>
                 </div>
               </div>
@@ -332,8 +333,8 @@ export const HomeInfoModals: React.FC<HomeInfoModalsProps> = ({
                 <span style={{ fontSize: '32px' }}>🐱</span>
                 <div style={{ fontSize: '13px', lineHeight: '1.6', color: 'var(--text)' }}>
                   <strong>ナース猫のミケちゃん:</strong><br />
-                  「先生、おつかれさま！合格カルテ完成度は全{ALL_PROGRESS_SKILLS.length}テーマの記憶定着メーターの平均値だよ。
-                  人間の脳は時間が経つと少しずつ忘れちゃうけれど、<strong>3つのアクション</strong>で誰でも100%を満タンにできるよ！」
+                  「おつかれさま！『記憶キープ平均』は全{ALL_PROGRESS_SKILLS.length}テーマの今の記憶メーターの平均だよ。
+                  一度全快した動物はずっとカルテに残るけど、記憶は時間が経つと少しずつ薄れるから、<strong>3つのアクション</strong>でこまめに100%をキープしよう！」
                 </div>
               </div>
 
@@ -354,7 +355,7 @@ export const HomeInfoModals: React.FC<HomeInfoModalsProps> = ({
                   <span style={{ fontSize: '26px' }}>📇</span>
                   <div style={{ flex: 1 }}>
                     <div className={styles.modalActionTitle}>
-                      ② 「トリアージ・カード」をサクッとめくって復習する（急速チャージ！）
+                      ② 「要点暗記カード」をサクッとめくって復習する（急速チャージ！）
                     </div>
                     <div className={styles.modalActionDesc}>
                       時間がないときは「📇 トリアージ・カード」で急所ポイントを思い出すだけで、記憶キープ度が即座に回復します。
@@ -453,6 +454,7 @@ export const HomeInfoModals: React.FC<HomeInfoModalsProps> = ({
               </div>
               <button
                 className={styles.modalCloseBtn}
+                aria-label="閉じる"
                 onClick={() => {
                   sound.playPop();
                   onCloseLevelHelpModal();
@@ -547,6 +549,7 @@ export const HomeInfoModals: React.FC<HomeInfoModalsProps> = ({
               </div>
               <button
                 className={styles.modalCloseBtn}
+                aria-label="閉じる"
                 onClick={() => {
                   sound.playPop();
                   onCloseAllAnimalsModal();

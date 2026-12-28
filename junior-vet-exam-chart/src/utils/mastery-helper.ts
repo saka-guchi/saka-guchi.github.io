@@ -81,7 +81,9 @@ export function promoteSkillStage(
     case 'M1': next = 'M2'; break;
     case 'M2': next = 'M3'; break;
     case 'M3': next = 'M4'; break;
-    case 'M4': next = 'M4'; break;
+    case 'M4': next = 'M5'; break;
+    case 'M5': next = 'M5'; break;
+    case 'M6': next = 'M6'; break;
     default: next = 'M4'; break;
   }
 
@@ -103,15 +105,16 @@ export function getNextGoalHint(stage: string): string {
   switch (stage) {
     case 'M0':
     case 'M1':
-      return '症例特訓の問題に正解するとLv.2へ！';
+      return '症例特訓で70%以上正解するとLv.2へ！';
     case 'M2':
-      return '症例特訓でさらに正解してLv.3へ！';
+      return '症例特訓で70%以上正解してLv.3へ！';
     case 'M3':
-      return 'あと1回、症例特訓に正解で⭐Lv.4マスター！';
+      return '症例特訓で70%以上正解すると⭐Lv.4マスター！';
     case 'M4':
+      return 'マスター達成済み！さらに特訓で👑Lv.5へ！';
     case 'M5':
     case 'M6':
-      return 'マスター達成済み！カギ獲得完了🎉';
+      return 'かんぺき定着！カギ獲得完了🎉';
     default:
       return '問題を解いて定着させよう！';
   }

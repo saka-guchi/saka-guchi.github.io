@@ -103,7 +103,8 @@ export const SchoolAdvicePage: React.FC = () => {
                 type="checkbox"
                 className={styles.checkboxInput}
                 checked={isChecked}
-                onChange={() => {}}
+                onClick={(e) => e.stopPropagation()}
+                onChange={() => handleToggle(item.id)}
                 aria-label={item.text}
               />
               <div className={styles.itemContent}>

@@ -72,8 +72,8 @@ export const AppUpdateBanner: React.FC = () => {
               v{updateInfo.latestVersion}
             </span>
           )}
-          <span style={{ fontSize: '11px', opacity: 0.9, marginLeft: '6px' }}>
-            （機能追加・不具合修正が届いています）
+          <span style={{ fontSize: '12px', opacity: 0.95, marginLeft: '6px' }}>
+            （あたらしい機能やパワーアップが届いています）
           </span>
         </div>
       </div>

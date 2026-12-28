@@ -329,14 +329,19 @@ export const useAppStore = create<AppState>((set, get) => ({
         }).catch(() => {});
       }
 
-      if (isCorrect) {
-        if (state.currentFocusSkillId && !promotedSkillInfo) {
-          const skill = ALL_PROGRESS_SKILLS.find(s => s.id === state.currentFocusSkillId);
-          const skillTitle = skill?.title || currentQ?.skillTitle || '重点単元';
-          const promo = promoteSkillStage(state.currentFocusSkillId, skillTitle);
-          if (promo) {
-            promotedSkillInfo = promo;
-          }
+      // 症例特訓のLv昇格: セッション完了（最終問回答時）かつ正答率70%以上で昇格（1問正解での無条件昇格を防止）
+      const totalInSession = state.currentSessionQuestions.length;
+      const answeredCount = newResults.filter(Boolean).length;
+      const nextCorrectCount = isCorrect ? state.correctCount + 1 : state.correctCount;
+      const isLastQuestionCompleted = totalInSession > 0 && answeredCount >= totalInSession;
+      const accuracyRate = totalInSession > 0 ? nextCorrectCount / totalInSession : 0;
+
+      if (state.currentFocusSkillId && !promotedSkillInfo && isLastQuestionCompleted && accuracyRate >= 0.7) {
+        const skill = ALL_PROGRESS_SKILLS.find(s => s.id === state.currentFocusSkillId);
+        const skillTitle = skill?.title || currentQ?.skillTitle || '重点単元';
+        const promo = promoteSkillStage(state.currentFocusSkillId, skillTitle, skill?.stage ?? 'M2');
+        if (promo && promo.newStage !== promo.prevStage) {
+          promotedSkillInfo = promo;
         }
       }
 

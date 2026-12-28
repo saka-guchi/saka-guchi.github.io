@@ -62,7 +62,7 @@ export const HomeTopMentorSection: React.FC<HomeTopMentorSectionProps> = ({
               🐱
             </div>
             <div className={styles.mentorTitleInfo}>
-              <strong>ナース猫のミケちゃん:</strong>
+              <h2 style={{ margin: 0, fontSize: 'inherit', fontWeight: 800, display: 'inline' }}>ナース猫のミケちゃん:</h2>
               <span className={styles.quoteBadge}>{currentQuote.categoryLabel}</span>
             </div>
           </div>
@@ -72,9 +72,9 @@ export const HomeTopMentorSection: React.FC<HomeTopMentorSectionProps> = ({
               {(
                 [
                   { key: 'all', label: '🌟 すべて' },
-                  { key: 'grit', label: '🔥 渇！気合' },
+                  { key: 'grit', label: '🔥 喝！気合' },
                   { key: 'empower', label: '🌸 心のお守り' },
-                  { key: 'exam_figure', label: '📚 入試頻出' },
+                  { key: 'exam_figure', label: '📚 入試でよく出る' },
                 ] as const
               ).map(cat => (
                 <button
@@ -125,7 +125,7 @@ export const HomeTopMentorSection: React.FC<HomeTopMentorSectionProps> = ({
               {currentAdvice.doctorAvatar}
             </div>
             <div className={styles.schoolAdviceTitleInfo}>
-              <strong>{currentAdvice.hospitalName}</strong>
+              <h2 style={{ margin: 0, fontSize: 'inherit', fontWeight: 800 }}>{currentAdvice.hospitalName}</h2>
             </div>
           </div>
 
@@ -156,7 +156,7 @@ export const HomeTopMentorSection: React.FC<HomeTopMentorSectionProps> = ({
               title="別のアドバイスを見る"
               aria-label="別のアドバイスを見る"
             >
-              <span>🔄 次の極意</span>
+              <span>🔄 次のアドバイス</span>
             </button>
           </div>
         </div>

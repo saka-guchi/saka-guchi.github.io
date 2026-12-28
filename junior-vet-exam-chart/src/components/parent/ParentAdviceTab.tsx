@@ -166,6 +166,13 @@ export const ParentAdviceTab: React.FC<ParentAdviceTabProps> = ({
               <div
                 key={action.id}
                 onClick={() => onToggleParentAction(action.id)}
+                onKeyDown={(e) => {
+                  if (e.key === ' ' || e.key === 'Enter') {
+                    e.preventDefault();
+                    onToggleParentAction(action.id);
+                  }
+                }}
+                tabIndex={0}
                 style={{
                   display: 'flex',
                   alignItems: 'flex-start',

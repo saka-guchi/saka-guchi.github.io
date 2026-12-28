@@ -158,6 +158,7 @@ export const ResultPage: React.FC = () => {
   const navigate = useNavigate();
   const {
     currentSessionQuestions,
+    currentSessionReasons,
     correctCount,
     directRecallCount,
     sessionResults,
@@ -423,6 +424,35 @@ export const ResultPage: React.FC = () => {
               {correctCount} <span className={styles.scoreTotal}>/ {total} 問正解</span>
             </div>
           </div>
+
+          {(() => {
+            const revengeCleared = sessionResults.filter(
+              r =>
+                r &&
+                r.isCorrect &&
+                (currentSessionReasons[r.question.id] === 'exam_revenge' ||
+                  currentSessionReasons[r.question.id] === 'recent_mistake')
+            ).length;
+            if (revengeCleared <= 0) return null;
+            return (
+              <div
+                style={{
+                  background: '#ecfdf5',
+                  border: '1.5px solid #6ee7b7',
+                  borderRadius: '12px',
+                  padding: '10px 14px',
+                  marginBottom: '16px',
+                  fontSize: '13px',
+                  fontWeight: 700,
+                  color: '#065f46',
+                  textAlign: 'center',
+                }}
+                data-testid="revenge-cleared-banner"
+              >
+                🔥 リベンジ克服！前回まちがえた問題を <strong>{revengeCleared}問</strong> クリアしたよ！
+              </div>
+            );
+          })()}
 
           <div className={styles.statsGrid}>
             <div className={styles.statBox}>

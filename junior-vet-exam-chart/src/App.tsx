@@ -44,6 +44,10 @@ export const App: React.FC = () => {
     backfillQuestionStatsIfNeeded()
       .then(() => refreshQuestionStatsCache())
       .catch(() => {});
+    // iOS Safari 等のストレージ自動削除（ITP等）対策として永続化ストレージを安全にリクエスト
+    if (typeof navigator !== 'undefined' && navigator.storage && typeof navigator.storage.persist === 'function') {
+      navigator.storage.persist().catch(() => {});
+    }
   }, []);
 
   return (

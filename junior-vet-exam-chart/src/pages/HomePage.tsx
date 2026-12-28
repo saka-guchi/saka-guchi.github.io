@@ -7,7 +7,6 @@ import { ALL_PROGRESS_SKILLS, type ComprehensiveSkillProgressItem } from '../dat
 import { THEME_ENHANCEMENTS } from '../data/vet-curriculum-enhancement';
 import { QuickFlashCardModal } from '../components/QuickFlashCardModal';
 import { FinalExamHistoryModal } from '../components/FinalExamHistoryModal';
-import { ParentDashboardModal } from '../components/ParentDashboardModal';
 import { getMemoryRetention } from '../utils/memory-retention';
 import { getRetentionStatusMeta } from '../domain/forgetting-curve';
 import { getDueReviewCount } from '../utils/question-stats-store';
@@ -33,12 +32,15 @@ import {
   type ExamSchoolId,
 } from '../data/final-challenge-meta';
 
-// 参考書モーダル（5冊分の大型JSON約715KBを含む）は起動時にのみ遅延読み込み
+// 参考書モーダル（5冊分の大型JSON約715KBを含む）および保護者モーダル（115KB）は起動時にのみ遅延読み込み
 const ReferenceBookQuizModal = lazy(() =>
   import('../components/ReferenceBookQuizModal').then(m => ({ default: m.ReferenceBookQuizModal }))
 );
 const ImageMaskStudyModal = lazy(() =>
   import('../components/ImageMaskStudyModal').then(m => ({ default: m.ImageMaskStudyModal }))
+);
+const ParentDashboardModal = lazy(() =>
+  import('../components/ParentDashboardModal').then(m => ({ default: m.ParentDashboardModal }))
 );
 import { getAllExamScoreSummaries } from '../utils/exam-scores';
 import { getPointsSummary, type PointsSummary } from '../utils/points-manager';
@@ -62,7 +64,7 @@ type ThemeType = 'default' | 'sakura' | 'mint' | 'lavender' | 'night';
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const { settings, currentSessionQuestions, startDailySession, startSkillFocusSession, startSingleQuestionSession } = useAppStore();
+  const { settings, updateSettings, currentSessionQuestions, startDailySession, startSkillFocusSession, startSingleQuestionSession } = useAppStore();
   const daysUntilExam = getDaysUntilExam(settings.targetExamDate);
   const targetExamDateShort = useMemo(() => {
     const raw = settings.targetExamDate || '2027-02-01';
@@ -685,6 +687,41 @@ export const HomePage: React.FC = () => {
               </div>
 
 
+              {/* 当日の気分に合わせた問題数クイック切替（5 / 10 / 15問） */}
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginTop: '8px', flexWrap: 'wrap' }}>
+                <span style={{ fontSize: '12px', color: 'var(--text-subtle)', fontWeight: 700 }}>
+                  きょうの問題数:
+                </span>
+                <div style={{ display: 'flex', gap: '6px' }} role="group" aria-label="1回の問題数">
+                  {([5, 10, 15] as const).map(cnt => {
+                    const active = (settings.dailyQuestionCount || 10) === cnt;
+                    return (
+                      <button
+                        key={cnt}
+                        type="button"
+                        onClick={() => {
+                          sound.playPop();
+                          updateSettings({ dailyQuestionCount: cnt });
+                        }}
+                        aria-pressed={active}
+                        data-testid={`quick-count-${cnt}`}
+                        style={{
+                          padding: '4px 10px',
+                          borderRadius: '999px',
+                          border: active ? '1.5px solid var(--color-action)' : '1px solid var(--border)',
+                          background: active ? 'var(--primary-weak)' : 'var(--surface)',
+                          color: active ? 'var(--color-action)' : 'var(--text-subtle)',
+                          fontSize: '12px',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        {cnt === 5 ? '5問（軽め）' : `${cnt}問`}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
 
             <div className={styles.todayActions}>
@@ -856,9 +893,9 @@ export const HomePage: React.FC = () => {
         <section className={styles.stampSection}>
           <div className={styles.stampLeft}>
             <div>
-              <div className={styles.stampHeaderTitle}>
+              <h2 className={styles.stampHeaderTitle} style={{ margin: 0 }}>
                 🐾 元気にした動物たち {allMasteredSkills.length}匹
-              </div>
+              </h2>
               <div className={styles.stampNextHint}>
                 👉 症例スタディで特訓してマスター（⭐Lv.4）すると、動物たちが全快するよ！
               </div>
@@ -868,6 +905,16 @@ export const HomePage: React.FC = () => {
               {enrichedSkills.slice(0, 15).map(skill => {
                 const isEarned = skill.isMastered;
                 const details = getSkillStampDetails(skill);
+                const handleOpenStamp = () => {
+                  if (isEarned) {
+                    sound.playAnimalHappy();
+                    fireConfetti({ count: 20 });
+                    setOpenedChartStampIds(prev => (prev.includes(skill.id) ? prev : [...prev, skill.id]));
+                  } else {
+                    sound.playPop();
+                  }
+                  setShowStampModal(true);
+                };
                 return (
                   <div
                     key={skill.id}
@@ -876,15 +923,15 @@ export const HomePage: React.FC = () => {
                       borderColor: isEarned ? '#10b981' : 'var(--color-border)',
                       background: isEarned ? '#ecfdf5' : 'var(--surface-subtle)',
                     }}
-                    onClick={() => {
-                      if (isEarned) {
-                        sound.playAnimalHappy();
-                        fireConfetti({ count: 20 });
-                        setOpenedChartStampIds(prev => (prev.includes(skill.id) ? prev : [...prev, skill.id]));
-                      } else {
-                        sound.playPop();
+                    role="button"
+                    tabIndex={0}
+                    aria-label={isEarned ? `${details.name}: 全快！カルテを見る` : `${details.name}（${skill.title}）: 未全快`}
+                    onClick={handleOpenStamp}
+                    onKeyDown={e => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleOpenStamp();
                       }
-                      setShowStampModal(true);
                     }}
                     title={isEarned ? `${details.name}: 全快！クリックで豆知識` : `${details.name}（${skill.title}）: 症例特訓で全快させよう！`}
                     data-testid={`preview-chart-stamp-${skill.id}`}
@@ -1286,6 +1333,28 @@ export const HomePage: React.FC = () => {
               <div className={styles.areaHeaderRow}>
                 <h2 className={styles.areaTitle}>🏆 獣医師チャレンジ</h2>
                 <div className={styles.areaMetaGroup}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sound.playPop();
+                      setShowHistoryModal(true);
+                    }}
+                    data-testid="open-exam-history-btn"
+                    style={{
+                      padding: '4px 10px',
+                      borderRadius: '999px',
+                      border: '1px solid var(--color-action)',
+                      background: 'var(--surface)',
+                      color: 'var(--color-action)',
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      whiteSpace: 'nowrap',
+                    }}
+                    title="過去の認定試験の採点結果と認定証を見る"
+                  >
+                    📊 成績表・認定証
+                  </button>
                   <span
                     className={styles.areaPointsBadge}
                     data-testid="reward-badge-challenge"
@@ -1486,24 +1555,26 @@ export const HomePage: React.FC = () => {
         <FinalExamHistoryModal onClose={() => setShowHistoryModal(false)} />
       )}
 
-      {/* 保護者向け学習・成長アナリティクスカルテモーダル */}
+      {/* 保護者向け学習・成長アナリティクスカルテモーダル（遅延読み込み） */}
       {showParentModal && (
-        <ParentDashboardModal
-          onClose={() => setShowParentModal(false)}
-          onStartWeaknessQuiz={(skillId) => {
-            // 保護者カルテは開いたまま維持し、前面に暗記カードを表示する（閉じたら保護者カルテに戻る）
-            setFlashCardSkillId(skillId);
-            setIsFlashCardModalOpen(true);
-          }}
-          onInspectQuestion={(questionId) => {
-            setShowParentModal(false);
-            startSingleQuestionSession(questionId);
-            navigate('/study');
-          }}
-          onOpenRefBook={(bookId) => {
-            setActiveRefBookId(bookId);
-          }}
-        />
+        <Suspense fallback={null}>
+          <ParentDashboardModal
+            onClose={() => setShowParentModal(false)}
+            onStartWeaknessQuiz={(skillId) => {
+              // 保護者カルテは開いたまま維持し、前面に暗記カードを表示する（閉じたら保護者カルテに戻る）
+              setFlashCardSkillId(skillId);
+              setIsFlashCardModalOpen(true);
+            }}
+            onInspectQuestion={(questionId) => {
+              setShowParentModal(false);
+              startSingleQuestionSession(questionId);
+              navigate('/study');
+            }}
+            onOpenRefBook={(bookId) => {
+              setActiveRefBookId(bookId);
+            }}
+          />
+        </Suspense>
       )}
 
       {/* サクッと暗記カードモーダル（最前面スタック） */}

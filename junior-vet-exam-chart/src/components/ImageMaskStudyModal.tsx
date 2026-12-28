@@ -515,8 +515,33 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
 
             {/* 忘却曲線 3段階自己評価フッター */}
             <div className={styles.ratingFooter}>
-              <div className={styles.ratingHint}>
-                赤いふせんをタップして答え合わせしたら、おぼえ具合をえらぼう！
+              <div className={styles.ratingHint} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
+                <span>赤いふせんをタップして答え合わせしたら、おぼえ具合をえらぼう！</span>
+                {currentIndex > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sound.playPop();
+                      setCurrentIndex(i => Math.max(0, i - 1));
+                      setRevealedIds(new Set());
+                      setShowGuide(false);
+                      setZoomScale(1);
+                    }}
+                    style={{
+                      background: 'none',
+                      border: '1px solid var(--border)',
+                      borderRadius: '6px',
+                      padding: '2px 8px',
+                      fontSize: '11px',
+                      color: 'var(--text-subtle)',
+                      cursor: 'pointer',
+                      fontWeight: 700,
+                    }}
+                    data-testid="imagemask-prev-card-btn"
+                  >
+                    ↩ 前のカードへ
+                  </button>
+                )}
               </div>
               <div className={styles.ratingButtons}>
                 <button
