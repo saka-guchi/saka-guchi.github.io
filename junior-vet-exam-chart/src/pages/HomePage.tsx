@@ -722,15 +722,6 @@ export const HomePage: React.FC = () => {
                 <span>
                   🐣 未学習: {dailyMemoryBreakdown.unseen} / {dailyMemoryBreakdown.total}問
                 </span>
-                {dailyMemoryBreakdown.dueReview > 0 && (
-                  <span
-                    className={styles.refBookDueBadge}
-                    data-testid="daily-due-review-badge"
-                    title="忘却曲線や過去問本番のミスから優先出題される問題数"
-                  >
-                    🔁 復習チャンス {dailyMemoryBreakdown.dueReview}問
-                  </span>
-                )}
               </div>
               <div
                 style={{
@@ -771,7 +762,7 @@ export const HomePage: React.FC = () => {
                     borderRadius: '999px',
                   }}
                 >
-                  🔋 要チャージ(〜49%) {dailyMemoryBreakdown.charge}問
+                  🔋 要復習(〜49%) {dailyMemoryBreakdown.charge}問
                 </span>
               </div>
 
