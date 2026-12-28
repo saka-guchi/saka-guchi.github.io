@@ -353,6 +353,59 @@ export function getSkillLatestAttemptAt(skillId: string): number {
   return latest;
 }
 
+export interface DailyQuestionMemoryBreakdown {
+  total: number;
+  unseen: number;    // 未学習
+  mastered: number;  // 記憶度 80%以上（バッチリ）
+  review: number;    // 記憶度 50〜79%（そろそろ）
+  charge: number;    // 記憶度 0〜49%の既習（要チャージ）
+  dueReview: number; // 復習チャンス（過去問本番ミスまたは復習期限到来）
+}
+
+/**
+ * 診察トレーニング対象問題（ALL_CURRICULUM_QUESTIONS）の未学習・記憶度別問題数および復習チャンス数を返す
+ */
+export function getDailyQuestionMemoryBreakdown(
+  subjects?: Subject[],
+  nowMs: number = Date.now()
+): DailyQuestionMemoryBreakdown {
+  const subjectFilter = subjects && subjects.length > 0 ? new Set<Subject>(subjects) : null;
+  let total = 0;
+  let unseen = 0;
+  let mastered = 0;
+  let review = 0;
+  let charge = 0;
+
+  for (const q of ALL_CURRICULUM_QUESTIONS) {
+    if (subjectFilter && !subjectFilter.has(q.subject)) continue;
+    total += 1;
+    const stat = statsCache.get(q.id);
+    if (!stat || stat.attemptsCount === 0) {
+      unseen += 1;
+    } else {
+      const r = calculateRetention(stat, nowMs);
+      if (r >= 80) {
+        mastered += 1;
+      } else if (r >= 50) {
+        review += 1;
+      } else {
+        charge += 1;
+      }
+    }
+  }
+
+  let dueReview = 0;
+  for (const stat of statsCache.values()) {
+    if (stat.sourceType === 'refbook') continue;
+    if (subjectFilter && !subjectFilter.has(stat.subject)) continue;
+    if (stat.examMistakePriority || stat.nextReviewAt <= nowMs) {
+      dueReview += 1;
+    }
+  }
+
+  return { total, unseen, mastered, review, charge, dueReview };
+}
+
 /**
  * 復習ベストタイミング（過去問本番ミスまたは復習期限到来済み）の問題件数を返す
  */

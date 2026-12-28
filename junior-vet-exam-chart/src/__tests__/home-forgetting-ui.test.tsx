@@ -52,6 +52,14 @@ describe('HomePage 忘却曲線・復習チャンスUI', () => {
       expect(badge).toHaveTextContent('復習チャンス 2問');
     });
 
+    // ボタン上部に未学習数と記憶度別の問題数内訳が表示されていること
+    const breakdown = screen.getByTestId('daily-memory-breakdown');
+    expect(breakdown).toHaveTextContent(/未学習:\s*\d+\s*\/\s*\d+問/);
+    const tiers = screen.getByTestId('daily-memory-tiers');
+    expect(tiers).toHaveTextContent(/バッチリ\(80%〜\)\s*\d+問/);
+    expect(tiers).toHaveTextContent(/そろそろ\(50〜79%\)\s*\d+問/);
+    expect(tiers).toHaveTextContent(/要チャージ\(〜49%\)\s*\d+問/);
+
     // 単元アコーディオンを開いてポジティブ状態ラベルが表示されることを検証
     fireEvent.click(screen.getByTestId('toggle-unmastered-skills-btn'));
     expect(screen.getAllByText(/これからチャレンジ|記憶チャージしよう！|そろそろ復習チャンス！|バッチリ定着/).length).toBeGreaterThan(0);
