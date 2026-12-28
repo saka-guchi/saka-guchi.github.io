@@ -5,7 +5,7 @@ import { DEPRECATED_TERMS, APP_TERMS } from '../../src/constants/terms';
 
 describe('再発防止: 用語統制＆旧定義名混入防止テスト (ルール③)', () => {
   it('4大医療活動の正式名称が正しく定義されていること', () => {
-    expect(APP_TERMS.DAILY_CONSULTATION).toBe('本日の診察');
+    expect(APP_TERMS.DAILY_CONSULTATION).toBe('診察トレーニング');
     expect(APP_TERMS.PRESCRIPTION).toBe('知識の処方箋');
     expect(APP_TERMS.CASE_STUDY).toBe('症例スタディ');
     expect(APP_TERMS.VET_CHALLENGE).toBe('獣医師チャレンジ');

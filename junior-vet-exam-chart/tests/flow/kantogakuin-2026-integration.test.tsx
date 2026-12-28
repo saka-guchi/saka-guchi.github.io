@@ -75,7 +75,7 @@ describe('2026年度 関東学院中学校（一期A・B・C）統合テスト',
     expect(badge.textContent).toContain('算数');
   });
 
-  it('本日の診察（単問学習プール）に関東学院3回分の全設問が登録され、出典と原本スキャンURLが正しく解決されること', () => {
+  it('診察トレーニング（単問学習プール）に関東学院3回分の全設問が登録され、出典と原本スキャンURLが正しく解決されること', () => {
     const kanto1a = ALL_PAST_EXAM_QUESTIONS.filter(q => q.id.includes('kantogakuin-2026-1a'));
     const kanto1b = ALL_PAST_EXAM_QUESTIONS.filter(q => q.id.includes('kantogakuin-2026-1b'));
     const kanto1c = ALL_PAST_EXAM_QUESTIONS.filter(q => q.id.includes('kantogakuin-2026-1c'));

@@ -16,7 +16,7 @@ export interface SmartDailySelectResult {
 }
 
 /**
- * 忘却曲線・過去問本番ミス・直近誤答・年度バランスを統合した「本日の診察」優先出題エンジン
+ * 忘却曲線・過去問本番ミス・直近誤答・年度バランスを統合した「診察トレーニング」優先出題エンジン
  *
  * 配分（10問基準、targetCount に応じて比率スケール）:
  * 1. 枠1 (最大40%): 過去問本番ミス (examMistakePriority) 最優先 → 復習期限到来済み (nextReviewAt <= now) を定着率低い順

@@ -13,7 +13,7 @@ describe('学習・試験画面 ヘッダー統一＆中断ポップアップ統
     localStorage.clear();
   });
 
-  describe('1. 本日の診察 (StudyPage)', () => {
+  describe('1. 診察トレーニング (StudyPage)', () => {
     it('ヘッダーが統一デザイン（← 戻る、モードバッジ、教科バッジ）になり、右側の一時停止||ボタンが削除され、← 戻るで一時停止モーダルが開くこと', () => {
       // 1問セッションを用意
       useAppStore.setState({
@@ -49,8 +49,8 @@ describe('学習・試験画面 ヘッダー統一＆中断ポップアップ統
       expect(backBtn).toBeInTheDocument();
       expect(backBtn).toHaveTextContent('← 戻る');
 
-      // 2. モードバッジ「🩺 本日の診察」と教科バッジ「出題教科：🗾 社会」が表示されること
-      expect(screen.getByText('🩺 本日の診察')).toBeInTheDocument();
+      // 2. モードバッジ「🩺 診察トレーニング」と教科バッジ「出題教科：🗾 社会」が表示されること
+      expect(screen.getByText('🩺 診察トレーニング')).toBeInTheDocument();
       expect(screen.getByText('出題教科：🗾 社会')).toBeInTheDocument();
 
       // 3. 右端の重複一時停止ボタン「||」が存在しないこと

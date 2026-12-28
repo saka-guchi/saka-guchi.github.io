@@ -3,16 +3,16 @@
  * ルール③: 対象ユーザー（小学生・児童）に合わせた用語・世界観の統制
  * 
  * 4大医療活動:
- * 1. 本日の診察 (daily_consultation)
+ * 1. 診察トレーニング (daily_consultation)
  * 2. 知識の処方箋 (prescription)
  * 3. 症例スタディ (case_study)
- * 4. 獣医師チャレンジ (vet_challenge) ※ 旧名称「合格ドクター認定試験」「獣医師認定試験」は廃止
+ * 4. 獣医師チャレンジ (vet_challenge) ※ 旧名称「合格ドクター認定試験」「獣医師認定試験」「本日の診察」は廃止
  */
 
 export const APP_TERMS = {
   // 4大医療活動
-  DAILY_CONSULTATION: '本日の診察',
-  DAILY_CONSULTATION_WITH_ICON: '🩺 本日の診察',
+  DAILY_CONSULTATION: '診察トレーニング',
+  DAILY_CONSULTATION_WITH_ICON: '🩺 診察トレーニング',
 
   PRESCRIPTION: '知識の処方箋',
   PRESCRIPTION_WITH_ICON: '💊 知識の処方箋',
@@ -38,5 +38,6 @@ export const APP_TERMS = {
 export const DEPRECATED_TERMS = [
   '合格ドクター認定試験',
   '獣医師認定試験',
+  '本日の診察',
 ] as const;
 

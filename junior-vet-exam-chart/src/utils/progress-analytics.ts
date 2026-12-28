@@ -59,7 +59,7 @@ export async function calculateStreakDays(): Promise<number> {
 
     const completedDates = new Set<string>();
 
-    // 1. IndexedDB: dailySessions（本日の診察）
+    // 1. IndexedDB: dailySessions（診察トレーニング）
     try {
       const sessions = await db.dailySessions.toArray();
       for (const s of sessions) {

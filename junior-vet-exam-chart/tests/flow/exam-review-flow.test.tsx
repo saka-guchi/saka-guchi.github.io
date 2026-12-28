@@ -247,15 +247,15 @@ describe('見直しページ（全画面）＆提出フロー', () => {
     });
   });
 
-  it('12. ホーム画面の途中保存表示: 本日の診察・知識の処方箋・獣医師チャレンジの砂時計アイコン(⏳)', async () => {
+  it('12. ホーム画面の途中保存表示: 診察トレーニング・知識の処方箋・獣医師チャレンジの砂時計アイコン(⏳)', async () => {
     // 初期状態（未中断）は ▶ および科目アイコン
     const { unmount } = render(
       <MemoryRouter initialEntries={['/']}>
         <HomePage />
       </MemoryRouter>
     );
-    expect(screen.getByTestId('start-study-btn')).toHaveTextContent('▶ 本日の診察をはじめる（10問）');
-    expect(screen.getByTestId('start-extra-book-btn')).toHaveTextContent('▶ 知識の処方箋をつくる（10問）');
+    expect(screen.getByTestId('start-study-btn')).toHaveTextContent('▶ 診察トレーニングをはじめる（10問）');
+    expect(screen.getByTestId('start-extra-book-btn')).toHaveTextContent('▶ 本日の処方箋をつくる（10問）');
     expect(screen.getByTestId('start-exam-btn-2024-rika')).toHaveTextContent('🧪');
     unmount();
 
@@ -287,8 +287,8 @@ describe('見直しページ（全画面）＆提出フロー', () => {
         <HomePage />
       </MemoryRouter>
     );
-    expect(screen.getByTestId('start-study-btn')).toHaveTextContent('⏳ 本日の診察をはじめる（10問）');
-    expect(screen.getByTestId('start-extra-book-btn')).toHaveTextContent('⏳ 知識の処方箋をつくる（10問）');
+    expect(screen.getByTestId('start-study-btn')).toHaveTextContent('⏳ 診察トレーニングをはじめる（10問）');
+    expect(screen.getByTestId('start-extra-book-btn')).toHaveTextContent('⏳ 本日の処方箋をつくる（10問）');
     expect(screen.getByTestId('start-exam-btn-2024-rika')).toHaveTextContent('⏳');
     expect(screen.getByTestId('start-exam-btn-2024-sansu')).toHaveTextContent('⏳');
     expect(screen.getByTestId('start-exam-btn-2024-shakai')).toHaveTextContent('🗾');

@@ -119,7 +119,7 @@ export const QuestionStatsPanel: React.FC<QuestionStatsPanelProps> = ({
       <div className={styles.headerBlock}>
         <h3 className={styles.heading}>📊 問題別正答率＆弱点ランキング</h3>
         <p className={styles.subText}>
-          過去問本番・本日の診察・知識の処方箋の解答履歴を問題ごとに集計し、忘却曲線（時間減衰）とあわせて弱点を可視化します。
+          過去問本番・診察トレーニング・知識の処方箋の解答履歴を問題ごとに集計し、忘却曲線（時間減衰）とあわせて弱点を可視化します。
         </p>
       </div>
 
