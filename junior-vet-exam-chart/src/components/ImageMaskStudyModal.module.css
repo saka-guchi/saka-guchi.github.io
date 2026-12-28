@@ -215,7 +215,7 @@
   font-size: 0.78rem;
   font-weight: 700;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: 6px;
   border: 1px solid transparent;
   white-space: nowrap;
 }
@@ -399,10 +399,9 @@
   box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.55);
 }
 
-/* ふせん横に表示するフローティング [ ◯ ][ ✕ ] 判定ミニバー */
+/* ふせん横（または上下）に表示するフローティング [ ◯ ][ ✕ ] 判定ミニバー */
 .maskActionBar {
   position: absolute;
-  transform: translateY(-50%);
   z-index: 25;
   display: flex;
   align-items: center;

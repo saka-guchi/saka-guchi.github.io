@@ -210,4 +210,38 @@ describe('reference-book-store マスク単位SRS管理と自動カード評価'
     expect(allGood.cardEntry.nextReviewAt).toBe(partial.maskMap.m1.nextReviewAt);
     expect(getRefBookSrsMap(BOOK_ID)[CARD_ID].nextReviewAt).toBe(partial.maskMap.m1.nextReviewAt);
   });
+
+  it('期限到来前の mastered マスクを再 good 確定しても stageIndex と nextReviewAt がフライング昇格しない', () => {
+    const first = recordRefBookMaskSrsBatch(BOOK_ID, CARD_ID, { m1: 'good' }, BASE_TIME);
+    expect(first.m1.stageIndex).toBe(1);
+
+    // 10秒後に確認のつもりで再度 good を押しても stageIndex=1 と nextReviewAt を維持
+    const reconfirmed = recordRefBookMaskSrsBatch(BOOK_ID, CARD_ID, { m1: 'good' }, BASE_TIME + 10_000);
+    expect(reconfirmed.m1.stageIndex).toBe(1);
+    expect(reconfirmed.m1.nextReviewAt).toBe(first.m1.nextReviewAt);
+  });
+
+  it('全マスク mastered 済みのカードを未変更で再確定してもカード stageIndex が水増しされない', () => {
+    const first = recordRefBookCardAutoReview(
+      BOOK_ID,
+      CARD_ID,
+      ['m1', 'm2'],
+      { m1: 'good', m2: 'good' },
+      BASE_TIME
+    );
+    expect(first.cardRating).toBe('good');
+    expect(first.cardEntry.stageIndex).toBe(1);
+
+    // 1分後に「前のカードへ」戻って何も操作せず再確定しても stageIndex=1 のまま
+    const second = recordRefBookCardAutoReview(
+      BOOK_ID,
+      CARD_ID,
+      ['m1', 'm2'],
+      {},
+      BASE_TIME + 60_000
+    );
+    expect(second.cardRating).toBe('good');
+    expect(second.cardEntry.stageIndex).toBe(1);
+    expect(second.cardEntry.nextReviewAt).toBe(first.cardEntry.nextReviewAt);
+  });
 });

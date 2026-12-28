@@ -285,17 +285,20 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, sessionSize = DEF
         : currentCard.sectionId.startsWith('kokugo')
         ? 'kokugo'
         : 'shakai';
-    recordRefBookQuestionStat({
-      bookId: effectiveBookId,
-      itemId: currentCard.id,
-      subject: resolvedSubject,
-      label: currentCard.title,
-      isCorrect: cardRating !== 'again',
-      directRecall: cardRating === 'good',
-    }).catch(() => {});
-
-    // 前のカードに戻って再評価した場合の二重加算を防ぐためカードID単位で集計
+    // 前のカードに戻って再評価した場合の二重加算・重複統計記録を防ぐためカードID単位で集計
     const prevRating = cardRatings[currentCard.id];
+    const hasSessionChanges = Object.keys(sessionMaskResults).length > 0;
+    if (!(prevRating === cardRating && !hasSessionChanges)) {
+      recordRefBookQuestionStat({
+        bookId: effectiveBookId,
+        itemId: currentCard.id,
+        subject: resolvedSubject,
+        label: currentCard.title,
+        isCorrect: cardRating !== 'again',
+        directRecall: cardRating === 'good',
+      }).catch(() => {});
+    }
+
     const nextRatings = { ...cardRatings, [currentCard.id]: cardRating };
     setCardRatings(nextRatings);
 
@@ -394,11 +397,43 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, sessionSize = DEF
 
   const activeMask = currentCard?.masks.find(m => m.id === activeMaskId) ?? null;
   const activeMaskStatus = activeMask ? maskStatuses[activeMask.id] ?? 'unseen' : null;
-  const activeMaskPlacement: 'left' | 'right' =
-    activeMask && activeMask.x + activeMask.w > 72 ? 'left' : 'right';
-  const activeMaskTopPercent = activeMask
-    ? Math.min(Math.max(activeMask.y + activeMask.h / 2, 6), 94)
-    : 50;
+  const activeMaskPlacement: 'left' | 'right' | 'bottom' | 'top' = (() => {
+    if (!activeMask) return 'right';
+    const rightSpace = 100 - (activeMask.x + activeMask.w);
+    const leftSpace = activeMask.x;
+    if (rightSpace >= 30) return 'right';
+    if (leftSpace >= 30) return 'left';
+    return activeMask.y + activeMask.h > 75 ? 'top' : 'bottom';
+  })();
+  const activeMaskBarStyle: React.CSSProperties = (() => {
+    if (!activeMask) return {};
+    if (activeMaskPlacement === 'right') {
+      return {
+        top: `clamp(26px, ${activeMask.y + activeMask.h / 2}%, calc(100% - 26px))`,
+        left: `calc(${activeMask.x + activeMask.w}% + 6px)`,
+        transform: 'translateY(-50%)',
+      };
+    }
+    if (activeMaskPlacement === 'left') {
+      return {
+        top: `clamp(26px, ${activeMask.y + activeMask.h / 2}%, calc(100% - 26px))`,
+        right: `calc(${100 - activeMask.x}% + 6px)`,
+        transform: 'translateY(-50%)',
+      };
+    }
+    if (activeMaskPlacement === 'top') {
+      return {
+        bottom: `calc(${100 - activeMask.y}% + 6px)`,
+        left: `clamp(48px, ${activeMask.x + activeMask.w / 2}%, calc(100% - 48px))`,
+        transform: 'translateX(-50%)',
+      };
+    }
+    return {
+      top: `calc(${activeMask.y + activeMask.h}% + 6px)`,
+      left: `clamp(48px, ${activeMask.x + activeMask.w / 2}%, calc(100% - 48px))`,
+      transform: 'translateX(-50%)',
+    };
+  })();
 
   const isLastCard = currentIndex + 1 >= sessionCards.length;
   const remainingNeedReview = maskSummary.unrevealedHidden + maskSummary.sessionAgain;
@@ -699,16 +734,11 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, sessionSize = DEF
                       );
                     })}
 
-                  {/* アクティブふせんの横に表示するフローティング [ ◯ ][ ✕ ] 判定ミニバー */}
+                  {/* アクティブふせんの横（または上下）に表示するフローティング [ ◯ ][ ✕ ] 判定ミニバー */}
                   {!isShowingGuide && activeMask && (
                     <div
                       className={styles.maskActionBar}
-                      style={{
-                        top: `${activeMaskTopPercent}%`,
-                        ...(activeMaskPlacement === 'right'
-                          ? { left: `calc(${activeMask.x + activeMask.w}% + 6px)` }
-                          : { right: `calc(${100 - activeMask.x}% + 6px)` }),
-                      }}
+                      style={activeMaskBarStyle}
                       data-testid="mask-action-bar"
                       data-placement={activeMaskPlacement}
                       onClick={e => e.stopPropagation()}
@@ -722,6 +752,9 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, sessionSize = DEF
                         }`}
                         onClick={e => handleSelectMaskResult(e, activeMask.id, 'good')}
                         aria-label="覚えた（正解）"
+                        aria-pressed={
+                          activeMaskStatus === 'session-good' || activeMaskStatus === 'mastered'
+                        }
                         data-testid="mask-action-good"
                       >
                         ◯
@@ -733,6 +766,7 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, sessionSize = DEF
                         }`}
                         onClick={e => handleSelectMaskResult(e, activeMask.id, 'again')}
                         aria-label="まだ不安（不正解）"
+                        aria-pressed={activeMaskStatus === 'session-again'}
                         data-testid="mask-action-again"
                       >
                         ✕

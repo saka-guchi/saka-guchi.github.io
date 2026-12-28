@@ -123,35 +123,69 @@ describe('ImageMaskStudyModal', () => {
     }
   });
 
-  it('画面右端(x + w > 72)のマスクをタップするとミニバーが左側(left)に配置される', () => {
-    // 右端マスクを含むカードが存在する単元を選んで確認
-    const cardWithRightMask = POKEDERU_SHAKAI_DATA.cards.find(c =>
-      c.masks.some(m => m.x + m.w > 72)
+  it('画面右端・左端・幅広マスクに応じてミニバーが最適な位置(right/left/bottom/top)に配置される', () => {
+    // 1. 右端マスク (x + w > 70) と通常マスク (100 - (x + w) >= 30) を持つカード
+    const cardWithRightMask = POKEDERU_SHAKAI_DATA.cards.find(
+      c => c.masks.some(m => 100 - (m.x + m.w) < 30 && m.x >= 30) && c.masks.some(m => 100 - (m.x + m.w) >= 30)
     );
     expect(cardWithRightMask).toBeDefined();
 
     render(<ImageMaskStudyModal bookId="pokederu-shakai-seiji" onClose={vi.fn()} />);
-    // 単元えらびで該当カードの単元を開く
     fireEvent.click(screen.getByTestId('toggle-section-picker-btn'));
     fireEvent.click(screen.getByTestId(`pick-section-${cardWithRightMask!.sectionId}`));
 
-    // 表示中のカードに右端マスクがあればそれをタップ
     const currentTitle = screen.getByTestId('current-card-title').textContent;
     const currentCard = POKEDERU_SHAKAI_DATA.cards.find(
       c => c.sectionId === cardWithRightMask!.sectionId && c.title === currentTitle
     );
-    const rightMask = currentCard?.masks.find(m => m.x + m.w > 72);
-    if (rightMask) {
-      fireEvent.click(screen.getByTestId(`mask-box-${rightMask.id}`));
-      expect(screen.getByTestId('mask-action-bar')).toHaveAttribute('data-placement', 'left');
+    expect(currentCard).toBeDefined();
+
+    const rightEdgeMask = currentCard!.masks.find(m => 100 - (m.x + m.w) < 30 && m.x >= 30);
+    expect(rightEdgeMask).toBeDefined();
+    fireEvent.click(screen.getByTestId(`mask-box-${rightEdgeMask!.id}`));
+    expect(screen.getByTestId('mask-action-bar')).toHaveAttribute('data-placement', 'left');
+
+    const normalMask = currentCard!.masks.find(m => 100 - (m.x + m.w) >= 30);
+    expect(normalMask).toBeDefined();
+    fireEvent.click(screen.getByTestId(`mask-box-${normalMask!.id}`));
+    expect(screen.getByTestId('mask-action-bar')).toHaveAttribute('data-placement', 'right');
+
+    // 2. 左右どちらも余白が狭い幅広マスク（例: pp-graph-02 の m1）では bottom または top へフォールバック
+    const wideMaskCard = POKEDERU_SHAKAI_DATA.cards.find(
+      c => c.sectionId === 'pinpoint-graph' && c.masks.some(m => m.x < 30 && 100 - (m.x + m.w) < 30)
+    );
+    expect(wideMaskCard).toBeDefined();
+    fireEvent.click(screen.getByTestId('toggle-section-picker-btn'));
+    fireEvent.click(screen.getByTestId('pick-section-pinpoint-graph'));
+
+    // 該当カードが出るまで進める（最大5枚）
+    let foundWide = false;
+    for (let step = 0; step < 5; step++) {
+      const title = screen.getByTestId('current-card-title').textContent;
+      const card = POKEDERU_SHAKAI_DATA.cards.find(
+        c => c.sectionId === wideMaskCard!.sectionId && c.title === title
+      );
+      const wideMask = card?.masks.find(m => m.x < 30 && 100 - (m.x + m.w) < 30);
+      if (wideMask) {
+        fireEvent.click(screen.getByTestId(`mask-box-${wideMask.id}`));
+        const placement = screen.getByTestId('mask-action-bar').getAttribute('data-placement');
+        expect(['bottom', 'top']).toContain(placement);
+        foundWide = true;
+        break;
+      }
+      fireEvent.click(screen.getByTestId('next-card-btn'));
+      if (screen.queryByTestId('unrevealed-proceed-btn')) {
+        fireEvent.click(screen.getByTestId('unrevealed-proceed-btn'));
+      }
     }
+    expect(foundWide).toBe(true);
   });
 
-  it('全マスクオープンで5枚完了するとポップアップなしでパーフェクトになり、前のカードへ戻っても二重加算されない', () => {
+  it('全マスクオープンで進んだ後に前のカードへ戻って再確定しても goodCount が二重加算されない', () => {
     const onUpdate = vi.fn();
     render(<ImageMaskStudyModal bookId="pokederu-shakai-seiji" onClose={vi.fn()} onUpdate={onUpdate} />);
 
-    // 1枚目: 全マスクオープン → 次へ
+    // 1枚目: 全マスクオープン → 次へ（goodCount = 1）
     openAllCurrentCardMasks();
     fireEvent.click(screen.getByTestId('next-card-btn'));
     expect(screen.queryByTestId('unrevealed-confirm-modal')).not.toBeInTheDocument();
@@ -161,15 +195,19 @@ describe('ImageMaskStudyModal', () => {
     fireEvent.click(screen.getByTestId('imagemask-prev-card-btn'));
     fireEvent.click(screen.getByTestId('next-card-btn'));
 
-    // 残り4枚も全マスクオープンで完了
-    for (let i = 1; i < 5; i++) {
+    // 2〜4枚目も全マスクオープン（goodCount = 4）
+    for (let i = 1; i < 4; i++) {
       openAllCurrentCardMasks();
       fireEvent.click(screen.getByTestId('next-card-btn'));
     }
 
+    // 5枚目は未完了のまま進む（again）→ 二重加算がなければ必ず「5枚中 4 枚」になる
+    fireEvent.click(screen.getByTestId('next-card-btn'));
+    fireEvent.click(screen.getByTestId('unrevealed-proceed-btn'));
+
     expect(screen.getByTestId('imagemask-result-view')).toBeInTheDocument();
     expect(screen.getByText(/5枚完了/)).toBeInTheDocument();
-    expect(screen.getByTestId('imagemask-result-view')).toHaveTextContent('5枚中 5 枚 バッチリ！');
+    expect(screen.getByTestId('imagemask-result-view')).toHaveTextContent('5枚中 4 枚 バッチリ！');
     expect(onUpdate).toHaveBeenCalled();
   });
 

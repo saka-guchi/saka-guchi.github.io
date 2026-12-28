@@ -316,11 +316,21 @@ export function recordRefBookMaskSrsBatch(
   nowMs: number = Date.now()
 ): Record<string, RefBookMaskSrsEntry> {
   const bookMap = getRefBookMaskSrsMap(bookId);
-  const cardMap: Record<string, RefBookMaskSrsEntry> = { ...(bookMap[cardId] ?? {}) };
+  const existingCardMap = bookMap[cardId];
+  const cardMap: Record<string, RefBookMaskSrsEntry> =
+    existingCardMap && typeof existingCardMap === 'object' && !Array.isArray(existingCardMap)
+      ? { ...existingCardMap }
+      : {};
   const reviewedAt = formatNowJst(nowMs);
 
   for (const [maskId, result] of Object.entries(results)) {
     const prev = cardMap[maskId];
+
+    // すでに記憶中（期限到来前の good）を再度 good 確定した場合はフライング昇格せず現状維持
+    if (result === 'good' && prev && prev.lastResult === 'good' && prev.nextReviewAt > nowMs) {
+      continue;
+    }
+
     let stageIndex = prev ? prev.stageIndex : 0;
     let forgetCount = prev ? prev.forgetCount : 0;
 
@@ -328,7 +338,7 @@ export function recordRefBookMaskSrsBatch(
       stageIndex = 0;
       forgetCount += 1;
     } else {
-      // good: 未学習または前回 again なら 1日後(stageIndex=1)、前回 good なら段階昇格
+      // good: 期限到来後の再正解なら段階昇格、未学習または前回 again なら 1日後(stageIndex=1)
       stageIndex =
         prev && prev.lastResult === 'good'
           ? Math.min(stageIndex + 1, REVIEW_INTERVALS_MS.length - 1)
@@ -375,6 +385,7 @@ export function recordRefBookCardAutoReview(
   cardEntry: RefBookSrsEntry;
   maskMap: Record<string, RefBookMaskSrsEntry>;
 } {
+  const prevMaskMap = getCardMaskSrsMap(bookId, cardId);
   const maskMap = recordRefBookMaskSrsBatch(bookId, cardId, results, nowMs);
 
   const allMastered =
@@ -382,6 +393,19 @@ export function recordRefBookCardAutoReview(
     allMaskIds.every(maskId => getMaskLearningStatus(maskMap[maskId], nowMs) === 'mastered');
 
   const cardRating: RefBookSrsRating = allMastered ? 'good' : 'again';
+
+  // すでに期限前で mastered 済みのカードへ戻って未変更（または昇格なし）で再確定した場合は stageIndex を水増ししない
+  const prevCardEntry = getRefBookSrsMap(bookId)[cardId];
+  const anyMaskUpdated = Object.keys(results).some(maskId => {
+    const before = prevMaskMap[maskId];
+    const after = maskMap[maskId];
+    return !before || !after || before.nextReviewAt !== after.nextReviewAt || before.stageIndex !== after.stageIndex;
+  });
+
+  if (allMastered && prevCardEntry && prevCardEntry.nextReviewAt > nowMs && !anyMaskUpdated) {
+    return { cardRating, cardEntry: prevCardEntry, maskMap };
+  }
+
   const cardEntry = recordRefBookSrsReview(bookId, cardId, cardRating, nowMs);
 
   // 全マスク mastered の場合、カード内マスクの最短復習期限よりカードの次回復習が遅れないよう揃える
