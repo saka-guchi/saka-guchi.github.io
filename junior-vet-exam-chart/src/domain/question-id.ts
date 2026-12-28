@@ -1,5 +1,5 @@
 import type { Subject } from '../types';
-import { SUPPORTED_EXAM_YEARS, type ExamYear } from '../data/final-challenge-data';
+import { SUPPORTED_EXAM_YEARS, type ExamYear } from '../data/final-challenge-meta';
 
 /**
  * 過去問スロットの正規化問題ID（Canonical Question ID）を生成する

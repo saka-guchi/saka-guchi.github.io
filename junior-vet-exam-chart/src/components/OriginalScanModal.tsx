@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import type { Subject } from '../types';
 import { getExamScanImageUrl, getExamScanPageCount } from '../utils/exam-scan-helper';
-import { getExamMeta, type ExamYear } from '../data/final-challenge-data';
+import { getExamMeta, type ExamYear } from '../data/final-challenge-meta';
 import { useBodyScrollLock } from '../utils/use-body-scroll-lock';
 import { sound } from '../utils/sound-effects';
 import { usePinchToZoom } from '../utils/use-pinch-to-zoom';

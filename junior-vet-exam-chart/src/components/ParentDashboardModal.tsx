@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { formatExamIdLabel } from '../data/final-challenge-data';
+import { formatExamIdLabel } from '../data/final-challenge-meta';
 import { db } from '../db';
 import { ALL_PROGRESS_SKILLS } from '../data/all-skills';
 import { THEME_ENHANCEMENTS } from '../data/vet-curriculum-enhancement';

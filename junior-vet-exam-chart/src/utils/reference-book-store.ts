@@ -154,16 +154,25 @@ export function recordRefBookSrsReview(
 
 /**
  * 復習期限が来ているカード枚数を取得する
+ * cardIds 省略時は SRS マップ内の学習済みエントリから直接集計（巨大な参考書JSONをロードせずに算出可能）
  */
 export function getRefBookDueCount(
   bookId: string,
-  cardIds: string[],
+  cardIds?: string[],
   nowMs: number = Date.now()
 ): number {
   const map = getRefBookSrsMap(bookId);
   let count = 0;
-  for (const id of cardIds) {
-    const entry = map[id];
+  if (Array.isArray(cardIds)) {
+    for (const id of cardIds) {
+      const entry = map[id];
+      if (entry && entry.nextReviewAt <= nowMs) {
+        count += 1;
+      }
+    }
+    return count;
+  }
+  for (const entry of Object.values(map)) {
     if (entry && entry.nextReviewAt <= nowMs) {
       count += 1;
     }
