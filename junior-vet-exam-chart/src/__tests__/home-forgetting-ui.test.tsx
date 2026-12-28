@@ -47,15 +47,14 @@ describe('HomePage 忘却曲線・復習チャンスUI', () => {
       </MemoryRouter>
     );
 
-    // 重複していた「復習チャンス」バッジは削除され、ボタン上部に未学習数と記憶度別問題数（「要復習」）が表示されていること
+    // ボタン上部に「全快 / 経過観察 / 要再診 / 診察待ち」が1つの並びで表示されていること
     await waitFor(() => {
       expect(screen.queryByTestId('daily-due-review-badge')).not.toBeInTheDocument();
-      const breakdown = screen.getByTestId('daily-memory-breakdown');
-      expect(breakdown).toHaveTextContent(/未学習:\s*\d+\s*\/\s*\d+問/);
       const tiers = screen.getByTestId('daily-memory-tiers');
-      expect(tiers).toHaveTextContent(/バッチリ\(80%〜\)\s*\d+問/);
-      expect(tiers).toHaveTextContent(/そろそろ\(50〜79%\)\s*\d+問/);
-      expect(tiers).toHaveTextContent(/要復習\(〜49%\)\s*\d+問/);
+      expect(tiers).toHaveTextContent(/全快\s*\d+問/);
+      expect(tiers).toHaveTextContent(/経過観察\s*\d+問/);
+      expect(tiers).toHaveTextContent(/要再診\s*\d+問/);
+      expect(tiers).toHaveTextContent(/診察待ち\s*\d+問/);
     });
 
     // 単元アコーディオンを開いてポジティブ状態ラベルが表示されることを検証

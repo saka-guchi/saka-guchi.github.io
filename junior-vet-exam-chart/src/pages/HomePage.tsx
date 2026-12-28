@@ -21,7 +21,7 @@ import { fireConfetti } from '../utils/confetti';
 import { getDaysUntilExam } from '../utils/countdown-helper';
 import { AnimatedVetPet } from '../components/AnimatedVetPet';
 import { REFERENCE_BOOKS } from '../data/extra-history-80';
-import { getRefBookProgress, getRefBookDueCount } from '../utils/reference-book-store';
+import { getRefBookProgress, getRefBookDueCount, getRefBookSrsMap } from '../utils/reference-book-store';
 import type { Subject, FinalChallengeResult } from '../types';
 import { db } from '../db';
 import {
@@ -402,6 +402,19 @@ export const HomePage: React.FC = () => {
     return getRefBookDueCount(selectedRefBook.id);
   })();
 
+  const selectedRefBookUnprescribedCount = (() => {
+    void refBookTick;
+    const total = selectedRefBook.availableQuestionsCount;
+    if (selectedRefBook.mode === 'image_mask') {
+      const reviewedCount = Math.max(
+        Object.keys(getRefBookSrsMap(selectedRefBook.id)).length,
+        selectedRefBookProgress.masteredIds.length
+      );
+      return Math.max(0, total - reviewedCount);
+    }
+    return Math.max(0, total - selectedRefBookProgress.masteredIds.length);
+  })();
+
   const dailyQuestionCount = settings.dailyQuestionCount || 10;
 
   const dailyMemoryBreakdown = useMemo(() => {
@@ -717,12 +730,7 @@ export const HomePage: React.FC = () => {
               </div>
 
 
-              {/* 進捗・未学習＆記憶度別問題数内訳（処方箋カードと同じくボタン上部へ配置） */}
-              <div className={styles.refBookSubMeta} data-testid="daily-memory-breakdown">
-                <span>
-                  🐣 未学習: {dailyMemoryBreakdown.unseen} / {dailyMemoryBreakdown.total}問
-                </span>
-              </div>
+              {/* 進捗・記憶度別＆未学習の問題数内訳（1行並び） */}
               <div
                 style={{
                   display: 'flex',
@@ -730,39 +738,54 @@ export const HomePage: React.FC = () => {
                   gap: '6px',
                   fontSize: '11px',
                   fontWeight: 700,
-                  marginTop: '4px',
+                  marginTop: '8px',
                 }}
                 data-testid="daily-memory-tiers"
               >
                 <span
+                  title="記憶度80%以上のしっかり定着した問題"
                   style={{
                     color: 'var(--success-text, #047857)',
                     background: 'var(--success-weak, #ecfdf5)',
-                    padding: '2px 8px',
+                    padding: '3px 8px',
                     borderRadius: '999px',
                   }}
                 >
-                  ✨ バッチリ(80%〜) {dailyMemoryBreakdown.mastered}問
+                  ✨ 全快 {dailyMemoryBreakdown.mastered}問
                 </span>
                 <span
+                  title="記憶度50〜79%のそろそろ復習したい問題"
                   style={{
                     color: 'var(--warning-text, #b45309)',
                     background: 'var(--warning-weak, #fffbeb)',
-                    padding: '2px 8px',
+                    padding: '3px 8px',
                     borderRadius: '999px',
                   }}
                 >
-                  🌱 そろそろ(50〜79%) {dailyMemoryBreakdown.review}問
+                  👀 経過観察 {dailyMemoryBreakdown.review}問
                 </span>
                 <span
+                  title="記憶度49%以下の優先して復習したい問題"
                   style={{
                     color: 'var(--error-text, #c2410c)',
                     background: 'var(--error-weak, #fff7ed)',
+                    padding: '3px 8px',
+                    borderRadius: '999px',
+                  }}
+                >
+                  🩺 要再診 {dailyMemoryBreakdown.charge}問
+                </span>
+                <span
+                  title="まだ解いていない未学習の問題"
+                  style={{
+                    color: 'var(--text-subtle, #475569)',
+                    background: 'var(--surface-subtle, #f1f5f9)',
+                    border: '1px solid var(--border, #e2e8f0)',
                     padding: '2px 8px',
                     borderRadius: '999px',
                   }}
                 >
-                  🔋 要復習(〜49%) {dailyMemoryBreakdown.charge}問
+                  📋 診察待ち {dailyMemoryBreakdown.unseen}問
                 </span>
               </div>
 
@@ -862,14 +885,53 @@ export const HomePage: React.FC = () => {
                 })}
               </div>
 
-              <div className={styles.refBookSubMeta}>
-                <span>
-                  マスター: {selectedRefBookProgress.masteredIds.length} / {selectedRefBook.availableQuestionsCount}
-                  {isSelectedRefBookMask ? '枚' : '人'}
+              {/* 進捗・処方ステータス内訳（1行並び） */}
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '6px',
+                  fontSize: '11px',
+                  fontWeight: 700,
+                  marginTop: '4px',
+                }}
+                data-testid="refbook-status-tiers"
+              >
+                <span
+                  title="マスター・処方済みの項目"
+                  style={{
+                    color: 'var(--success-text, #047857)',
+                    background: 'var(--success-weak, #ecfdf5)',
+                    padding: '3px 8px',
+                    borderRadius: '999px',
+                  }}
+                >
+                  ✨ 処方済み {selectedRefBookProgress.masteredIds.length}{isSelectedRefBookMask ? '枚' : '人'}
                 </span>
-                {isSelectedRefBookMask && selectedRefBookDueCount > 0 && (
-                  <span className={styles.refBookDueBadge}>🧠 復習待ち {selectedRefBookDueCount}枚</span>
-                )}
+                <span
+                  title="忘却曲線で復習タイミングを迎えた項目"
+                  data-testid="refbook-due-badge"
+                  style={{
+                    color: 'var(--error-text, #c2410c)',
+                    background: 'var(--error-weak, #fff7ed)',
+                    padding: '3px 8px',
+                    borderRadius: '999px',
+                  }}
+                >
+                  🔁 再処方 {selectedRefBookDueCount}{isSelectedRefBookMask ? '枚' : '人'}
+                </span>
+                <span
+                  title="まだ学習していない項目"
+                  style={{
+                    color: 'var(--text-subtle, #475569)',
+                    background: 'var(--surface-subtle, #f1f5f9)',
+                    border: '1px solid var(--border, #e2e8f0)',
+                    padding: '2px 8px',
+                    borderRadius: '999px',
+                  }}
+                >
+                  📝 未処方 {selectedRefBookUnprescribedCount}{isSelectedRefBookMask ? '枚' : '人'}
+                </span>
               </div>
 
               {/* 処方数クイック切替 */}

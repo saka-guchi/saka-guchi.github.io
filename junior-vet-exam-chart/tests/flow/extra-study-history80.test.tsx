@@ -220,9 +220,10 @@ describe('知識の処方箋（名作参考書：歴史人物80）UI/UX 結合�
       })
     );
     fireEvent.click(screen.getByTestId('select-refbook-pokederu-sansu-hayawaza'));
-    expect(screen.getByText(/復習待ち 1枚/)).toBeInTheDocument();
+    expect(screen.getByTestId('refbook-due-badge')).toHaveTextContent('再処方 1枚');
 
     fireEvent.click(screen.getByTestId('select-refbook-ichimon-itto-all'));
+    expect(screen.getByTestId('refbook-due-badge')).toHaveTextContent('再処方 0枚');
     expect(screen.queryByText(/復習待ち/)).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId('start-extra-book-btn'));
