@@ -57,6 +57,18 @@ export default defineConfig({
             urlPattern: /version\.json$/,
             handler: 'NetworkOnly',
           },
+          {
+            // 過去問スキャン画像・参考書スキャン画像を上限付きでオフラインキャッシュ
+            urlPattern: /\/(pages|refbooks)\/.*\.(webp|png|jpg|jpeg)$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'exam-and-refbook-images',
+              expiration: {
+                maxEntries: 250,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+            },
+          },
         ],
       },
       includeAssets: [
@@ -64,8 +76,7 @@ export default defineConfig({
         'apple-touch-icon.png',
         'pwa-192x192.png',
         'pwa-512x512.png',
-        'maskable-icon-512x512.png',
-        'fonts/*.woff2'
+        'maskable-icon-512x512.png'
       ],
       manifest: {
         name: 'みならい獣医さんの中学受験カルテ',

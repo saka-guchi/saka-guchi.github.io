@@ -26,17 +26,19 @@
 }
 
 .toolBtn {
-  min-height: 32px;
-  padding: 4px 10px;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 6px 10px;
   border-radius: 6px;
   border: 1px solid var(--border, #cbd5e1);
-  background: #ffffff;
+  background: var(--surface, #ffffff);
   font-size: 12px;
   font-weight: 700;
   color: var(--text, #1e293b);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
   transition: all 0.15s ease;
   white-space: nowrap;

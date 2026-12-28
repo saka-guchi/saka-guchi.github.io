@@ -1922,19 +1922,20 @@
     font-size: 12px;
   }
   .streakBadge {
-    padding: 3px 6px;
-    font-size: 11px;
+    padding: 4px 8px;
+    font-size: 12px;
   }
   .parentBadgeBtn,
   .mentalCareBadgeBtn {
-    height: 30px;
-    padding: 0 8px;
-    font-size: 11px;
+    min-height: 38px;
+    height: auto;
+    padding: 4px 10px;
+    font-size: 12px;
   }
   .controlBtn {
-    width: 30px;
-    height: 30px;
-    font-size: 12px;
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
   }
   .quoteControls {
     flex-wrap: wrap;
@@ -1947,12 +1948,14 @@
     flex-wrap: nowrap;
   }
   .quoteFilterPill {
-    padding: 2px 6px;
-    font-size: 10px;
+    min-height: 34px;
+    padding: 4px 10px;
+    font-size: 12px;
   }
   .nextQuoteBtn {
-    padding: 4px 10px;
-    font-size: 11px;
+    min-height: 34px;
+    padding: 6px 12px;
+    font-size: 12px;
   }
   .mentorBanner {
     padding: 12px 14px;

@@ -362,6 +362,14 @@
   - `questionStats` を含まない旧バックアップJSONの復元時は、端末側に既存の `questionStats` が残っていても `backfillQuestionStatsIfNeeded({ forceRebuild: true })` で `refbook` 以外を履歴から完全再構築すること。
   - 保護者カルテの問題別一覧（`QuestionStatsPanel`）では、`ALL_CURRICULUM_QUESTIONS` に存在しないIDに対して「この問題を特訓」ボタンを表示せず、`refbook-*` は `onOpenRefBook` 経由で専用モーダルを起動すること。
 
+### 57 オフラインPWA保護・学習統計正確性・タブレット操作・トークン一貫性の原則
+- **オフライン時のキャッシュ自己破壊防止**: `index.html` のグローバルアセットエラーハンドラで Service Worker 解除・キャッシュ削除を行う際は、必ず `navigator.onLine !== false` かつ同一オリジン（`location.origin`）のリソース失敗に限定し、外部フォント（Google Fonts 等）のオフライン失敗でPWAキャッシュを破壊しないこと。
+- **バックアップ／復元／初期化のキー整合性とトランザクション**: `SettingsPage` の書き出し対象には `junior_vet_*` だけでなく学習系の `jvet:*` キー（`jvet:school-advice-checks:*`, `jvet:final-challenge-*`, 中断データ等）を含め、プライバシー対象外（`jvet:private:*` 等）と明確に分離すること。復元は `db.transaction('rw', ...)` で既存クリア後に書き込み、Zustand ストアとカスタムイベントを即時同期すること。
+- **自力想起（`directRecall`）と実測学習時間の厳密性**: 不正解またはヒント使用時は絶対に `directRecall = false` とし、`directRecallCount` へ不正解を計上しないこと。`attempts` には実測解答時間・ヒント回数・メタ認知判定を保存し、`getTodayStudyStats` / `getLast14DaysStudyCounts` は通常学習と過去問本番（`finalChallengeResults`）をJST基準で合算すること。
+- **手書きメモの非破壊保持とピンチズーム境界クランプ**: `ScratchPadCanvas` は閉じても筆算が消えないようストローク配列を親で保持し、`ResizeObserver`・単一ポインター排他（簡易パームリジェクション）を備えること。`usePinchToZoom` は拡大ドラッグ時に境界クランプを行い画面外消失を防ぐこと。
+- **ダークモードトークン網羅と WCAG AA コントラスト**: 新トークン群（`--color-*`）も `[data-theme="night"]` で漏れなく上書きし、正誤表示テキストには `--success-text` / `--error-text` を用いてコントラスト比 4.5:1 以上を維持すること。
+
+
 
 
 

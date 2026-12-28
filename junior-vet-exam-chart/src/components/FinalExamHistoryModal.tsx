@@ -66,9 +66,23 @@ export const FinalExamHistoryModal: React.FC<FinalExamHistoryModalProps> = ({ on
     }
   });
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
+
   return (
     <>
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="獣医師チャレンジ 採点カルテ・成績表"
         style={{
           position: 'fixed',
           inset: 0,
@@ -207,7 +221,7 @@ export const FinalExamHistoryModal: React.FC<FinalExamHistoryModalProps> = ({ on
                   {history.map(item => {
                     const sub = getSubjectInfo(item.examId);
                     const isPerfect = item.score === 100;
-                    const yearLabel = item.examId.includes('2023') ? '2023年度' : '2024年度';
+                    const yearLabel = formatExamIdLabel(item.examId);
 
                     return (
                       <div

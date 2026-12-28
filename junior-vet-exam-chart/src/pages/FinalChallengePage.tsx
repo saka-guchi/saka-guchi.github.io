@@ -34,7 +34,7 @@ import { awardSessionPoints } from '../utils/points-manager';
 import { SubmitConfirmModal } from '../components/final-challenge/SubmitConfirmModal';
 import { ExamReviewPage } from '../components/final-challenge/ExamReviewPage';
 import { ExamProblemViewer } from '../components/final-challenge/ExamProblemViewer';
-import { ScratchPadCanvas } from '../components/ScratchPadCanvas';
+import { ScratchPadCanvas, type Stroke } from '../components/ScratchPadCanvas';
 import {
   ENABLE_TEXT_VIEW,
   resolveExamViewMode,
@@ -160,7 +160,9 @@ export const FinalChallengePage: React.FC = () => {
   const [showCertModal, setShowCertModal] = useState(false);
   const [hasMasterBadge, setHasMasterBadge] = useState(!!initialFinalized?.hasMasterBadge);
   const [showHistoryModal, setShowHistoryModal] = useState(false);
+  // 手書き計算メモの開閉状態とストローク保持（閉じて再オープンしても筆算が消えない）
   const [isScratchPadOpen, setIsScratchPadOpen] = useState(false);
+  const savedScratchStrokesRef = useRef<Stroke[]>([]);
   const [lastExamResult, setLastExamResult] = useState<{
     score: number;
     passed: boolean;
@@ -548,11 +550,12 @@ export const FinalChallengePage: React.FC = () => {
           <span className={styles.modeBadge}>{APP_TERMS.VET_CHALLENGE_WITH_ICON}</span>
 
           {/* 受験中の年度・教科タイトル表示 */}
-          <div
+          <h1
             style={{
               display: 'flex',
               alignItems: 'center',
               gap: '6px',
+              margin: 0,
               fontSize: '14px',
               fontWeight: 800,
               color: 'var(--text-main)',
@@ -563,7 +566,7 @@ export const FinalChallengePage: React.FC = () => {
             <span style={{ color: 'var(--primary)', fontWeight: 800 }}>
               {currentSubjectData.icon} {currentSubjectData.subjectLabel}
             </span>
-          </div>
+          </h1>
         </div>
 
         {/* 制限時間タイマー & 最高スコア */}
@@ -845,7 +848,7 @@ export const FinalChallengePage: React.FC = () => {
                             id={`numeric-input-${slot.id}`}
                             name={`numeric_${slot.id}`}
                             type="text"
-                            inputMode="decimal"
+                            inputMode="text"
                             placeholder="数値・分数を入力（例: 12、5/6）"
                             className={styles.textInput}
                             value={currentAns}
@@ -977,7 +980,7 @@ export const FinalChallengePage: React.FC = () => {
         </section>
       </main>
 
-      {/* 画面端の手書きメモ・筆算パネル（解答用紙や提出ボタンと干渉しない左下配置） */}
+      {/* 画面端の手書きメモ・筆算パネル（閉じてもストローク配列を親で保持し再オープン時に復元） */}
       <div
         className={styles.scratchFloatingContainer}
         data-testid="challenge-scratch-floating-container"
@@ -988,6 +991,10 @@ export const FinalChallengePage: React.FC = () => {
               initialHeight={240}
               showCloseButton={true}
               onClose={() => setIsScratchPadOpen(false)}
+              initialStrokes={savedScratchStrokesRef.current}
+              onStrokesChange={strokes => {
+                savedScratchStrokesRef.current = strokes;
+              }}
             />
           </div>
         ) : (

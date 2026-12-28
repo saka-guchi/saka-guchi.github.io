@@ -112,19 +112,19 @@
 .choiceBtn.correct {
   border-color: var(--success);
   background: var(--success-weak);
-  color: var(--success);
+  color: var(--success-text);
 }
 
 .choiceBtn.wrong {
   border-color: var(--error);
   background: var(--error-weak);
-  color: var(--error);
+  color: var(--error-text);
 }
 
 .correctBadge {
   font-size: var(--font-size-caption);
   font-weight: 700;
-  color: var(--success);
+  color: var(--success-text);
   background: var(--surface);
   border: 1px solid var(--success);
   padding: 2px 8px;
@@ -136,7 +136,7 @@
 .wrongBadge {
   font-size: var(--font-size-caption);
   font-weight: 700;
-  color: var(--error);
+  color: var(--error-text);
   background: var(--surface);
   border: 1px solid var(--error);
   padding: 2px 8px;

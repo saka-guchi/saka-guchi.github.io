@@ -1210,7 +1210,35 @@ export const AnswerAreaView: React.FC<AnswerAreaViewProps> = ({
               </div>
             </div>
           )
-        ) : null}
+        ) : (
+          <div
+            style={{
+              background: 'var(--surface-subtle)',
+              border: '1.5px solid var(--border)',
+              borderRadius: '12px',
+              padding: '12px 14px',
+              fontSize: '13px',
+              lineHeight: '1.6',
+            }}
+            data-testid="self-check-answered-summary"
+          >
+            <div style={{ fontWeight: 700, color: 'var(--primary)', marginBottom: '4px' }}>
+              ✅ 模範解答: {String(question.correctAnswer || '')}
+            </div>
+            {userAnswer && (
+              <div style={{ fontSize: '12px', color: 'var(--text-subtle)' }}>
+                自己判定:{' '}
+                {userAnswer === 'correct'
+                  ? '🙆 正解した'
+                  : userAnswer === 'method_correct_calc_miss'
+                  ? '🧮 解き方は合っていたが計算ミス'
+                  : userAnswer === 'partial'
+                  ? '🔺 途中まで分かった'
+                  : '❌ 解き方が分からなかった／思い出せなかった'}
+              </div>
+            )}
+          </div>
+        )}
       </div>
     );
   }

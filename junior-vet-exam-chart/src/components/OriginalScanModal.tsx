@@ -60,6 +60,19 @@ export const OriginalScanModal: React.FC<OriginalScanModalProps> = ({
     }
   }, [isOpen, initialType, initialPage, year, subject]);
 
+  // Escapeキーで閉じる
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const imageUrl = getExamScanImageUrl(scanType, year, subject, currentPage);
@@ -87,6 +100,9 @@ export const OriginalScanModal: React.FC<OriginalScanModalProps> = ({
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={scanType === 'kaito' ? '模範解答原本' : '問題用紙原本'}
       style={{
         position: 'fixed',
         inset: 0,

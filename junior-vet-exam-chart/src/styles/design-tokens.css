@@ -74,9 +74,23 @@
   --warning-badge-bg: #FFF7ED;
   --warning-badge-border: #FFEDD5;
 
-  /* エラー */
+  /* エラー: コントラスト比 4.5:1 以上保証 */
   --error: #EF4444;
   --error-weak: #FEF2F2;
+  --error-text: #B91C1C;
+
+  /* 互換・エイリアストークン（未定義変数によるフォールバック・ダークモード破綻を防止） */
+  --text-main: var(--text);
+  --text-heading: var(--text);
+  --surface-hover: var(--surface-subtle);
+  --bg-primary: var(--bg);
+  --color-bg: var(--bg);
+  --primary-light: var(--primary-weak);
+  --radius-full: var(--radius-pill);
+  --font-size-micro: var(--font-size-caption);
+  --font-size-subtext: var(--font-size-caption);
+  --font-heading-lg: var(--font-heading);
+  --transition-fast: 150ms ease;
 
   --hint-text: #0284C7;
   --stamp-dot: rgba(37, 99, 235, 0.08);
@@ -207,10 +221,33 @@
 
 /* 夜空自習室モード（徹底的に視認性とコントラストを高めたプレミアムダーク） */
 [data-theme="night"] {
+  --color-action: #38BDF8;
+  --color-action-hover: #7DD3FC;
+  --color-action-weak: #142747;
+  --color-action-border: #0284C7;
+
+  --color-success: #34D399;
+  --color-success-weak: #064E3B;
+  --color-success-border: #059669;
+  --color-success-text: #6EE7B7;
+
+  --color-reward: #FBBF24;
+  --color-reward-bg: #241808;
+  --color-reward-border: #D97706;
+  --color-reward-text: #FEF3C7;
+  --color-reward-title: #FDE68A;
+
+  --color-text: #FFFFFF;
+  --color-text-muted: #CBD5E1;
+  --color-border: #2B3D66;
+  --color-border-subtle: #243354;
+  --color-surface: #17223B;
+
   --bg: #0B1120;
   --bg-gradient: linear-gradient(180deg, #0B1120 0%, #111B30 100%);
   --surface: #17223B;
   --surface-subtle: #1F2D4D;
+  --surface-hover: #243354;
   --surface-card: #17223B;
   --border: #2B3D66;
   --border-subtle: #243354;
@@ -222,6 +259,10 @@
   --text: #FFFFFF;
   --text-subtle: #E2E8F0;
   --text-muted: #A8B5C7;
+
+  --error: #F87171;
+  --error-weak: #450A0A;
+  --error-text: #FCA5A5;
 
   --success: #34D399;
   --success-weak: #064E3B;
@@ -279,15 +320,15 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   touch-action: manipulation;
-  user-select: none;
   transition: background 0.3s ease, color 0.3s ease;
 }
 
-button {
+button, [role="button"] {
   font-family: inherit;
   cursor: pointer;
   border: none;
   background: none;
+  user-select: none;
   transition: transform var(--transition-normal), box-shadow var(--transition-normal), background var(--transition-normal);
 }
 

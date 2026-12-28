@@ -182,11 +182,28 @@ export const PointsNotebookModal: React.FC<PointsNotebookModalProps> = ({ onClos
                       <div>
                         <div className={styles.rankItemTitle}>
                           {rank.title}
-                          <span style={{ fontSize: '11px', color: '#64748b', marginLeft: '6px', fontWeight: 'normal' }}>
+                          <span style={{ fontSize: '12px', color: 'var(--text-subtle)', marginLeft: '6px', fontWeight: 'normal' }}>
                             ({rank.minPoints.toLocaleString()} こ〜)
                           </span>
                         </div>
-                        
+                        {!isLocked ? (
+                          <div
+                            style={{
+                              fontSize: '12px',
+                              color: 'var(--text-subtle)',
+                              marginTop: '4px',
+                              lineHeight: '1.5',
+                            }}
+                            data-testid={`rank-story-${rank.rankLevel}`}
+                          >
+                            <strong style={{ color: 'var(--primary)' }}>📖 {rank.storyChapter}:</strong>{' '}
+                            {rank.storyExcerpt}
+                          </div>
+                        ) : (
+                          <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '2px' }}>
+                            🔒 到達すると「{rank.storyChapter}」のストーリーがひらくよ！
+                          </div>
+                        )}
                       </div>
                     </div>
                     <div className={styles.rankItemRight}>

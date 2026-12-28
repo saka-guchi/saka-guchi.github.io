@@ -251,6 +251,28 @@ export function usePinchToZoom<
       }
     };
 
+    let lastNotifiedZoom = Math.round(transformRef.current.scale * 100);
+
+    // 拡大時の平行移動量をコンテンツ境界内に安全クランプ（画面外消失防止）
+    const clampTranslation = (scale: number, tx: number, ty: number): { x: number; y: number } => {
+      if (scale <= 1.0) return { x: 0, y: 0 };
+      const rect = element.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) {
+        return { x: tx, y: ty };
+      }
+      const baseW = contentNode?.offsetWidth || rect.width;
+      const baseH = contentNode?.offsetHeight || rect.height;
+      const scaledW = baseW * scale;
+      const scaledH = baseH * scale;
+      // 過度なオーバースクロールを防ぎつつ、コンテンツ端まで確実に閲覧できる範囲にクランプ
+      const minX = Math.min(0, rect.width - scaledW);
+      const minY = Math.min(0, rect.height - scaledH);
+      return {
+        x: Math.round(Math.max(minX, Math.min(0, tx))),
+        y: Math.round(Math.max(minY, Math.min(0, ty))),
+      };
+    };
+
     const handleTouchMove = (e: TouchEvent) => {
       if (isPinchingRef.current && e.touches.length === 2) {
         // 2本指ピンチズーム中
@@ -274,15 +296,20 @@ export function usePinchToZoom<
         const currentFocalX = (t1.clientX + t2.clientX) / 2 - rect.left;
         const currentFocalY = (t1.clientY + t2.clientY) / 2 - rect.top;
 
-        // 指の位置を中心に維持するためのオフセット計算（Focal Point 不動点数式）
-        const newTx = Math.round(currentFocalX - targetScale * contentX);
-        const newTy = Math.round(currentFocalY - targetScale * contentY);
+        // 指の位置を中心に維持するためのオフセット計算（Focal Point 不動点数式）＋境界クランプ
+        const rawTx = Math.round(currentFocalX - targetScale * contentX);
+        const rawTy = Math.round(currentFocalY - targetScale * contentY);
+        const clamped = clampTranslation(targetScale, rawTx, rawTy);
 
-        transformRef.current = { scale: targetScale, x: newTx, y: newTy };
-        applyTransformToContent(targetScale, newTx, newTy, true);
+        transformRef.current = { scale: targetScale, x: clamped.x, y: clamped.y };
+        applyTransformToContent(targetScale, clamped.x, clamped.y, true);
 
-        // 外部へのズーム倍率通知
-        onZoomChangeRef.current(Math.round(targetScale * 100));
+        // 整数倍率が変わったときのみ親へ通知（無駄な同一値再レンダリングを抑止）
+        const roundedZoom = Math.round(targetScale * 100);
+        if (roundedZoom !== lastNotifiedZoom) {
+          lastNotifiedZoom = roundedZoom;
+          onZoomChangeRef.current(roundedZoom);
+        }
       } else if (isPanningRef.current && e.touches.length === 1 && transformRef.current.scale > 1.0) {
         // 拡大中の1本指ドラッグ中
         if (e.cancelable) {
@@ -293,12 +320,15 @@ export function usePinchToZoom<
         const dx = t.clientX - panStartRef.current.startX;
         const dy = t.clientY - panStartRef.current.startY;
 
-        const newTx = Math.round(panStartRef.current.tx + dx);
-        const newTy = Math.round(panStartRef.current.ty + dy);
         const currentScale = transformRef.current.scale;
+        const clamped = clampTranslation(
+          currentScale,
+          panStartRef.current.tx + dx,
+          panStartRef.current.ty + dy
+        );
 
-        transformRef.current = { scale: currentScale, x: newTx, y: newTy };
-        applyTransformToContent(currentScale, newTx, newTy, true);
+        transformRef.current = { scale: currentScale, x: clamped.x, y: clamped.y };
+        applyTransformToContent(currentScale, clamped.x, clamped.y, true);
       }
     };
 

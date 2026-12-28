@@ -103,11 +103,11 @@ export function getNextGoalHint(stage: string): string {
   switch (stage) {
     case 'M0':
     case 'M1':
-      return '選択肢なしでパッと思い出せるとLv.2へ！';
+      return '症例特訓の問題に正解するとLv.2へ！';
     case 'M2':
-      return '「なぜそうなるか」理由問題に正解でLv.3へ！';
+      return '症例特訓でさらに正解してLv.3へ！';
     case 'M3':
-      return '場面が変わった応用問題に正解でLv.4マスター！';
+      return 'あと1回、症例特訓に正解で⭐Lv.4マスター！';
     case 'M4':
     case 'M5':
     case 'M6':

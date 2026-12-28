@@ -17,7 +17,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 12px 20px;
-  background: white;
+  background: var(--surface, #ffffff);
   border-bottom: 1px solid var(--border-subtle, #E2E8F0);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   position: sticky;
@@ -34,7 +34,7 @@
   height: 40px;
   border-radius: 10px;
   border: 1px solid var(--border-subtle, #CBD5E1);
-  background: white;
+  background: var(--surface, #ffffff);
   color: var(--text-main, #1E293B);
   font-size: 18px;
   font-weight: 700;
@@ -44,7 +44,7 @@
 }
 
 .backButton:hover {
-  background: #F1F5F9;
+  background: var(--surface-subtle, #F1F5F9);
 }
 
 .headerTitleGroup {

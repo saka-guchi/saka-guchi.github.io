@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import styles from './ImageMaskStudyModal.module.css';
 import { PauseConfirmModal } from './PauseConfirmModal';
 import {
@@ -249,8 +249,29 @@ export const ImageMaskStudyModal: React.FC<Props> = ({ bookId, onClose, onUpdate
       ? Math.round(((currentIndex + (isFinished ? 1 : 0)) / sessionCards.length) * 100)
       : 0;
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !isPaused) {
+        e.preventDefault();
+        if (isFinished) {
+          onClose();
+        } else {
+          setIsPaused(true);
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isPaused, isFinished, onClose]);
+
   return (
-    <div className={styles.overlay} data-testid="image-mask-study-modal">
+    <div
+      className={styles.overlay}
+      role="dialog"
+      aria-modal="true"
+      aria-label={bookInfo.shortTitle}
+      data-testid="image-mask-study-modal"
+    >
       <div className={styles.modal}>
         {/* フル画面ヘッダー（左上統一戻る導線） */}
         <header className={styles.header}>

@@ -11,7 +11,12 @@ import { ParentDashboardModal } from '../components/ParentDashboardModal';
 import { getMemoryRetention } from '../utils/memory-retention';
 import { getRetentionStatusMeta } from '../domain/forgetting-curve';
 import { getDueReviewCount } from '../utils/question-stats-store';
-import { calculateExamChartCompletion, calculateStreakDays } from '../utils/progress-analytics';
+import {
+  calculateExamChartCompletion,
+  calculateStreakDays,
+  getStudyActivitySummary,
+  type StudyActivitySummary,
+} from '../utils/progress-analytics';
 import { sound } from '../utils/sound-effects';
 import { fireConfetti } from '../utils/confetti';
 import { getDaysUntilExam } from '../utils/countdown-helper';
@@ -53,6 +58,12 @@ export const HomePage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const { settings, currentSessionQuestions, startDailySession, startSkillFocusSession, startSingleQuestionSession } = useAppStore();
   const daysUntilExam = getDaysUntilExam(settings.targetExamDate);
+  const targetExamDateShort = useMemo(() => {
+    const raw = settings.targetExamDate || '2027-02-01';
+    const [y, m, d] = raw.split('-').map(Number);
+    if (!y || !m || !d) return '2027/2/1';
+    return `${y}/${m}/${d}`;
+  }, [settings.targetExamDate]);
   const [showStampModal, setShowStampModal] = useState(false);
   // カルテ全快スタンプの教科フィルター
   const [chartStampSubject, setChartStampSubject] = useState<'all' | 'rika' | 'sansu' | 'shakai' | 'kokugo'>('all');
@@ -68,11 +79,11 @@ export const HomePage: React.FC = () => {
   const [selectedExamYear, setSelectedExamYear] = useState<ExamYear>(2026);
   const [showAllExamYears, setShowAllExamYears] = useState(false);
   const [quoteCategoryFilter, setQuoteCategoryFilter] = useState<QuoteCategory | 'all'>('all');
-  const [currentQuote, setCurrentQuote] = useState<InspirationalQuote>(() => getRandomQuote());
+  const [currentQuote, setCurrentQuote] = useState<InspirationalQuote>(() => getDailyQuote());
 
-  // 志望校アドバイス用ステート
+  // 志望校アドバイス用ステート（JST決定論的日替わりで初期化）
   const [adviceSchoolFilter, setAdviceSchoolFilter] = useState<SchoolId | 'all'>('all');
-  const [currentAdvice, setCurrentAdvice] = useState<HighlightAdviceItem>(() => getRandomAdvice());
+  const [currentAdvice, setCurrentAdvice] = useState<HighlightAdviceItem>(() => getDailyPickupAdvice());
   const [adviceStats, setAdviceStats] = useState<{ chiyodaChecked: number; chiyodaTotal: number; meguroChecked: number; meguroTotal: number }>(() => {
     const c = getSchoolCompletionStats('chiyoda');
     const m = getSchoolCompletionStats('meguro');
@@ -127,6 +138,22 @@ export const HomePage: React.FC = () => {
     showAllAnimalsModal
   );
   useBodyScrollLock(isAnyInlineModalOpen);
+
+  // インラインモーダル4種のEscapeキー閉鎖対応
+  useEffect(() => {
+    if (!isAnyInlineModalOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setShowStampModal(false);
+        setShowCompletionHelpModal(false);
+        setShowLevelHelpModal(false);
+        setShowAllAnimalsModal(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isAnyInlineModalOpen]);
   const [flashCardSkillId, setFlashCardSkillId] = useState<string | null>(null);
   const [isFlashCardModalOpen, setIsFlashCardModalOpen] = useState(false);
   const [activePatientSkillId, setActivePatientSkillId] = useState<string | null>(null);
@@ -204,6 +231,10 @@ export const HomePage: React.FC = () => {
     }
     return 0;
   });
+  const [studyActivity, setStudyActivity] = useState<StudyActivitySummary>({
+    totalStudyDays: 0,
+    bestStreak: 0,
+  });
 
   useEffect(() => {
     let isMounted = true;
@@ -241,9 +272,12 @@ export const HomePage: React.FC = () => {
     };
     window.addEventListener('junior-vet-points-updated', handlePointsUpdate);
 
-    // 初期マウント時のストリーク計算
+    // 初期マウント時のストリーク・通算学習日数計算
     calculateStreakDays().then(val => {
       if (isMounted) setStudyStreak(val);
+    });
+    getStudyActivitySummary().then(summary => {
+      if (isMounted) setStudyActivity(summary);
     });
 
     return () => {
@@ -464,17 +498,31 @@ export const HomePage: React.FC = () => {
             {/* 受験カウントダウン */}
             <div
               className={styles.countdownBadge}
-              title={`2027年2月1日の受験本番まであと${daysUntilExam}日！一歩ずつマスターしていこう🐾`}
+              title={`${targetExamDateShort}の受験本番まであと${daysUntilExam}日！一歩ずつマスターしていこう🐾`}
               data-testid="exam-countdown-badge"
             >
               <span>🎯</span>
-              <span>2027/2/1 本番まで あと <strong className={styles.countdownNumber}>{daysUntilExam}</strong> 日！</span>
+              <span>{targetExamDateShort} 本番まで あと <strong className={styles.countdownNumber}>{daysUntilExam}</strong> 日！</span>
             </div>
 
-            {/* 連続学習ストリーク（ゲーミフィケーション） */}
-            <div className={styles.streakBadge} title="連続学習日数" data-testid="streak-badge">
+            {/* 連続学習ストリーク（途切れても通算・最長記録を併記して離脱を防止） */}
+            <div
+              className={styles.streakBadge}
+              title={
+                studyActivity.totalStudyDays > 0
+                  ? `連続学習: ${studyStreak}日 / 通算: ${studyActivity.totalStudyDays}日 / 最長記録: ${Math.max(studyStreak, studyActivity.bestStreak)}日`
+                  : '連続学習日数'
+              }
+              data-testid="streak-badge"
+            >
               <span>{studyStreak > 0 ? '🔥' : '🌱'}</span>
-              <span>{studyStreak > 0 ? `${studyStreak}日れんぞく！` : '今日からスタート！'}</span>
+              <span>
+                {studyStreak > 0
+                  ? `${studyStreak}日れんぞく！`
+                  : studyActivity.totalStudyDays > 0
+                  ? `通算${studyActivity.totalStudyDays}日！今日から再開`
+                  : '今日からスタート！'}
+              </span>
             </div>
 
 
@@ -566,6 +614,7 @@ export const HomePage: React.FC = () => {
                   tabIndex={0}
                   onKeyDown={e => {
                     if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
                       handleNextQuote();
                     }
                   }}
@@ -1180,6 +1229,14 @@ export const HomePage: React.FC = () => {
                           title={`患者: ${patientName}`}
                           role="button"
                           tabIndex={0}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              sound.playPop();
+                              setActivePatientSkillId(prev => prev === skill.id ? null : skill.id);
+                            }
+                          }}
                         >
                           <span className={styles.patientIcon}>{patientIcon}</span>
                           <div className={`${styles.patientTooltip} ${activePatientSkillId === skill.id ? styles.patientTooltipVisible : ''}`}>
@@ -1203,6 +1260,13 @@ export const HomePage: React.FC = () => {
                           data-testid={`level-badge-${skill.id}`}
                           role="button"
                           tabIndex={0}
+                          onKeyDown={e => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              sound.playPop();
+                              setShowLevelHelpModal(true);
+                            }
+                          }}
                         >
                           {info.shortLabel}
                         </span>
@@ -1281,6 +1345,14 @@ export const HomePage: React.FC = () => {
                           title={`患者: ${patientName}（全快！）`}
                           role="button"
                           tabIndex={0}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              sound.playPop();
+                              setActivePatientSkillId(prev => prev === skill.id ? null : skill.id);
+                            }
+                          }}
                         >
                           <span className={styles.patientIcon}>{patientIcon}</span>
                           <div className={`${styles.patientTooltip} ${activePatientSkillId === skill.id ? styles.patientTooltipVisible : ''}`}>
@@ -1304,6 +1376,13 @@ export const HomePage: React.FC = () => {
                           data-testid={`level-badge-${skill.id}`}
                           role="button"
                           tabIndex={0}
+                          onKeyDown={e => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              sound.playPop();
+                              setShowLevelHelpModal(true);
+                            }
+                          }}
                         >
                           {info.shortLabel}
                         </span>
@@ -1525,7 +1604,13 @@ export const HomePage: React.FC = () => {
 
       {/* 動物カルテモーダル */}
       {showStampModal && (
-        <div className={styles.modalOverlay} onClick={() => setShowStampModal(false)}>
+        <div
+          className={styles.modalOverlay}
+          role="dialog"
+          aria-modal="true"
+          aria-label="元気にした動物たちのカルテ"
+          onClick={() => setShowStampModal(false)}
+        >
           <div className={styles.modalContent} onClick={e => e.stopPropagation()}>
             <div className={styles.modalHeader}>
               <div className={styles.modalHeaderTitleWrap}>
@@ -1729,7 +1814,14 @@ export const HomePage: React.FC = () => {
 
       {/* 合格カルテ完成度 100%達成ガイドモーダル */}
       {showCompletionHelpModal && (
-        <div className={styles.modalOverlay} onClick={() => setShowCompletionHelpModal(false)} data-testid="completion-help-modal">
+        <div
+          className={styles.modalOverlay}
+          role="dialog"
+          aria-modal="true"
+          aria-label="合格カルテ完成度ガイド"
+          onClick={() => setShowCompletionHelpModal(false)}
+          data-testid="completion-help-modal"
+        >
           <div className={styles.modalContent} onClick={e => e.stopPropagation()} style={{ maxWidth: '640px' }}>
             <div className={styles.modalHeader}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -1883,7 +1975,13 @@ export const HomePage: React.FC = () => {
 
       {/* Lvってなに？（用語・レベル解説モーダル） */}
       {showLevelHelpModal && (
-        <div className={styles.modalOverlay} onClick={() => setShowLevelHelpModal(false)}>
+        <div
+          className={styles.modalOverlay}
+          role="dialog"
+          aria-modal="true"
+          aria-label="カルテレベルの説明"
+          onClick={() => setShowLevelHelpModal(false)}
+        >
           <div className={styles.modalContent} onClick={e => e.stopPropagation()}>
             <div className={styles.modalHeader}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -1973,6 +2071,9 @@ export const HomePage: React.FC = () => {
       {showAllAnimalsModal && (
         <div
           className={styles.modalOverlay}
+          role="dialog"
+          aria-modal="true"
+          aria-label="動物たちからの感謝メッセージ"
           onClick={() => setShowAllAnimalsModal(false)}
           data-testid="all-animals-modal"
         >

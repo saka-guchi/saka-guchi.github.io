@@ -59,10 +59,19 @@ export function toggleMultiChoiceSymbol(
  */
 function stripCommonUnits(normalized: string): string {
   return normalized
+    .replace(/\s+/g, '')
     .replace(/^毎[秒分時]/, '')
-    .replace(/(cm²|cm2|cm³|cm3|cm|mm|km|m|kg|mg|g|ml|l|円|人|個|本|回|回目|日間|日|週間後|秒後|秒|分後|分|時間|度|°|種類|通り|か所|番目|%|％)$/i, '')
+    .replace(
+      /(cm\/秒|m\/秒|km\/時|cm²|cm2|cm³|cm3|cm|mm|km|m|kg|mg|g|ml|l|円|人|個|本|回転|回目|回|日目|日間|日|週間後|秒後|秒|分後|分|時間|度|°|種類|通り|か所|番目|試合|問|点|枚|歳|才|倍|組|匹|頭|羽|株|粒|つ|%|％)$/i,
+      ''
+    )
     .replace(/,/g, '')
     .trim();
+}
+
+function areNumericallyEqual(a: string, b: string): boolean {
+  if (!/^-?\d+(\.\d+)?$/.test(a) || !/^-?\d+(\.\d+)?$/.test(b)) return false;
+  return Number(a) === Number(b);
 }
 
 /**
@@ -98,21 +107,23 @@ export function evaluateSlotAnswer(
     });
   }
 
-  // 2. 通常の一致判定（全角半角・大文字小文字を正規化）
+  // 2. 通常の一致判定（全角半角・大文字小文字・内部スペースを正規化）
   const normUser = normalizeAnswerText(userTrimmed);
+  const compactUser = normUser.replace(/\s+/g, '');
   for (const cand of candidates) {
-    if (normUser === normalizeAnswerText(cand)) {
+    const normCand = normalizeAnswerText(cand);
+    if (normUser === normCand || compactUser === normCand.replace(/\s+/g, '')) {
       return true;
     }
   }
 
-  // 3. 数値問題（単位の省略や全角数字・カンマ区切りを許容）
+  // 3. 数値問題（単位の省略・全角数字・カンマ区切り・小数同値 12.0===12 を許容）
   if (slot.answerType === 'numeric') {
     const userBare = stripCommonUnits(normUser);
     if (userBare.length > 0) {
       for (const cand of candidates) {
         const candBare = stripCommonUnits(normalizeAnswerText(cand));
-        if (candBare.length > 0 && userBare === candBare) {
+        if (candBare.length > 0 && (userBare === candBare || areNumericallyEqual(userBare, candBare))) {
           return true;
         }
       }

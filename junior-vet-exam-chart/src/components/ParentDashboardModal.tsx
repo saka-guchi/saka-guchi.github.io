@@ -4,7 +4,7 @@ import { db } from '../db';
 import { ALL_PROGRESS_SKILLS } from '../data/all-skills';
 import { THEME_ENHANCEMENTS } from '../data/vet-curriculum-enhancement';
 import { getMemoryRetention } from '../utils/memory-retention';
-import { getTodayStudyStats, type TodayStudyStats } from '../utils/progress-analytics';
+import { getTodayStudyStats, getLast14DaysStudyCounts, type TodayStudyStats } from '../utils/progress-analytics';
 import { getPointsSummary, type PointsSummary } from '../utils/points-manager';
 import { REFERENCE_BOOKS, type ReferenceBookInfo } from '../data/extra-history-80';
 import { getRefBookProgress, type RefBookProgress } from '../utils/reference-book-store';
@@ -409,28 +409,8 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
       setQuestionStatsList(stats);
     }).catch(() => {});
 
-    // 3. 直近14日間の日別学習問題数
-    db.dailySessions.toArray().then(sessions => {
-      const now = new Date();
-      const last14Days: DailyCount[] = [];
-
-      for (let i = 13; i >= 0; i--) {
-        const d = new Date(now.getTime() - i * 24 * 60 * 60 * 1000);
-        const yyyy = d.getFullYear();
-        const mm = String(d.getMonth() + 1).padStart(2, '0');
-        const dd = String(d.getDate()).padStart(2, '0');
-        const fullDate = `${yyyy}-${mm}-${dd}`;
-        const dateStr = `${d.getMonth() + 1}/${d.getDate()}`;
-
-        // その日のセッションから問題数を算出
-        const s = sessions.find(session => session.date === fullDate);
-        const count = s ? (s.questionIds?.length || 0) : 0;
-
-        last14Days.push({ dateStr, fullDate, count });
-      }
-
-      setDailyCounts(last14Days);
-    });
+    // 3. 直近14日間の日別学習問題数（JST基準・通常学習＋過去問本番合算）
+    getLast14DaysStudyCounts().then(setDailyCounts).catch(() => {});
 
     // 4. 今日の学習データ集計
     getTodayStudyStats().then(setTodayStats);
@@ -463,10 +443,14 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
   const shakaiSkills = ALL_PROGRESS_SKILLS.filter(s => s.subject === 'shakai');
   const kokugoSkills = ALL_PROGRESS_SKILLS.filter(s => s.subject === 'kokugo');
 
-  const rikaMastered = rikaSkills.filter(s => s.isMastered).length;
-  const sansuMastered = sansuSkills.filter(s => s.isMastered).length;
-  const shakaiMastered = shakaiSkills.filter(s => s.isMastered).length;
-  const kokugoMastered = kokugoSkills.filter(s => s.isMastered).length;
+  const isSkillMasteredDynamic = (s: { id: string; stage: any }) => {
+    const stage = getSkillStage(s.id, s.stage);
+    return stage === 'M4' || stage === 'M5' || stage === 'M6';
+  };
+  const rikaMastered = rikaSkills.filter(isSkillMasteredDynamic).length;
+  const sansuMastered = sansuSkills.filter(isSkillMasteredDynamic).length;
+  const shakaiMastered = shakaiSkills.filter(isSkillMasteredDynamic).length;
+  const kokugoMastered = kokugoSkills.filter(isSkillMasteredDynamic).length;
 
   // 弱点テーマTOP3（記憶定着メーターが低い順）
   const weakestSkills = [...ALL_PROGRESS_SKILLS]
@@ -523,12 +507,26 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
   };
 
   // 最大解答数（棒グラフのスケール用）
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
+
   const maxDailyCount = Math.max(15, ...dailyCounts.map(d => d.count));
 
   return (
     <>
       <div
         className={styles.screenOnlyModal}
+        role="dialog"
+        aria-modal="true"
+        aria-label="指導医ログ（保護者カルテ）"
         style={{
           position: 'fixed',
           inset: 0,
@@ -565,7 +563,7 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            background: 'linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%)',
+            background: 'var(--surface-subtle)',
             flexShrink: 0,
             gap: '12px',
           }}
@@ -1307,8 +1305,8 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
                         >
                           <div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                              <span style={{ fontSize: '11px', fontWeight: 'bold', padding: '1px 6px', borderRadius: '4px', background: '#e0f2fe', color: '#0369a1' }}>
-                                {skill.subject === 'rika' ? '🧪 理科' : skill.subject === 'sansu' ? '📐 算数' : '🗾 社会'}
+                              <span style={{ fontSize: '12px', fontWeight: 'bold', padding: '1px 6px', borderRadius: '4px', background: '#e0f2fe', color: '#0369a1' }}>
+                                {skill.subject === 'rika' ? '🧪 理科' : skill.subject === 'sansu' ? '📐 算数' : skill.subject === 'kokugo' ? '📖 国語' : '🗾 社会'}
                               </span>
                               <strong style={{ fontSize: '13px' }}>{skill.title}</strong>
                             </div>
@@ -2061,23 +2059,101 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
                           ロック解除 ❯
                         </button>
                         <button
+                          type="button"
                           onClick={() => {
                             sound.playPop();
-                            setShowResetConfirm(true);
+                            setShowResetConfirm(prev => !prev);
+                            setResetAgreed(false);
                           }}
                           style={{
                             background: 'none',
                             border: 'none',
-                            color: '#94a3b8',
-                            fontSize: '11px',
+                            color: 'var(--text-subtle)',
+                            fontSize: '12px',
                             cursor: 'pointer',
                             textDecoration: 'underline',
                             marginTop: '8px',
                           }}
                           data-testid="parent-pin-forgot-btn"
                         >
-                          PINを忘れた場合（データをリセットして解除）
+                          PINを忘れた場合（見守りデータをリセットして解除）
                         </button>
+                        {showResetConfirm && (
+                          <div
+                            style={{
+                              marginTop: '12px',
+                              padding: '12px 14px',
+                              background: '#fef2f2',
+                              border: '1.5px solid #fecaca',
+                              borderRadius: '10px',
+                              textAlign: 'left',
+                              maxWidth: '340px',
+                              width: '100%',
+                            }}
+                            data-testid="parent-pin-reset-confirm"
+                          >
+                            <div style={{ fontSize: '12px', fontWeight: 800, color: '#991b1b', marginBottom: '6px' }}>
+                              ⚠️ PINのリセット確認
+                            </div>
+                            <p style={{ fontSize: '12px', color: '#7f1d1d', margin: '0 0 8px 0', lineHeight: 1.5 }}>
+                              PINをリセットすると、保護者向けの見守り共有データも初期化されます（お子さんの学習記録・ひみつの記録は消えません）。
+                            </p>
+                            <label
+                              htmlFor="parent-pin-reset-agree"
+                              style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#7f1d1d', marginBottom: '10px', cursor: 'pointer' }}
+                            >
+                              <input
+                                id="parent-pin-reset-agree"
+                                name="parentPinResetAgree"
+                                type="checkbox"
+                                checked={resetAgreed}
+                                onChange={(e) => setResetAgreed(e.target.checked)}
+                                data-testid="parent-pin-reset-checkbox"
+                              />
+                              <span>上記を理解してPINをリセットします</span>
+                            </label>
+                            <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  sound.playPop();
+                                  setShowResetConfirm(false);
+                                  setResetAgreed(false);
+                                }}
+                                style={{
+                                  padding: '6px 12px',
+                                  borderRadius: '6px',
+                                  border: '1px solid #cbd5e1',
+                                  background: '#ffffff',
+                                  color: '#334155',
+                                  fontSize: '12px',
+                                  fontWeight: 700,
+                                  cursor: 'pointer',
+                                }}
+                              >
+                                キャンセル
+                              </button>
+                              <button
+                                type="button"
+                                disabled={!resetAgreed}
+                                onClick={handleExecuteResetPin}
+                                style={{
+                                  padding: '6px 12px',
+                                  borderRadius: '6px',
+                                  border: 'none',
+                                  background: resetAgreed ? '#dc2626' : '#fca5a5',
+                                  color: '#ffffff',
+                                  fontSize: '12px',
+                                  fontWeight: 700,
+                                  cursor: resetAgreed ? 'pointer' : 'not-allowed',
+                                }}
+                                data-testid="parent-pin-reset-execute-btn"
+                              >
+                                リセットを実行
+                              </button>
+                            </div>
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>
@@ -2121,6 +2197,27 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
                           <p style={{ margin: '0 0 8px 0', fontSize: '13px', color: '#7f1d1d', lineHeight: 1.5, fontWeight: 600 }}>
                             「あらし」のサインが複数日連続している、または限界に近いSOSサインが届いています。勉強はいったん脇に置き、お子さんの睡眠・休養と安心を最優先にしてください。
                           </p>
+                          {guidance.expertConsultationSignals && guidance.expertConsultationSignals.length > 0 && (
+                            <div
+                              style={{
+                                marginTop: '8px',
+                                padding: '8px 10px',
+                                background: 'rgba(255, 255, 255, 0.75)',
+                                borderRadius: '8px',
+                                border: '1px solid #fecaca',
+                              }}
+                              data-testid="expert-consultation-signals"
+                            >
+                              <div style={{ fontSize: '12px', fontWeight: 800, color: '#991b1b', marginBottom: '4px' }}>
+                                🏥 専門家・学校への相談を検討する目安:
+                              </div>
+                              <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '12px', color: '#7f1d1d', lineHeight: 1.5 }}>
+                                {guidance.expertConsultationSignals.map((sig, idx) => (
+                                  <li key={idx}>{sig}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
                         </div>
                         <button
                           onClick={handleAcknowledgeSignal}
@@ -2380,48 +2477,91 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
                         {isPinConfigured ? 'PINを変更する' : 'PINを設定する'}
                       </button>
                     ) : (
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <input
-                          type="password"
-                          maxLength={4}
-                          placeholder="4桁の数字"
-                          value={newPinInput}
-                          onChange={(e) => setNewPinInput(e.target.value)}
-                          style={{
-                            padding: '4px 8px',
-                            fontSize: '12px',
-                            width: '90px',
-                            borderRadius: '4px',
-                            border: '1px solid #94a3b8',
-                          }}
-                        />
-                        <button
-                          onClick={handleSetNewPin}
-                          style={{
-                            background: '#047857',
-                            color: '#ffffff',
-                            border: 'none',
-                            borderRadius: '4px',
-                            padding: '4px 8px',
-                            fontSize: '11px',
-                            fontWeight: 700,
-                            cursor: 'pointer',
-                          }}
-                        >
-                          保存
-                        </button>
-                        <button
-                          onClick={() => setShowPinSetup(false)}
-                          style={{
-                            background: 'none',
-                            border: 'none',
-                            fontSize: '11px',
-                            cursor: 'pointer',
-                            color: '#64748b',
-                          }}
-                        >
-                          キャンセル
-                        </button>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'flex-end' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                          <input
+                            id="parent-pin-change-new"
+                            name="parentPinChangeNew"
+                            type="password"
+                            inputMode="numeric"
+                            maxLength={4}
+                            placeholder="新PIN (4桁)"
+                            value={newPinInput}
+                            onChange={(e) => {
+                              setNewPinInput(e.target.value);
+                              setPinError('');
+                            }}
+                            style={{
+                              padding: '4px 8px',
+                              fontSize: '12px',
+                              width: '96px',
+                              borderRadius: '4px',
+                              border: '1px solid #94a3b8',
+                            }}
+                            data-testid="parent-pin-change-new-input"
+                          />
+                          <input
+                            id="parent-pin-change-confirm"
+                            name="parentPinChangeConfirm"
+                            type="password"
+                            inputMode="numeric"
+                            maxLength={4}
+                            placeholder="確認用 (4桁)"
+                            value={confirmPinInput}
+                            onChange={(e) => {
+                              setConfirmPinInput(e.target.value);
+                              setPinError('');
+                            }}
+                            style={{
+                              padding: '4px 8px',
+                              fontSize: '12px',
+                              width: '96px',
+                              borderRadius: '4px',
+                              border: '1px solid #94a3b8',
+                            }}
+                            data-testid="parent-pin-change-confirm-input"
+                          />
+                          <button
+                            type="button"
+                            onClick={handleSetNewPin}
+                            style={{
+                              background: '#047857',
+                              color: '#ffffff',
+                              border: 'none',
+                              borderRadius: '4px',
+                              padding: '5px 10px',
+                              fontSize: '12px',
+                              fontWeight: 700,
+                              cursor: 'pointer',
+                            }}
+                            data-testid="parent-pin-change-save-btn"
+                          >
+                            保存
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setShowPinSetup(false);
+                              setNewPinInput('');
+                              setConfirmPinInput('');
+                              setPinError('');
+                            }}
+                            style={{
+                              background: 'none',
+                              border: 'none',
+                              fontSize: '12px',
+                              cursor: 'pointer',
+                              color: '#64748b',
+                            }}
+                          >
+                            キャンセル
+                          </button>
+                        </div>
+                        {pinError && (
+                          <div style={{ fontSize: '12px', color: '#dc2626', fontWeight: 700 }} role="alert">
+                            {pinError}
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>
@@ -2520,18 +2660,30 @@ export const ParentDashboardModal: React.FC<ParentDashboardModalProps> = ({
                           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                             <span
                               style={{
-                                fontSize: '11px',
+                                fontSize: '12px',
                                 fontWeight: 800,
                                 padding: '2px 8px',
                                 borderRadius: '6px',
                                 background:
-                                  item.subject === 'rika' ? '#ecfdf5' : item.subject === 'sansu' ? '#eff6ff' : '#fff7ed',
+                                  item.subject === 'rika'
+                                    ? '#ecfdf5'
+                                    : item.subject === 'sansu'
+                                    ? '#eff6ff'
+                                    : item.subject === 'kokugo'
+                                    ? '#fff1f2'
+                                    : '#fff7ed',
                                 color:
-                                  item.subject === 'rika' ? '#065f46' : item.subject === 'sansu' ? '#1e40af' : '#9a3412',
+                                  item.subject === 'rika'
+                                    ? '#065f46'
+                                    : item.subject === 'sansu'
+                                    ? '#1e40af'
+                                    : item.subject === 'kokugo'
+                                    ? '#9f1239'
+                                    : '#9a3412',
                                 border: '1px solid var(--border)',
                               }}
                             >
-                              {item.subject === 'rika' ? '🧪 理科' : item.subject === 'sansu' ? '📐 算数' : '🗾 社会'}
+                              {item.subject === 'rika' ? '🧪 理科' : item.subject === 'sansu' ? '📐 算数' : item.subject === 'kokugo' ? '📖 国語' : '🗾 社会'}
                             </span>
                             <span style={{ fontSize: '13px', fontWeight: 800, color: 'var(--text)' }}>
                               {item.skillTitle || item.category || '学習問題'}

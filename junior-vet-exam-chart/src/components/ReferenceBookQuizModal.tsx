@@ -1,6 +1,6 @@
 import { PauseConfirmModal } from './PauseConfirmModal';
 import { recordDailyStudyCompleted } from '../utils/progress-analytics';
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import styles from './ReferenceBookQuizModal.module.css';
 import { REFERENCE_BOOKS, HISTORY_80_FIGURES, HistoryFigureData } from '../data/extra-history-80';
 import { getRefBookProgress, saveRefBookAnswer, recordRefBookSessionClear } from '../utils/reference-book-store';
@@ -136,8 +136,25 @@ export const ReferenceBookQuizModal: React.FC<Props> = ({ bookId, onClose, onUpd
 
   const progressPercent = Math.round(((currentIndex + (isAnswered ? 1 : 0)) / sessionQuestions.length) * 100);
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !isPaused) {
+        e.preventDefault();
+        setIsPaused(true);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isPaused]);
+
   return (
-    <div className={styles.overlay} onClick={() => setIsPaused(true)}>
+    <div
+      className={styles.overlay}
+      onClick={() => setIsPaused(true)}
+      role="dialog"
+      aria-modal="true"
+      aria-label={bookInfo.shortTitle}
+    >
       <div className={styles.modal} onClick={e => e.stopPropagation()}>
         {/* フル画面ヘッダー（左上統一戻るボタン完備・右側重複✕ボタン削除） */}
         <div className={styles.header}>
