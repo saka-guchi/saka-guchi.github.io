@@ -39,6 +39,9 @@ const ReferenceBookQuizModal = lazy(() =>
 const ImageMaskStudyModal = lazy(() =>
   import('../components/ImageMaskStudyModal').then(m => ({ default: m.ImageMaskStudyModal }))
 );
+const HistoryQuestModal = lazy(() =>
+  import('../components/HistoryQuestModal').then(m => ({ default: m.HistoryQuestModal }))
+);
 const ParentDashboardModal = lazy(() =>
   import('../components/ParentDashboardModal').then(m => ({ default: m.ParentDashboardModal }))
 );
@@ -1793,6 +1796,13 @@ export const HomePage: React.FC = () => {
             <ImageMaskStudyModal
               bookId={activeRefBookId}
               sessionSize={refBookMaskCount}
+              onClose={() => setActiveRefBookId(null)}
+              onUpdate={() => setRefBookTick(t => t + 1)}
+            />
+          ) : REFERENCE_BOOKS.find(b => b.id === activeRefBookId)?.mode === 'history_quest' ? (
+            <HistoryQuestModal
+              bookId={activeRefBookId}
+              sessionSize={8}
               onClose={() => setActiveRefBookId(null)}
               onUpdate={() => setRefBookTick(t => t + 1)}
             />

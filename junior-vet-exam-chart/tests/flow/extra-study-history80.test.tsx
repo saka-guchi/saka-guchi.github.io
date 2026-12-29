@@ -174,19 +174,23 @@ describe('知識の処方箋（名作参考書：歴史人物80）UI/UX 結合�
     expect(document.body.style.overflow).toBe('');
   });
 
-  it('知識の処方箋に全6冊のタブが表示され、新規教材（算数・一問一答全科）へ切替・起動できること', async () => {
+  it('知識の処方箋に全冊（歴史クエスト・一問一答4科目含む）のタブが表示され、切替・起動できること', async () => {
     render(
       <MemoryRouter>
         <HomePage />
       </MemoryRouter>
     );
 
+    expect(screen.getByTestId('select-refbook-history-quest')).toBeInTheDocument();
     expect(screen.getByTestId('select-refbook-history-80')).toBeInTheDocument();
     expect(screen.getByTestId('select-refbook-pokederu-shakai-seiji')).toBeInTheDocument();
     expect(screen.getByTestId('select-refbook-pokederu-shakai-chiri')).toBeInTheDocument();
     expect(screen.getByTestId('select-refbook-pokederu-kokugo-kanji')).toBeInTheDocument();
     expect(screen.getByTestId('select-refbook-pokederu-sansu-hayawaza')).toBeInTheDocument();
-    expect(screen.getByTestId('select-refbook-ichimon-itto-all')).toBeInTheDocument();
+    expect(screen.getByTestId('select-refbook-ichimon-itto-shakai')).toBeInTheDocument();
+    expect(screen.getByTestId('select-refbook-ichimon-itto-rika')).toBeInTheDocument();
+    expect(screen.getByTestId('select-refbook-ichimon-itto-sansu')).toBeInTheDocument();
+    expect(screen.getByTestId('select-refbook-ichimon-itto-kokugo')).toBeInTheDocument();
 
     // 算数タブを選択 → タブに科目アイコン📐＋詳細名が表示され、マスター横の重複ピルがないこと
     const sansuTab = screen.getByTestId('select-refbook-pokederu-sansu-hayawaza');
@@ -201,10 +205,10 @@ describe('知識の処方箋（名作参考書：歴史人物80）UI/UX 結合�
     fireEvent.click(screen.getByTestId('refbook-count-5'));
     expect(screen.getByTestId('start-extra-book-btn')).toHaveTextContent('▶ 本日の処方箋をつくる（5枚）');
 
-    // 一問一答 全科タブを選択 → タブに科目アイコン📚＋詳細名が表示される
-    const allTab = screen.getByTestId('select-refbook-ichimon-itto-all');
-    expect(allTab).toHaveTextContent('📚 一問一答 完全版 全科');
-    fireEvent.click(allTab);
+    // 一問一答 社会タブを選択 → タブに科目アイコン🗾＋詳細名が表示される
+    const shakaiTab = screen.getByTestId('select-refbook-ichimon-itto-shakai');
+    expect(shakaiTab).toHaveTextContent('🗾 一問一答 完全版 社会');
+    fireEvent.click(shakaiTab);
 
     // 別の本（算数）にだけ復習待ちデータを仕込んだ場合、一問一答には混線せず、算数切替時のみ表示される
     localStorage.setItem(
@@ -222,7 +226,7 @@ describe('知識の処方箋（名作参考書：歴史人物80）UI/UX 結合�
     fireEvent.click(screen.getByTestId('select-refbook-pokederu-sansu-hayawaza'));
     expect(screen.getByTestId('refbook-due-badge')).toHaveTextContent('再処方 1枚');
 
-    fireEvent.click(screen.getByTestId('select-refbook-ichimon-itto-all'));
+    fireEvent.click(screen.getByTestId('select-refbook-ichimon-itto-shakai'));
     expect(screen.getByTestId('refbook-due-badge')).toHaveTextContent('再処方 0枚');
     expect(screen.queryByText(/復習待ち/)).not.toBeInTheDocument();
 

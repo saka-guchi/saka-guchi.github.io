@@ -1238,6 +1238,22 @@ export interface ReferenceBookInfo {
 
 export const REFERENCE_BOOKS: ReferenceBookInfo[] = [
   {
+    id: 'history-quest',
+    title: '歴史タイムライン・クエスト（4種ミックス＆日本×世界年表・日本地図）',
+    shortTitle: '歴史タイムライン・クエスト',
+    tabLabel: '⏳ 歴史クエスト',
+    subject: 'shakai',
+    subjectLabel: '出題教科：🗾 社会（歴史・地理・世界）',
+    badgeText: '💊 知識の処方箋 歴史ゲーム',
+    description: '時代仕分け・年表差し込み・ウソ発見・きっかけ推理の4種ミックスで楽しく記憶！日本×世界並列年表＆8地方日本地図つき！',
+    coverEmoji: '⏳',
+    totalFiguresOrItems: 143,
+    availableQuestionsCount: 143,
+    status: 'available',
+    mode: 'history_quest',
+    sessionUnitLabel: '8問'
+  },
+  {
     id: 'history-80',
     title: '中学入試 即答キーワードで覚える歴史人物80',
     shortTitle: '歴史人物80 即答キーワード',
