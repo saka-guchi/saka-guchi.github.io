@@ -124,61 +124,54 @@ describe('ImageMaskStudyModal', () => {
   });
 
   it('画面右端・左端・幅広マスクに応じてミニバーが最適な位置(right/left/bottom/top)に配置される', () => {
-    // 1. 右端マスク (x + w > 70) と通常マスク (100 - (x + w) >= 30) を持つカード
+    // 1. 右端マスク (100 - (x + w) < 30 && x >= 30) と通常マスク (100 - (x + w) >= 30) を両方持つカード
     const cardWithRightMask = POKEDERU_SHAKAI_DATA.cards.find(
-      c => c.masks.some(m => 100 - (m.x + m.w) < 30 && m.x >= 30) && c.masks.some(m => 100 - (m.x + m.w) >= 30)
+      c =>
+        c.masks.some(m => 100 - (m.x + m.w) < 30 && m.x >= 30) &&
+        c.masks.some(m => 100 - (m.x + m.w) >= 30)
     );
     expect(cardWithRightMask).toBeDefined();
 
-    render(<ImageMaskStudyModal bookId="pokederu-shakai-seiji" onClose={vi.fn()} />);
-    fireEvent.click(screen.getByTestId('toggle-section-picker-btn'));
-    fireEvent.click(screen.getByTestId(`pick-section-${cardWithRightMask!.sectionId}`));
-
-    const currentTitle = screen.getByTestId('current-card-title').textContent;
-    const currentCard = POKEDERU_SHAKAI_DATA.cards.find(
-      c => c.sectionId === cardWithRightMask!.sectionId && c.title === currentTitle
+    // 2. 左右どちらも余白が狭い幅広マスクを持つカード
+    const wideMaskCard = POKEDERU_SHAKAI_DATA.cards.find(c =>
+      c.masks.some(m => m.x < 30 && 100 - (m.x + m.w) < 30)
     );
-    expect(currentCard).toBeDefined();
+    expect(wideMaskCard).toBeDefined();
 
-    const rightEdgeMask = currentCard!.masks.find(m => 100 - (m.x + m.w) < 30 && m.x >= 30);
+    // ランダム出題に左右されず決定論的に検証するため、セッションカードIDを明示的に復元して起動
+    localStorage.setItem(
+      'jvet:refbook-paused:pokederu-shakai-seiji',
+      JSON.stringify({
+        currentIndex: 0,
+        goodCount: 0,
+        selectedSectionId: null,
+        sessionCardIds: [cardWithRightMask!.id, wideMaskCard!.id],
+      })
+    );
+
+    render(<ImageMaskStudyModal bookId="pokederu-shakai-seiji" onClose={vi.fn()} />);
+
+    const rightEdgeMask = cardWithRightMask!.masks.find(m => 100 - (m.x + m.w) < 30 && m.x >= 30);
     expect(rightEdgeMask).toBeDefined();
     fireEvent.click(screen.getByTestId(`mask-box-${rightEdgeMask!.id}`));
     expect(screen.getByTestId('mask-action-bar')).toHaveAttribute('data-placement', 'left');
 
-    const normalMask = currentCard!.masks.find(m => 100 - (m.x + m.w) >= 30);
+    const normalMask = cardWithRightMask!.masks.find(m => 100 - (m.x + m.w) >= 30);
     expect(normalMask).toBeDefined();
     fireEvent.click(screen.getByTestId(`mask-box-${normalMask!.id}`));
     expect(screen.getByTestId('mask-action-bar')).toHaveAttribute('data-placement', 'right');
 
-    // 2. 左右どちらも余白が狭い幅広マスク（例: pp-graph-02 の m1）では bottom または top へフォールバック
-    const wideMaskCard = POKEDERU_SHAKAI_DATA.cards.find(
-      c => c.sectionId === 'pinpoint-graph' && c.masks.some(m => m.x < 30 && 100 - (m.x + m.w) < 30)
-    );
-    expect(wideMaskCard).toBeDefined();
-    fireEvent.click(screen.getByTestId('toggle-section-picker-btn'));
-    fireEvent.click(screen.getByTestId('pick-section-pinpoint-graph'));
-
-    // 該当カードが出るまで進める（最大5枚）
-    let foundWide = false;
-    for (let step = 0; step < 5; step++) {
-      const title = screen.getByTestId('current-card-title').textContent;
-      const card = POKEDERU_SHAKAI_DATA.cards.find(
-        c => c.sectionId === wideMaskCard!.sectionId && c.title === title
-      );
-      const wideMask = card?.masks.find(m => m.x < 30 && 100 - (m.x + m.w) < 30);
-      if (wideMask) {
-        fireEvent.click(screen.getByTestId(`mask-box-${wideMask.id}`));
-        const placement = screen.getByTestId('mask-action-bar').getAttribute('data-placement');
-        expect(['bottom', 'top']).toContain(placement);
-        foundWide = true;
-        break;
-      }
-      fireEvent.click(screen.getByTestId('next-card-btn'));
-      if (screen.queryByTestId('unrevealed-proceed-btn')) {
-        fireEvent.click(screen.getByTestId('unrevealed-proceed-btn'));
-      }
+    // 2枚目の幅広マスクカードへ進み、bottom または top へのフォールバックを検証
+    fireEvent.click(screen.getByTestId('next-card-btn'));
+    if (screen.queryByTestId('unrevealed-proceed-btn')) {
+      fireEvent.click(screen.getByTestId('unrevealed-proceed-btn'));
     }
-    expect(foundWide).toBe(true);
+
+    const wideMask = wideMaskCard!.masks.find(m => m.x < 30 && 100 - (m.x + m.w) < 30);
+    expect(wideMask).toBeDefined();
+    fireEvent.click(screen.getByTestId(`mask-box-${wideMask!.id}`));
+    const placement = screen.getByTestId('mask-action-bar').getAttribute('data-placement');
+    expect(['bottom', 'top']).toContain(placement);
   });
 
   it('全マスクオープンで進んだ後に前のカードへ戻って再確定しても goodCount が二重加算されない', () => {
