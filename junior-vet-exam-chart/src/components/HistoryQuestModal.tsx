@@ -60,24 +60,66 @@ const QUESTION_KIND_BADGE: Record<HistoryQuestQuestion['kind'], { label: string;
   cause_infer: { label: 'なぜ起きた？きっかけ推理', emoji: '🔗' },
 };
 
-// 8地方ブロックSVG日本地図の配置データ（タブレット・PCで見やすい幾何ブロック構成）
+// 8地方ブロックSVG日本地図の配置データ（ご当地どうぶつ＆往診スポット付き）
 const MAP_REGION_SHAPES: Array<{
   id: JapanRegionId;
   label: string;
+  animal: string;
+  animalName: string;
+  cheer: string;
   x: number;
   y: number;
   w: number;
   h: number;
 }> = [
-  { id: 'hokkaido', label: '北海道', x: 295, y: 12, w: 92, h: 56 },
-  { id: 'tohoku', label: '東北', x: 282, y: 78, w: 66, h: 86 },
-  { id: 'kanto', label: '関東', x: 266, y: 170, w: 72, h: 64 },
-  { id: 'chubu', label: '中部', x: 194, y: 152, w: 66, h: 82 },
-  { id: 'kinki', label: '近畿', x: 136, y: 174, w: 52, h: 66 },
-  { id: 'chugoku', label: '中国', x: 70, y: 178, w: 60, h: 42 },
-  { id: 'shikoku', label: '四国', x: 84, y: 226, w: 54, h: 36 },
-  { id: 'kyushu', label: '九州・沖縄', x: 14, y: 204, w: 56, h: 78 },
+  { id: 'hokkaido', label: '北海道', animal: '🦊', animalName: 'キタキツネ', cheer: '北の大地の歴史を診察しよう！', x: 300, y: 14, w: 94, h: 62 },
+  { id: 'tohoku', label: '東北', animal: '🐻', animalName: 'ツキノワグマ', cheer: '東北の武士と歴史をたどろう！', x: 284, y: 84, w: 72, h: 86 },
+  { id: 'kanto', label: '関東', animal: '🐱', animalName: 'ミケちゃん本院', cheer: '鎌倉・江戸・東京の中心だよ！', x: 266, y: 176, w: 78, h: 68 },
+  { id: 'chubu', label: '中部', animal: '🐵', animalName: 'ニホンザル', cheer: '戦国の名勝負がいっぱい！', x: 192, y: 156, w: 68, h: 86 },
+  { id: 'kinki', label: '近畿', animal: '🦌', animalName: '奈良のシカ', cheer: '古い都と文化の宝庫だよ！', x: 132, y: 178, w: 56, h: 68 },
+  { id: 'chugoku', label: '中国', animal: '🐰', animalName: '白うさぎ', cheer: '壇ノ浦や下関・広島の舞台！', x: 68, y: 178, w: 60, h: 48 },
+  { id: 'shikoku', label: '四国', animal: '🐢', animalName: 'ウミガメ', cheer: '自由民権運動や瀬戸大橋！', x: 80, y: 232, w: 56, h: 42 },
+  { id: 'kyushu', label: '九州・沖縄', animal: '🐬', animalName: 'ちゅらイルカ', cheer: '金印・元寇・鉄砲・出島の玄関口！', x: 10, y: 204, w: 56, h: 82 },
 ];
+
+// 12時代ごとの「時代アニマル守護神」コレクション（動物病院の世界観統合）
+const ERA_ANIMALS: Record<
+  HistoryEraId,
+  { emoji: string; name: string; trivia: string; bgTint: string }
+> = {
+  yayoi_kofun: { emoji: '🐕', name: '弥生わんこ', trivia: '稲作のムラをいっしょに守ったよ！', bgTint: 'rgba(245, 158, 11, 0.12)' },
+  asuka: { emoji: '🐎', name: '飛鳥の黒駒', trivia: '聖徳太子の愛馬で空も飛べそう！', bgTint: 'rgba(234, 88, 12, 0.12)' },
+  nara: { emoji: '🦌', name: '奈良のしか', trivia: '大仏さまのそばで元気いっぱい！', bgTint: 'rgba(220, 38, 38, 0.10)' },
+  heian: { emoji: '🐱', name: '平安きぞく猫', trivia: '宮中でかわいがられたおしゃれ猫！', bgTint: 'rgba(147, 51, 234, 0.10)' },
+  kamakura: { emoji: '🦅', name: '鎌倉のタカ', trivia: '武士といっしょにキリッと見守り！', bgTint: 'rgba(37, 99, 235, 0.10)' },
+  muromachi: { emoji: '🐒', name: '室町のサル', trivia: '金閣・銀閣や能・狂言が花開くよ！', bgTint: 'rgba(8, 145, 178, 0.10)' },
+  azuchi: { emoji: '🐅', name: '戦国のトラ', trivia: '信長・秀吉・家康のパワーの象徴！', bgTint: 'rgba(202, 138, 4, 0.12)' },
+  edo: { emoji: '🐶', name: '江戸わんこ', trivia: '260年の平和と町人文化を楽しんだよ！', bgTint: 'rgba(5, 150, 105, 0.10)' },
+  meiji: { emoji: '🐄', name: '文明開化うし', trivia: '牛乳や鉄道で日本が一気に近代化！', bgTint: 'rgba(190, 18, 60, 0.10)' },
+  taisho: { emoji: '🦊', name: '大正きつね', trivia: 'ラジオ放送や大正デモクラシーの風！', bgTint: 'rgba(219, 39, 119, 0.10)' },
+  showa: { emoji: '🐼', name: '昭和パンダ', trivia: '1972年・日中国交正常化で来日！', bgTint: 'rgba(79, 70, 229, 0.10)' },
+  heisei_reiwa: { emoji: '🐬', name: '未来イルカ', trivia: '地球の環境とSDGsをいっしょに守ろう！', bgTint: 'rgba(2, 132, 199, 0.10)' },
+};
+
+function getTimeVetRank(masteredCount: number): {
+  badge: string;
+  title: string;
+  nextGoalText: string;
+} {
+  if (masteredCount >= 80) {
+    return { badge: '👑', title: '伝説のタイムマシン獣医マスター', nextGoalText: '全時代のどうぶつたちが大かんげき！' };
+  }
+  if (masteredCount >= 40) {
+    return { badge: '🩺', title: 'タイム往診エースドクター', nextGoalText: `あと ${80 - masteredCount} 件で伝説マスター！` };
+  }
+  if (masteredCount >= 15) {
+    return { badge: '🐾', title: '歴史たんけん動物ドクター', nextGoalText: `あと ${40 - masteredCount} 件でエースドクター！` };
+  }
+  if (masteredCount >= 1) {
+    return { badge: '🐣', title: 'タイムマシン見習い先生', nextGoalText: `あと ${15 - masteredCount} 件で歴史たんけんドクター！` };
+  }
+  return { badge: '🥚', title: 'タイム往診スタート前', nextGoalText: 'まずはクエストで1件クリアしてどうぶつを起こそう！' };
+}
 
 export const HistoryQuestModal: React.FC<Props> = ({
   bookId = 'history-quest',
@@ -441,6 +483,59 @@ export const HistoryQuestModal: React.FC<Props> = ({
         {/* ==================== ビュー1：マイ歴史年表（日本×世界並列）＆ 8地方日本地図 ==================== */}
         {activeView === 'atlas' ? (
           <div className={styles.atlasBody} data-testid="hq-atlas-view">
+            {/* 🐱 ナース猫ミケちゃんのタイムマシン往診ヒーローバナー */}
+            {(() => {
+              const rank = getTimeVetRank(masteredSet.size);
+              const totalPct = Math.round((masteredSet.size / Math.max(HISTORY_EVENTS.length, 1)) * 100);
+              const activeRegionsCount = Object.values(regionStats).filter(r => r.mastered > 0).length;
+              return (
+                <section className={styles.vetHeroBanner}>
+                  <div className={styles.vetHeroLeft}>
+                    <div className={styles.vetHeroAvatar} aria-hidden="true">
+                      🐱
+                    </div>
+                    <div className={styles.vetHeroCopy}>
+                      <div className={styles.vetHeroRankRow}>
+                        <span className={styles.vetRankPill}>
+                          {rank.badge} {rank.title}
+                        </span>
+                        <span className={styles.vetRegionPill}>
+                          🗾 往診した地方 {activeRegionsCount} / 8
+                        </span>
+                      </div>
+                      <h4 className={styles.vetHeroTitle}>
+                        タイムマシン往診カルテ：歴史を覚えてどうぶつたちを元気にしよう！
+                      </h4>
+                      <p className={styles.vetHeroSub}>
+                        ミケちゃん「{rank.nextGoalText}」
+                      </p>
+                      <div className={styles.vetProgressRow}>
+                        <div className={styles.vetProgressTrack}>
+                          <div
+                            className={styles.vetProgressFill}
+                            style={{ width: `${Math.max(totalPct, masteredSet.size > 0 ? 4 : 0)}%` }}
+                          />
+                        </div>
+                        <span className={styles.vetProgressPct}>
+                          {masteredSet.size} / {HISTORY_EVENTS.length} 件（{totalPct}%）
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className={styles.vetQuickPlayBtn}
+                    onClick={() => {
+                      sound.playPop();
+                      setActiveView('play');
+                    }}
+                  >
+                    🚀 クエストでどうぶつを元気に！
+                  </button>
+                </section>
+              );
+            })()}
+
             <div className={styles.atlasTabRow}>
               <button
                 type="button"
@@ -451,7 +546,7 @@ export const HistoryQuestModal: React.FC<Props> = ({
                 }}
                 data-testid="hq-atlas-tab-timeline"
               >
-                🇯🇵 日本 × 🌍 世界 並列マイ年表
+                🐾 どうぶつタイムマシン年表（日本×世界）
               </button>
               <button
                 type="button"
@@ -462,7 +557,7 @@ export const HistoryQuestModal: React.FC<Props> = ({
                 }}
                 data-testid="hq-atlas-tab-map"
               >
-                🗾 歴史ゆかりの日本地図（8地方）
+                🗾 全国どうぶつ往診マップ（8地方）
               </button>
             </div>
 
@@ -482,23 +577,86 @@ export const HistoryQuestModal: React.FC<Props> = ({
                   </div>
                 </section>
 
+                {/* 12時代のどうぶつ守護神ミニスタンプバー */}
+                <section className={styles.animalStampShelf}>
+                  <h4 className={styles.sectionHeading}>🐾 12時代のどうぶつパートナー図鑑</h4>
+                  <div className={styles.animalStampGrid}>
+                    {HISTORY_ERAS.map(era => {
+                      const animal = ERA_ANIMALS[era.id];
+                      const eraEvents = HISTORY_EVENTS.filter(ev => ev.eraId === era.id);
+                      const masteredInEra = eraEvents.filter(ev => masteredSet.has(ev.id)).length;
+                      const isComplete = eraEvents.length > 0 && masteredInEra === eraEvents.length;
+                      const isAwake = masteredInEra > 0;
+                      return (
+                        <div
+                          key={era.id}
+                          className={`${styles.animalStampTile} ${
+                            isComplete
+                              ? styles.animalStampComplete
+                              : isAwake
+                              ? styles.animalStampAwake
+                              : styles.animalStampSleep
+                          }`}
+                          style={{ borderColor: isAwake ? era.color : undefined }}
+                        >
+                          <div className={styles.animalStampEmoji}>
+                            {isComplete ? '👑' : ''}
+                            {animal.emoji}
+                          </div>
+                          <div className={styles.animalStampEra}>{era.shortName}</div>
+                          <div className={styles.animalStampName}>{animal.name}</div>
+                          <div className={styles.animalStampCount}>
+                            {masteredInEra}/{eraEvents.length}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+
                 {/* 日本×世界 並列年表本体 */}
                 <div className={styles.parallelTimelineList}>
                   {HISTORY_ERAS.map(era => {
                     const eraEvents = HISTORY_EVENTS.filter(ev => ev.eraId === era.id);
                     const masteredInEra = eraEvents.filter(ev => masteredSet.has(ev.id)).length;
+                    const animal = ERA_ANIMALS[era.id];
+                    const eraPct = Math.round((masteredInEra / Math.max(eraEvents.length, 1)) * 100);
                     return (
                       <div key={era.id} className={styles.eraBandCard}>
-                        <div className={styles.eraBandHeader} style={{ borderLeftColor: era.color }}>
-                          <div>
-                            <span className={styles.eraBandName}>{era.name}</span>
-                            <span className={styles.eraBandPeriod}>{era.periodLabel}</span>
+                        <div
+                          className={styles.eraBandHeader}
+                          style={{ borderLeftColor: era.color, background: animal.bgTint }}
+                        >
+                          <div className={styles.eraBandTitleGroup}>
+                            <span className={styles.eraAnimalBadge} aria-hidden="true">
+                              {masteredInEra === eraEvents.length && eraEvents.length > 0 ? '👑' : ''}
+                              {animal.emoji}
+                            </span>
+                            <div>
+                              <div>
+                                <span className={styles.eraBandName}>{era.name}</span>
+                                <span className={styles.eraBandPeriod}>{era.periodLabel}</span>
+                              </div>
+                              <div className={styles.eraAnimalTrivia}>
+                                {animal.name}「{animal.trivia}」
+                              </div>
+                            </div>
                           </div>
                           <div className={styles.eraBandMeta}>
                             <span className={styles.chinaBadge}>🇨🇳 中国: {era.chinaDynasty}</span>
                             <span className={styles.eraProgressBadge}>
-                              {masteredInEra} / {eraEvents.length} 習得
+                              🐾 {masteredInEra} / {eraEvents.length}（{eraPct}%）
                             </span>
+                            <button
+                              type="button"
+                              className={styles.eraTrainBtn}
+                              onClick={() => {
+                                setActiveView('play');
+                                startFreshSession('mix', tier, era.group);
+                              }}
+                            >
+                              🎯 この時代を特訓！
+                            </button>
                           </div>
                         </div>
 
@@ -569,30 +727,51 @@ export const HistoryQuestModal: React.FC<Props> = ({
                 </div>
               </div>
             ) : (
-              /* タブ2：8地方SVG日本地図＆地方別歴史一覧（タブレット・PCでは左右2カラム） */
+              /* タブ2：8地方SVG日本地図＆地方別歴史一覧（動物病院・全国往診マップ） */
               <div className={styles.mapSplitLayout} data-testid="hq-japan-map-view">
                 <div className={styles.mapCanvasPanel}>
-                  <h4 className={styles.sectionHeading}>🗾 地方をタップして歴史をチェック！</h4>
+                  <div className={styles.mapHeaderTop}>
+                    <h4 className={styles.sectionHeading}>🗾 全国どうぶつ往診マップ</h4>
+                    <span className={styles.mapLegend}>⬜ 未往診 → 🟩 往診中 → 👑 全快！</span>
+                  </div>
                   <p className={styles.mapSubDesc}>
-                    クエストで覚えるほど地方が緑色にそまっていくよ！
+                    地方のどうぶつをタップしてみよう！歴史を覚えるほど地図が元気な緑＆ゴールドに輝くよ！
                   </p>
                   <svg
-                    viewBox="0 0 410 300"
+                    viewBox="0 0 410 305"
                     className={styles.japanMapSvg}
                     role="img"
-                    aria-label="日本の8地方歴史マップ"
+                    aria-label="日本の8地方どうぶつ往診マップ"
                   >
+                    <defs>
+                      <linearGradient id="hqOceanGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stopColor="#e0f2fe" />
+                        <stop offset="100%" stopColor="#dbeafe" />
+                      </linearGradient>
+                    </defs>
+                    {/* 明るい海背景と装飾 */}
+                    <rect x="0" y="0" width="410" height="305" rx="16" fill="url(#hqOceanGrad)" />
+                    <text x="20" y="34" fontSize="14" fill="#0284c7" opacity="0.65" fontWeight="800">
+                      🧭 日本列島タイム往診マップ
+                    </text>
+                    <text x="348" y="290" fontSize="16" opacity="0.45">
+                      ⛵ 🌊
+                    </text>
+                    <text x="150" y="96" fontSize="15" opacity="0.4">
+                      ☁️ ☁️
+                    </text>
+
                     {MAP_REGION_SHAPES.map(shape => {
                       const st = regionStats[shape.id];
                       const ratio = st.total > 0 ? st.mastered / st.total : 0;
-                      const fill =
-                        ratio >= 0.8
-                          ? '#10b981'
-                          : ratio >= 0.4
-                          ? '#34d399'
-                          : ratio > 0
-                          ? '#a7f3d0'
-                          : 'var(--surface-subtle, #e2e8f0)';
+                      const isComplete = st.total > 0 && st.mastered === st.total;
+                      const fill = isComplete
+                        ? '#f59e0b'
+                        : ratio >= 0.5
+                        ? '#10b981'
+                        : ratio > 0
+                        ? '#6ee7b7'
+                        : '#ffffff';
                       const isSel = selectedRegionId === shape.id;
                       return (
                         <g
@@ -609,26 +788,36 @@ export const HistoryQuestModal: React.FC<Props> = ({
                             y={shape.y}
                             width={shape.w}
                             height={shape.h}
-                            rx={10}
+                            rx={12}
                             fill={fill}
-                            stroke={isSel ? '#2563eb' : '#64748b'}
-                            strokeWidth={isSel ? 3.5 : 1.5}
+                            stroke={isSel ? '#2563eb' : isComplete ? '#b45309' : '#64748b'}
+                            strokeWidth={isSel ? 3.5 : 1.8}
                           />
                           <text
                             x={shape.x + shape.w / 2}
-                            y={shape.y + shape.h / 2 - 4}
+                            y={shape.y + shape.h / 2 - 10}
+                            textAnchor="middle"
+                            fontSize="16"
+                            style={{ pointerEvents: 'none' }}
+                          >
+                            {isComplete ? '👑' : ''}
+                            {shape.animal}
+                          </text>
+                          <text
+                            x={shape.x + shape.w / 2}
+                            y={shape.y + shape.h / 2 + 7}
                             textAnchor="middle"
                             className={styles.mapRegionLabel}
-                            fill={ratio >= 0.4 ? '#ffffff' : 'var(--text, #0f172a)'}
+                            fill={isComplete || ratio >= 0.5 ? '#ffffff' : '#0f172a'}
                           >
                             {shape.label}
                           </text>
                           <text
                             x={shape.x + shape.w / 2}
-                            y={shape.y + shape.h / 2 + 13}
+                            y={shape.y + shape.h / 2 + 21}
                             textAnchor="middle"
                             className={styles.mapRegionCount}
-                            fill={ratio >= 0.4 ? '#ecfdf5' : 'var(--text-subtle, #475569)'}
+                            fill={isComplete || ratio >= 0.5 ? '#fef9c3' : '#475569'}
                           >
                             {st.mastered}/{st.total}
                           </text>
@@ -639,10 +828,24 @@ export const HistoryQuestModal: React.FC<Props> = ({
                 </div>
 
                 <div className={styles.mapDetailPanel}>
+                  {(() => {
+                    const shapeMeta = MAP_REGION_SHAPES.find(s => s.id === selectedRegionId)!;
+                    return (
+                      <div className={styles.regionAnimalBanner}>
+                        <span className={styles.regionAnimalEmoji}>{shapeMeta.animal}</span>
+                        <div>
+                          <div className={styles.regionAnimalTitle}>
+                            {shapeMeta.animalName}（{selectedRegionMeta.name}）
+                          </div>
+                          <div className={styles.regionAnimalCheer}>「{shapeMeta.cheer}」</div>
+                        </div>
+                      </div>
+                    );
+                  })()}
                   <div className={styles.mapDetailHeader}>
                     <h4 className={styles.mapDetailTitle}>📍 {selectedRegionMeta.name}の歴史</h4>
                     <span className={styles.eraProgressBadge}>
-                      {regionStats[selectedRegionId].mastered} / {regionStats[selectedRegionId].total} 習得
+                      🐾 {regionStats[selectedRegionId].mastered} / {regionStats[selectedRegionId].total} 元気！
                     </span>
                   </div>
                   <p className={styles.mapFeatureNote}>{selectedRegionMeta.featureNote}</p>
