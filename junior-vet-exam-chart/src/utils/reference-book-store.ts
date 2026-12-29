@@ -182,46 +182,55 @@ export function getRefBookDueCount(
 }
 
 /**
+ * 配列を Fisher-Yates 法でシャッフルする
+ */
+function shuffleArray<T>(items: T[], randomFn: () => number = Math.random): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(randomFn() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+/**
  * 忘却曲線に基づいてセッション用のカードを優先抽出する
  * 優先順位:
- * 1. 復習期限到来済み（nextReviewAt が古い順）
- * 2. 未学習カード（でる度 stars 降順 → 元の並び順）
- * 3. 既習カード（nextReviewAt が近い順）
+ * 1. 復習期限到来済み（ランダムシャッフルで偏り防止）
+ * 2. 未学習カード（ランダムシャッフルで毎回新鮮な単元・問題を出題）
+ * 3. 既習カード（nextReviewAt が近い順、同率ランダム）
  */
 export function pickRefBookSessionCards<T extends { id: string; stars?: number }>(
   bookId: string,
   allCards: T[],
   count: number = 5,
-  nowMs: number = Date.now()
+  nowMs: number = Date.now(),
+  randomFn: () => number = Math.random
 ): T[] {
   const map = getRefBookSrsMap(bookId);
 
-  const due: { card: T; nextReviewAt: number }[] = [];
-  const unseen: { card: T; index: number }[] = [];
+  const due: T[] = [];
+  const unseen: T[] = [];
   const scheduled: { card: T; nextReviewAt: number }[] = [];
 
-  allCards.forEach((card, index) => {
+  allCards.forEach(card => {
     const entry = map[card.id];
     if (!entry) {
-      unseen.push({ card, index });
+      unseen.push(card);
     } else if (entry.nextReviewAt <= nowMs) {
-      due.push({ card, nextReviewAt: entry.nextReviewAt });
+      due.push(card);
     } else {
       scheduled.push({ card, nextReviewAt: entry.nextReviewAt });
     }
   });
 
-  due.sort((a, b) => a.nextReviewAt - b.nextReviewAt);
-  unseen.sort((a, b) => {
-    const starDiff = (b.card.stars ?? 0) - (a.card.stars ?? 0);
-    if (starDiff !== 0) return starDiff;
-    return a.index - b.index;
-  });
+  const shuffledDue = shuffleArray(due, randomFn);
+  const shuffledUnseen = shuffleArray(unseen, randomFn);
   scheduled.sort((a, b) => a.nextReviewAt - b.nextReviewAt);
 
   const ordered = [
-    ...due.map(x => x.card),
-    ...unseen.map(x => x.card),
+    ...shuffledDue,
+    ...shuffledUnseen,
     ...scheduled.map(x => x.card),
   ];
 

@@ -47,7 +47,7 @@ describe('reference-book-store 忘却曲線（SRS）管理', () => {
     expect(hardEntry.nextReviewAt).toBe(BASE_TIME + 5000 + REVIEW_INTERVALS_MS[1]);
   });
 
-  it('pickRefBookSessionCards は 復習期限到来 → 未学習（stars降順） → 既習 の順で抽出する', () => {
+  it('pickRefBookSessionCards は 復習期限到来 → 未学習（ランダム） → 既習 の順で抽出する', () => {
     const cards = [
       { id: 'c1', stars: 1 },
       { id: 'c2', stars: 3 },
@@ -64,13 +64,18 @@ describe('reference-book-store 忘却曲線（SRS）管理', () => {
     const checkNow = BASE_TIME + REVIEW_INTERVALS_MS[0] + 1000;
     expect(getRefBookDueCount(BOOK_ID, cards.map(c => c.id), checkNow)).toBe(1);
 
-    const picked = pickRefBookSessionCards(BOOK_ID, cards, 5, checkNow);
-    // 1番目: 期限到来の c1
-    // 2番目: 未学習 stars=3 の c2
-    // 3番目: 未学習 stars=2 の c3
-    // 4番目: 未学習 stars=1 の c5
-    // 5番目: 既習（期限前）の c4
-    expect(picked.map(c => c.id)).toEqual(['c1', 'c2', 'c3', 'c5', 'c4']);
+    // 乱数シードを変えると未学習部分の並び順がランダムに変わることを確認
+    const pickedA = pickRefBookSessionCards(BOOK_ID, cards, 5, checkNow, () => 0.0);
+    const pickedB = pickRefBookSessionCards(BOOK_ID, cards, 5, checkNow, () => 0.99);
+
+    // 1番目は必ず期限到来の c1、最後は必ず既習の c4
+    expect(pickedA[0].id).toBe('c1');
+    expect(pickedA[4].id).toBe('c4');
+    expect(pickedB[0].id).toBe('c1');
+    expect(pickedB[4].id).toBe('c4');
+    // 未学習3枚はランダムに並び替わる
+    expect(new Set(pickedA.slice(1, 4).map(c => c.id))).toEqual(new Set(['c2', 'c3', 'c5']));
+    expect(pickedA.slice(1, 4).map(c => c.id)).not.toEqual(pickedB.slice(1, 4).map(c => c.id));
   });
 
   it('localStorage のキーがバックアップ対象の junior_vet_ プレフィックスで保存される', () => {

@@ -221,16 +221,14 @@ describe('ImageMaskStudyModal', () => {
     expect(screen.getByTestId('current-card-title').textContent).toContain('グラフ');
   });
 
-  it('一問一答 全科で4教科の単元グループが表示され、理科セクションへ切り替えできる', () => {
-    render(<ImageMaskStudyModal bookId="ichimon-itto-all" onClose={vi.fn()} />);
+  it('一問一答 理科・社会が独立した処方箋として開け、単元切り替えできる', () => {
+    render(<ImageMaskStudyModal bookId="ichimon-itto-rika" onClose={vi.fn()} />);
 
     expect(screen.queryByTestId('toggle-guide-btn')).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId('toggle-section-picker-btn'));
-    expect(screen.getByText('🗾 社会')).toBeInTheDocument();
     expect(screen.getByText('🧪 理科')).toBeInTheDocument();
-    expect(screen.getByText('📐 算数')).toBeInTheDocument();
-    expect(screen.getByText('📖 国語')).toBeInTheDocument();
+    expect(screen.queryByText('🗾 社会')).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId('pick-section-rika-mono'));
     expect(screen.getByTestId('current-card-title').textContent).toContain('理科①');

@@ -1232,7 +1232,7 @@ export interface ReferenceBookInfo {
   totalFiguresOrItems: number;
   availableQuestionsCount: number;
   status: 'available' | 'coming_soon';
-  mode?: 'quiz_4choice' | 'image_mask';
+  mode?: 'quiz_4choice' | 'image_mask' | 'history_quest';
   sessionUnitLabel?: string;
 }
 
@@ -1318,17 +1318,65 @@ export const REFERENCE_BOOKS: ReferenceBookInfo[] = [
     sessionUnitLabel: '5枚'
   },
   {
-    id: 'ichimon-itto-all',
-    title: '中学入試 一問一答 完全版 全科（国語・算数・理科・社会）',
-    shortTitle: '一問一答 完全版 全科',
-    tabLabel: '全科 一問一答',
-    subject: 'all',
-    subjectLabel: '出題教科：📚 全4教科',
-    badgeText: '💊 知識の処方箋 第6弾',
-    description: '社会・理科・算数・国語の4教科を1冊に凝縮！単元えらびで好きな教科を赤シート風ふせんで徹底暗記！',
+    id: 'ichimon-itto-shakai',
+    title: '中学入試 一問一答 完全版 社会（地理・歴史・政治）',
+    shortTitle: '一問一答 完全版 社会',
+    tabLabel: '一問一答 社会',
+    subject: 'shakai',
+    subjectLabel: '出題教科：🗾 社会',
+    badgeText: '💊 知識の処方箋 社会',
+    description: '社会の地理・歴史・政治をランダム出題＆赤ふせんでスピード暗記！好きな単元だけ特訓もOK！',
     coverEmoji: '📗',
-    totalFiguresOrItems: 216,
-    availableQuestionsCount: 216,
+    totalFiguresOrItems: 77,
+    availableQuestionsCount: 77,
+    status: 'available',
+    mode: 'image_mask',
+    sessionUnitLabel: '5枚'
+  },
+  {
+    id: 'ichimon-itto-rika',
+    title: '中学入試 一問一答 完全版 理科',
+    shortTitle: '一問一答 完全版 理科',
+    tabLabel: '一問一答 理科',
+    subject: 'rika',
+    subjectLabel: '出題教科：🧪 理科',
+    badgeText: '💊 知識の処方箋 理科',
+    description: '理科の重要ポイント（モノの性質・生き物・地球と宇宙）を赤ふせんで徹底暗記！',
+    coverEmoji: '🧪',
+    totalFiguresOrItems: 78,
+    availableQuestionsCount: 78,
+    status: 'available',
+    mode: 'image_mask',
+    sessionUnitLabel: '5枚'
+  },
+  {
+    id: 'ichimon-itto-sansu',
+    title: '中学入試 一問一答 完全版 算数',
+    shortTitle: '一問一答 完全版 算数',
+    tabLabel: '一問一答 算数',
+    subject: 'sansu',
+    subjectLabel: '出題教科：📐 算数',
+    badgeText: '💊 知識の処方箋 算数',
+    description: '算数の重要公式・文章題・図形の急所を一問一答＆赤ふせんでスピード攻略！',
+    coverEmoji: '🧮',
+    totalFiguresOrItems: 31,
+    availableQuestionsCount: 31,
+    status: 'available',
+    mode: 'image_mask',
+    sessionUnitLabel: '5枚'
+  },
+  {
+    id: 'ichimon-itto-kokugo',
+    title: '中学入試 一問一答 完全版 国語',
+    shortTitle: '一問一答 完全版 国語',
+    tabLabel: '一問一答 国語',
+    subject: 'kokugo',
+    subjectLabel: '出題教科：📖 国語',
+    badgeText: '💊 知識の処方箋 国語',
+    description: '国語の漢字・ことわざ・慣用句・文法を一問一答＆赤ふせんでテンポよく暗記！',
+    coverEmoji: '📚',
+    totalFiguresOrItems: 30,
+    availableQuestionsCount: 30,
     status: 'available',
     mode: 'image_mask',
     sessionUnitLabel: '5枚'
