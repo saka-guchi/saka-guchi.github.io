@@ -496,46 +496,43 @@ export const HistoryQuestModal: React.FC<Props> = ({
                                 const isMastered = masteredSet.has(ev.id);
                                 const isSelected = selectedTimelineEventId === ev.id;
                                 return (
-                                  <button
-                                    key={ev.id}
-                                    type="button"
-                                    className={`${styles.timelineEventChip} ${
-                                      isMastered ? styles.timelineEventMastered : styles.timelineEventLocked
-                                    } ${isSelected ? styles.timelineEventSelected : ''}`}
-                                    onClick={() => {
-                                      sound.playPop();
-                                      setSelectedTimelineEventId(prev => (prev === ev.id ? null : ev.id));
-                                    }}
-                                  >
-                                    <span className={styles.evYear}>{ev.year}</span>
-                                    <span className={styles.evTitle}>
-                                      {isMastered ? '✓ ' : ''}
-                                      {ev.shortTitle}
-                                    </span>
-                                  </button>
+                                  <div key={ev.id} className={styles.timelineEventRowWrap}>
+                                    <button
+                                      type="button"
+                                      className={`${styles.timelineEventChip} ${
+                                        isMastered ? styles.timelineEventMastered : styles.timelineEventLocked
+                                      } ${isSelected ? styles.timelineEventSelected : ''}`}
+                                      onClick={() => {
+                                        sound.playPop();
+                                        setSelectedTimelineEventId(prev => (prev === ev.id ? null : ev.id));
+                                      }}
+                                    >
+                                      <span className={styles.evYear}>{ev.year}</span>
+                                      <span className={styles.evTitle}>
+                                        {isMastered ? '✓ ' : ''}
+                                        {ev.shortTitle}
+                                      </span>
+                                      <span className={styles.evChevron}>{isSelected ? '▲' : '▼'}</span>
+                                    </button>
+                                    {isSelected && (
+                                      <div className={styles.inlineDetailCard}>
+                                        <div className={styles.detailTitle}>
+                                          📅 {ev.year}年：{ev.title}
+                                        </div>
+                                        <div className={styles.detailGoro}>🎵 語呂：{ev.goro}</div>
+                                        <div className={styles.detailTags}>
+                                          <span>👤 {ev.person}</span>
+                                          <span>🎨 {ev.culture}</span>
+                                          <span>📍 {ev.placeName}</span>
+                                          <span>🌍 {ev.worldSync}</span>
+                                        </div>
+                                        <p className={styles.detailSummary}>{ev.summary}</p>
+                                      </div>
+                                    )}
+                                  </div>
                                 );
                               })}
                             </div>
-
-                            {/* 選択中の出来事の7要素詳細パネル */}
-                            {eraEvents.some(e => e.id === selectedTimelineEventId) && (() => {
-                              const ev = eraEvents.find(e => e.id === selectedTimelineEventId)!;
-                              return (
-                                <div className={styles.inlineDetailCard}>
-                                  <div className={styles.detailTitle}>
-                                    📅 {ev.year}年：{ev.title}
-                                  </div>
-                                  <div className={styles.detailGoro}>🎵 語呂：{ev.goro}</div>
-                                  <div className={styles.detailTags}>
-                                    <span>👤 {ev.person}</span>
-                                    <span>🎨 {ev.culture}</span>
-                                    <span>📍 {ev.placeName}</span>
-                                    <span>🌍 {ev.worldSync}</span>
-                                  </div>
-                                  <p className={styles.detailSummary}>{ev.summary}</p>
-                                </div>
-                              );
-                            })()}
                           </div>
 
                           {/* 右列：同時代の世界史 */}
