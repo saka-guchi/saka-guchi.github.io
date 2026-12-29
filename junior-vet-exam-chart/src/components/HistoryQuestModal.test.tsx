@@ -104,4 +104,14 @@ describe('HistoryQuestModal（4種ミックス＆日本×世界並列年表・8�
     fireEvent.click(screen.getByTestId('hq-map-region-kyushu'));
     expect(screen.getByText('📍 九州地方の歴史')).toBeInTheDocument();
   });
+
+  it('initialView="atlas" 指定時はマイ年表＆日本地図が直接開くこと', () => {
+    const onClose = vi.fn();
+    render(
+      <HistoryQuestModal bookId="history-quest" sessionSize={4} initialView="atlas" onClose={onClose} />
+    );
+    expect(screen.getByTestId('hq-atlas-view')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('hq-back-btn'));
+    expect(onClose).toHaveBeenCalled();
+  });
 });

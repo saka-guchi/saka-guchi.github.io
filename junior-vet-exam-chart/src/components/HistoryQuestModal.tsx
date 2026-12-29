@@ -32,6 +32,7 @@ import { useBodyScrollLock } from '../utils/use-body-scroll-lock';
 interface Props {
   bookId?: string;
   sessionSize?: number;
+  initialView?: 'play' | 'atlas';
   onClose: () => void;
   onUpdate?: () => void;
 }
@@ -81,6 +82,7 @@ const MAP_REGION_SHAPES: Array<{
 export const HistoryQuestModal: React.FC<Props> = ({
   bookId = 'history-quest',
   sessionSize = 8,
+  initialView = 'play',
   onClose,
   onUpdate,
 }) => {
@@ -92,7 +94,7 @@ export const HistoryQuestModal: React.FC<Props> = ({
   const [sessionKey, setSessionKey] = useState(0);
 
   // 画面切り替え: 'play'（クエスト中） | 'atlas'（マイ年表＆日本地図）
-  const [activeView, setActiveView] = useState<'play' | 'atlas'>('play');
+  const [activeView, setActiveView] = useState<'play' | 'atlas'>(initialView);
   const [atlasTab, setAtlasTab] = useState<'timeline' | 'map'>('timeline');
   const [selectedRegionId, setSelectedRegionId] = useState<JapanRegionId>('kyushu');
   const [selectedTimelineEventId, setSelectedTimelineEventId] = useState<string | null>(null);
@@ -101,6 +103,9 @@ export const HistoryQuestModal: React.FC<Props> = ({
   const [combo, setCombo] = useState(0);
   const [maxCombo, setMaxCombo] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
+  const [wrongRecords, setWrongRecords] = useState<
+    Array<{ question: HistoryQuestQuestion; feedback: string }>
+  >([]);
   const [isFinished, setIsFinished] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -161,6 +166,7 @@ export const HistoryQuestModal: React.FC<Props> = ({
     setCombo(0);
     setMaxCombo(0);
     setCorrectCount(0);
+    setWrongRecords([]);
     setIsFinished(false);
     resetQuestionState();
     setSessionKey(k => k + 1);
@@ -181,6 +187,7 @@ export const HistoryQuestModal: React.FC<Props> = ({
     } else {
       sound.playStamp();
       setCombo(0);
+      setWrongRecords(prev => [...prev, { question: currentQuestion, feedback: message }]);
     }
 
     recordRefBookSrsReview(bookId, currentQuestion.event.id, correct ? 'good' : 'again');
@@ -390,7 +397,11 @@ export const HistoryQuestModal: React.FC<Props> = ({
               onClick={() => {
                 sound.playPop();
                 if (activeView === 'atlas') {
-                  setActiveView('play');
+                  if (initialView === 'atlas' && currentIndex === 0 && !answered) {
+                    onClose();
+                  } else {
+                    setActiveView('play');
+                  }
                 } else if (isFinished) {
                   onClose();
                 } else {
@@ -400,7 +411,11 @@ export const HistoryQuestModal: React.FC<Props> = ({
               aria-label="戻る"
               data-testid="hq-back-btn"
             >
-              {activeView === 'atlas' ? '← クエストにもどる' : '← 戻る'}
+              {activeView === 'atlas'
+                ? initialView === 'atlas' && currentIndex === 0 && !answered
+                  ? '← 戻る'
+                  : '← クエストにもどる'
+                : '← 戻る'}
             </button>
             <span className={styles.badge}>💊 知識の処方箋</span>
             <h3 className={styles.modalTitle}>⏳ 歴史タイムライン・クエスト</h3>
@@ -977,6 +992,40 @@ export const HistoryQuestModal: React.FC<Props> = ({
             <p className={styles.resultMessage}>
               🔥 さいだいコンボ：{maxCombo} 連続正解！覚えた出来事は「マイ年表＆日本地図」に色がついたよ！
             </p>
+
+            {/* 今回まちがえた問題の振り返りリスト */}
+            {wrongRecords.length > 0 && (
+              <div className={styles.wrongReviewSection} data-testid="hq-wrong-list">
+                <h4 className={styles.wrongReviewTitle}>
+                  🔁 今回まちがえた問題（{wrongRecords.length}問）をチェックしよう！
+                </h4>
+                <div className={styles.wrongReviewList}>
+                  {wrongRecords.map((rec, idx) => {
+                    const ev = rec.question.event;
+                    return (
+                      <div key={`${rec.question.id}-${idx}`} className={styles.wrongReviewCard}>
+                        <div className={styles.wrongReviewTop}>
+                          <span className={styles.evYear}>{ev.year}年</span>
+                          <span className={styles.regionEraTag}>
+                            {HISTORY_ERA_MAP[ev.eraId].name}
+                          </span>
+                          <span className={styles.regionPlaceTag}>📍 {ev.placeName}</span>
+                        </div>
+                        <div className={styles.wrongReviewEvent}>{ev.title}</div>
+                        <div className={styles.wrongReviewGoro}>🎵 語呂：{ev.goro}</div>
+                        <div className={styles.wrongReviewMeta}>
+                          <span>👤 {ev.person}</span>
+                          <span>🎨 {ev.culture}</span>
+                          <span>🌍 {ev.worldSync}</span>
+                        </div>
+                        <div className={styles.wrongReviewExplain}>{ev.summary}</div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             <div className={styles.resultActions}>
               <button
                 type="button"

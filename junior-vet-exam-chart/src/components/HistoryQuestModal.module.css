@@ -1019,12 +1019,78 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 24px 16px;
+  justify-content: flex-start;
+  padding: 24px 16px 36px;
   text-align: center;
-  max-width: 540px;
+  max-width: 680px;
   margin: 0 auto;
   width: 100%;
+}
+
+.wrongReviewSection {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 20px;
+  background: var(--surface-subtle, #f8fafc);
+  border: 1.5px solid #fda4af;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.wrongReviewTitle {
+  margin: 0 0 10px;
+  font-size: 0.94rem;
+  font-weight: 900;
+  color: #be123c;
+}
+
+.wrongReviewList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wrongReviewCard {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wrongReviewTop {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.76rem;
+}
+
+.wrongReviewEvent {
+  font-size: 0.92rem;
+  font-weight: 900;
+}
+
+.wrongReviewGoro {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #059669;
+}
+
+.wrongReviewMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--text-subtle, #475569);
+}
+
+.wrongReviewExplain {
+  font-size: 0.8rem;
+  color: var(--text-subtle, #475569);
+  line-height: 1.45;
 }
 
 .resultBadge {

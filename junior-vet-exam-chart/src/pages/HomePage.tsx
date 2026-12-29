@@ -178,6 +178,7 @@ export const HomePage: React.FC = () => {
   const [isFlashCardModalOpen, setIsFlashCardModalOpen] = useState(false);
   const [activePatientSkillId, setActivePatientSkillId] = useState<string | null>(null);
   const [activeRefBookId, setActiveRefBookId] = useState<string | null>(null);
+  const [activeRefBookInitialView, setActiveRefBookInitialView] = useState<'play' | 'atlas'>('play');
   const [selectedRefBookId, setSelectedRefBookId] = useState<string>('history-80');
   const [refBookTick, setRefBookTick] = useState<number>(0);
 
@@ -909,7 +910,7 @@ export const HomePage: React.FC = () => {
                     borderRadius: '999px',
                   }}
                 >
-                  ✨ 処方済み {selectedRefBookProgress.masteredIds.length}{isSelectedRefBookMask ? '枚' : '人'}
+                  ✨ 処方済み {selectedRefBookProgress.masteredIds.length}{isSelectedRefBookMask ? '枚' : selectedRefBook.mode === 'history_quest' ? '件' : '人'}
                 </span>
                 <span
                   title="忘却曲線で復習タイミングを迎えた項目"
@@ -921,7 +922,7 @@ export const HomePage: React.FC = () => {
                     borderRadius: '999px',
                   }}
                 >
-                  🔁 再処方 {selectedRefBookDueCount}{isSelectedRefBookMask ? '枚' : '人'}
+                  🔁 再処方 {selectedRefBookDueCount}{isSelectedRefBookMask ? '枚' : selectedRefBook.mode === 'history_quest' ? '件' : '人'}
                 </span>
                 <span
                   title="まだ学習していない項目"
@@ -933,7 +934,7 @@ export const HomePage: React.FC = () => {
                     borderRadius: '999px',
                   }}
                 >
-                  📝 未処方 {selectedRefBookUnprescribedCount}{isSelectedRefBookMask ? '枚' : '人'}
+                  📝 未処方 {selectedRefBookUnprescribedCount}{isSelectedRefBookMask ? '枚' : selectedRefBook.mode === 'history_quest' ? '件' : '人'}
                 </span>
               </div>
 
@@ -991,17 +992,42 @@ export const HomePage: React.FC = () => {
 
             </div>
 
-            <div className={styles.extraActions}>
+            <div className={styles.extraActions} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <button
                 className={styles.extraStartBtn}
                 onClick={() => {
                   sound.playPop();
+                  setActiveRefBookInitialView('play');
                   setActiveRefBookId(selectedRefBook.id);
                 }}
                 data-testid="start-extra-book-btn"
               >
                 {isRefBookPaused ? '⏳' : '▶'} 本日の処方箋をつくる（{selectedRefBookCount}{selectedRefBookUnit}）
               </button>
+              {selectedRefBook.mode === 'history_quest' && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.playPop();
+                    setActiveRefBookInitialView('atlas');
+                    setActiveRefBookId(selectedRefBook.id);
+                  }}
+                  data-testid="open-history-atlas-btn"
+                  style={{
+                    width: '100%',
+                    padding: '10px 14px',
+                    borderRadius: '999px',
+                    border: '1.5px solid var(--color-action, #2563eb)',
+                    background: 'var(--surface, #ffffff)',
+                    color: 'var(--color-action, #2563eb)',
+                    fontSize: '0.9rem',
+                    fontWeight: 800,
+                    cursor: 'pointer',
+                  }}
+                >
+                  🗺️ マイ年表＆日本地図をひらく
+                </button>
+              )}
             </div>
           </section>        </div>
 
@@ -1802,8 +1828,12 @@ export const HomePage: React.FC = () => {
           ) : REFERENCE_BOOKS.find(b => b.id === activeRefBookId)?.mode === 'history_quest' ? (
             <HistoryQuestModal
               bookId={activeRefBookId}
-              sessionSize={8}
-              onClose={() => setActiveRefBookId(null)}
+              sessionSize={refBookQuizCount}
+              initialView={activeRefBookInitialView}
+              onClose={() => {
+                setActiveRefBookId(null);
+                setActiveRefBookInitialView('play');
+              }}
               onUpdate={() => setRefBookTick(t => t + 1)}
             />
           ) : (

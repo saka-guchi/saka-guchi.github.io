@@ -31,6 +31,7 @@ export const ReferenceBookQuizModal: React.FC<Props> = ({ bookId, sessionSize = 
     correctCount: number;
     showKeywordHint: boolean;
     sessionQuestions: HistoryFigureData[];
+    wrongRecords?: Array<{ figure: HistoryFigureData; userAnswer: string }>;
   } | null>(() => {
     try {
       const raw = localStorage.getItem(pausedStorageKey);
@@ -94,6 +95,9 @@ export const ReferenceBookQuizModal: React.FC<Props> = ({ bookId, sessionSize = 
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(initialPaused?.selectedAnswer ?? null);
   const [isAnswered, setIsAnswered] = useState(initialPaused?.isAnswered ?? false);
   const [correctCount, setCorrectCount] = useState(initialPaused?.correctCount ?? 0);
+  const [wrongRecords, setWrongRecords] = useState<
+    Array<{ figure: HistoryFigureData; userAnswer: string }>
+  >(initialPaused?.wrongRecords ?? []);
   const [isFinished, setIsFinished] = useState(false);
   const [showKeywordHint, setShowKeywordHint] = useState(initialPaused?.showKeywordHint ?? false);
   const [isPaused, setIsPaused] = useState(false);
@@ -112,6 +116,7 @@ export const ReferenceBookQuizModal: React.FC<Props> = ({ bookId, sessionSize = 
       setCorrectCount(c => c + 1);
     } else {
       sound.playStamp();
+      setWrongRecords(prev => [...prev, { figure: currentFigure, userAnswer: choice }]);
     }
 
     saveRefBookAnswer(bookId, currentFigure.id, isCorrect);
@@ -324,14 +329,14 @@ export const ReferenceBookQuizModal: React.FC<Props> = ({ bookId, sessionSize = 
         ) : (
           /* リザルト画面 */
           <div className={styles.resultContainer}>
-            <div className={styles.resultBadge}>🎉 知識の処方箋 10問完了！</div>
+            <div className={styles.resultBadge}>🎉 知識の処方箋 {sessionQuestions.length}問完了！</div>
             <h2 className={styles.resultScore}>
-              10問中 <span className={styles.scoreHighlight}>{correctCount}</span> 問 正解！
+              {sessionQuestions.length}問中 <span className={styles.scoreHighlight}>{correctCount}</span> 問 正解！
             </h2>
             <div className={styles.resultMessage}>
-              {correctCount === 10
+              {correctCount === sessionQuestions.length
                 ? '🌟 パーフェクト！歴史人物の即答力はカンペキです！'
-                : correctCount >= 7
+                : correctCount >= Math.ceil(sessionQuestions.length * 0.7)
                 ? '✨ すばらしい！重要人物の特徴をしっかりつかめているね！'
                 : '🌱 ナイスチャレンジ！何度もくり返して即答キーワードを覚えよう！'}
             </div>
@@ -349,6 +354,57 @@ export const ReferenceBookQuizModal: React.FC<Props> = ({ bookId, sessionSize = 
               </div>
             </div>
 
+            {/* 今回まちがえた問題の振り返りリスト */}
+            {wrongRecords.length > 0 && (
+              <div
+                data-testid="refbook-wrong-list"
+                style={{
+                  width: '100%',
+                  maxWidth: '640px',
+                  textAlign: 'left',
+                  marginBottom: '20px',
+                  background: 'var(--surface-subtle, #fff1f2)',
+                  border: '1.5px solid #fda4af',
+                  borderRadius: '14px',
+                  padding: '14px',
+                }}
+              >
+                <div style={{ fontSize: '0.94rem', fontWeight: 900, color: '#be123c', marginBottom: '10px' }}>
+                  🔁 今回まちがえた問題（{wrongRecords.length}問）を復習しよう！
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                  {wrongRecords.map((rec, idx) => (
+                    <div
+                      key={`${rec.figure.id}-${idx}`}
+                      style={{
+                        background: 'var(--surface, #ffffff)',
+                        border: '1px solid var(--border, #e2e8f0)',
+                        borderRadius: '10px',
+                        padding: '10px 12px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '5px',
+                      }}
+                    >
+                      <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-subtle, #64748b)' }}>
+                        ⏳ {rec.figure.period}
+                      </div>
+                      <div style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text, #0f172a)', lineHeight: 1.45 }}>
+                        {rec.figure.question.prompt}
+                      </div>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', fontSize: '0.84rem', fontWeight: 800 }}>
+                        <span style={{ color: '#dc2626' }}>あなたの答え：{rec.userAnswer}</span>
+                        <span style={{ color: '#059669' }}>正解：{rec.figure.question.correctAnswer}</span>
+                      </div>
+                      <div style={{ fontSize: '0.8rem', color: 'var(--text-subtle, #475569)', lineHeight: 1.45 }}>
+                        📖 {rec.figure.question.explanation}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className={styles.resultActions}>
               <button
                 className={styles.retryBtn}
@@ -359,11 +415,12 @@ export const ReferenceBookQuizModal: React.FC<Props> = ({ bookId, sessionSize = 
                   setSelectedAnswer(null);
                   setIsAnswered(false);
                   setCorrectCount(0);
+                  setWrongRecords([]);
                   setIsFinished(false);
                   setShowKeywordHint(false);
                 }}
               >
-                🔄 もう1回特訓する（別の10問）
+                🔄 もう1回特訓する（別の{sessionQuestions.length}問）
               </button>
               <button className={styles.finishBtn} onClick={onClose}>
                 🏠 ホームに戻る
@@ -386,6 +443,7 @@ export const ReferenceBookQuizModal: React.FC<Props> = ({ bookId, sessionSize = 
                   correctCount,
                   showKeywordHint,
                   sessionQuestions,
+                  wrongRecords,
                 })
               );
             } catch {
